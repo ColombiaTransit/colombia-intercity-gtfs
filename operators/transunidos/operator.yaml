@@ -7,6 +7,7 @@ agency:
   lang: es
 
 status: timetable
+holiday_as: sun   # holidays (festivos) run the Sunday timetable
 
 sources:
   - https://www.transunidossa.com/portal/rutas-y-tarifas/rutas-intermunicipales (form; RutasRpc.loadOrigen /
