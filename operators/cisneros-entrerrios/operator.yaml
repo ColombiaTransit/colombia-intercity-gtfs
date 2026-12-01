@@ -1,0 +1,88 @@
+# Transportes Cisneros Entrerríos (Grupo Empresarial Coopetrans), Terminal del Norte taquilla 39
+agency:
+  name: Transportes Cisneros Entrerríos
+  url: https://cisnerosentrerrios.com/
+  phone: "+57 313 248 6402"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://webcisneros.com/horarioscis.php (Consulta de Rutas, Horarios y Tarifas, 2025; zonaDestino 5264/5190/5425/5343), checked 2026-12-01"
+  - "https://cisnerosentrerrios.com/rutas/ (schedule images from 2022-12, used only for comparison)"
+
+notes: |
+  Times from the operator's current lookup page (webcisneros.com), which has no days of
+  operation: assumed daily. The 2022 images on cisnerosentrerrios.com/rutas split
+  Monday-Saturday and Sundays/holidays for Entrerríos and Cisneros, and list departures that
+  are not on the current page (Entrerríos -> Medellín 17:45; Cisneros -> Medellín vía La Quiebra
+  5:00, 10:15, 15:30; Maceo -> Medellín 8:00, 15:30; La Susana -> Medellín 6:30, 14:00).
+  Those are not included.
+  Order Providencia - San José del Nus - Maceo from the fares (from Medellín $28,000 / $30,000 / $40,000).
+  Fares: Entrerríos $23,500 (aero-van), Cisneros $23,000 (vía La Quiebra $20,000), Maceo $40,000,
+  La Susana $46,000. Run times and shapes from the org GraphHopper server (bus).
+
+routes:
+  - id: medellin-entrerrios
+    long_name: Medellín (Terminal del Norte) - Entrerríos (aerovan)
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO001355   # Terminal de Entrerríos
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:30", "06:30", "07:15", "08:15", "09:00", "10:15", "11:00", "12:15",
+                     "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"]
+        return_departures: ["04:30", "05:00", "05:30", "06:00", "07:00", "08:15", "09:10", "10:00",
+                            "11:00", "12:00", "13:00", "14:00", "15:30", "16:30"]
+
+  - id: medellin-cisneros
+    long_name: Medellín (Terminal del Norte) - Cisneros
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO002503   # Cisneros
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:45", "07:45", "09:45", "11:15", "12:45", "14:15", "16:15", "17:15", "18:50", "20:15"]
+        return_departures: ["05:30", "07:00", "08:30", "10:00", "11:30", "13:00", "14:30", "16:00", "17:30", "19:00"]
+
+  - id: medellin-cisneros-la-quiebra
+    long_name: Medellín (Terminal del Norte) - Cisneros vía La Quiebra
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO000205   # La Quiebra
+      - CO002503   # Cisneros
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["08:45", "14:45", "17:45"]
+
+  - id: medellin-maceo
+    long_name: Medellín (Terminal del Norte) - Providencia - San José del Nus - Maceo
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO002489   # Providencia
+      - CO002479   # San José del Nus
+      - CO001337   # Terminal de Maceo
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["08:15", "15:30"]
+        return_departures: ["05:00", "13:30"]
+
+  - id: medellin-la-susana
+    long_name: Medellín (Terminal del Norte) - Maceo - La Susana
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO002489   # Providencia
+      - CO002479   # San José del Nus
+      - CO001337   # Terminal de Maceo
+      - CO002876   # La Susana
+    run_times: [0, null, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "11:30"]
