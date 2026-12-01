@@ -1,0 +1,387 @@
+# Transportes Unidos La Ceja S.A. (Transunidos), La Ceja (Antioquia)
+agency:
+  name: Transunidos
+  url: https://www.transunidossa.com/
+  phone: "+57 604 448 1204"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://www.transunidossa.com/portal/rutas-y-tarifas/rutas-intermunicipales (form; RutasRpc.loadOrigen /
+    loadDestino and /portal/rutas-y-tarifas/?tservicio=263&origen=..&destino=..), bus service, checked 2026-12-01
+
+notes: |
+  "Domingos y festivos" is modelled as Sunday; holidays are not modelled yet.
+  Run times are not published: from the org GraphHopper server (bus profile).
+  Buses from Abejorral "ingresan a La Ceja": the separate La Ceja -> Abejorral / Abejorral -> La Ceja
+  lists are the same buses (same count and departure times from Abejorral), so they are not added again.
+  Medellín -> Abejorral por Colmenas, Sunday "11:30 p.m." read as 11:30 a.m.
+  La Ceja -> Abejorral lists Guaico 2:45 pm while Abejorral -> Medellín lists 3:00 pm; 3:00 pm used.
+  Not included: Automóvil (colectivo, leaves "cuando complete el cupo"), urban La Ceja.
+  Fares (bus): La Ceja-Medellín $16,200 (Exposiciones with Cívica $13,600), La Unión-Medellín $18,500,
+  Abejorral-Medellín $35,500, Abejorral-La Ceja $22,500, Abejorral-Rionegro $26,500,
+  Abejorral-Pantanillo $10,200, Medellín-Pantanillo $45,500, La Ceja-La Unión $7,000,
+  La Ceja-Rionegro $7,000, La Unión-Rionegro $12,000.
+
+routes:
+  - id: laceja-medellin-norte
+    long_name: La Ceja - Medellín (Terminal del Norte) por Las Palmas
+    stops:
+      - CO001490   # Terminal de La Ceja
+      - CO001433   # Terminal del Norte
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        frequency:
+          - {start: "04:00", end: "20:30", headway_min: 20}
+      - days: [sun]
+        direction: outbound
+        frequency:
+          - {start: "04:30", end: "20:30", headway_min: 20}
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        frequency:
+          - {start: "04:50", end: "21:00", headway_min: 20}
+      - days: [sun]
+        direction: return
+        frequency:
+          - {start: "05:00", end: "21:00", headway_min: 20}
+
+  - id: laceja-medellin-sur
+    long_name: La Ceja - Medellín (Terminal del Sur) por Las Palmas
+    stops:
+      - CO001490   # Terminal de La Ceja
+      - CO001432   # Terminal del Sur
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        frequency:
+          - {start: "04:30", end: "17:50", headway_min: 20}
+      - days: [sun]
+        direction: outbound
+        frequency:
+          - {start: "05:15", end: "17:50", headway_min: 20}
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        frequency:
+          - {start: "04:50", end: "20:45", headway_min: 20}
+      - days: [sun]
+        direction: return
+        frequency:
+          - {start: "05:30", end: "20:45", headway_min: 20}
+
+  - id: laceja-medellin-norte-tunel
+    long_name: La Ceja - Medellín (Terminal del Norte) por el Túnel de Oriente
+    stops:
+      - CO001490   # Terminal de La Ceja
+      - CO001433   # Terminal del Norte
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        departures: ["06:00", "16:40"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["06:15"]
+
+  - id: laceja-medellin-sur-tunel
+    long_name: La Ceja - Medellín (Terminal del Sur) por el Túnel de Oriente
+    stops:
+      - CO001490   # Terminal de La Ceja
+      - CO001432   # Terminal del Sur
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["05:20"]
+
+  - id: laceja-exposiciones
+    long_name: La Ceja - Exposiciones (ruta directa, línea Metro)
+    stops:
+      - CO001490   # Terminal de La Ceja
+      - CO001436   # Exposiciones (Medellín)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        direction: outbound
+        departures: ["05:20", "06:00", "07:00", "07:30", "16:00", "16:40", "18:00", "18:30"]
+      - days: [sat]
+        direction: outbound
+        departures: ["06:00", "07:00"]
+      - days: [mon, tue, wed, thu, fri]
+        direction: return
+        departures: ["05:40", "06:00", "07:00", "07:30", "16:20", "17:00", "18:00", "18:30"]
+      - days: [sat]
+        direction: return
+        departures: ["06:00", "07:00"]
+
+  - id: medellin-san-antonio-laceja
+    long_name: Medellín (Terminal del Sur) - Llanogrande - San Antonio - La Ceja
+    stops:
+      - CO001432   # Terminal del Sur
+      - CO002843   # Llanogrande
+      - CO002844   # San Antonio de Pereira
+      - CO001490   # Terminal de La Ceja
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        departures: ["06:30", "08:15", "10:15", "16:40"]
+      - days: [sun]
+        direction: outbound
+        departures: ["08:15"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["04:50", "05:00", "05:30", "14:50", "15:00"]
+
+  - id: laceja-san-antonio-medellin-norte
+    long_name: La Ceja - San Antonio - Llanogrande - Medellín (Terminal del Norte)
+    stops:
+      - CO001490   # Terminal de La Ceja
+      - CO002844   # San Antonio de Pereira
+      - CO002843   # Llanogrande
+      - CO001433   # Terminal del Norte
+    run_times: [0, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["16:00", "16:40"]
+      - days: [sun]
+        departures: ["16:00"]
+
+  - id: exposiciones-san-antonio-laceja
+    long_name: Exposiciones - Llanogrande - San Antonio - La Ceja (por el túnel)
+    stops:
+      - CO001436   # Exposiciones (Medellín)
+      - CO002843   # Llanogrande
+      - CO002844   # San Antonio de Pereira
+      - CO001490   # Terminal de La Ceja
+    run_times: [0, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["06:00"]
+
+  - id: laceja-launion
+    long_name: La Ceja - La Unión
+    stops:
+      - CO001490   # Terminal de La Ceja
+      - CO001469   # Terminal de La Unión
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        departures: ["04:30", "06:00", "06:15", "07:10", "07:20", "07:40", "07:50", "08:10", "08:50", "09:50", "10:00", "10:50", "11:10", "11:50", "12:00", "12:20", "12:50", "13:10", "13:50", "14:10", "14:50", "15:10", "15:50", "16:10", "16:40", "16:50", "17:10", "18:00", "18:30", "18:50", "19:00", "19:50", "20:00", "20:50"]
+      - days: [sun]
+        direction: outbound
+        departures: ["07:05", "08:30", "08:50", "09:10", "09:50", "10:25", "11:10", "11:50", "12:00", "12:10", "12:50", "13:10", "13:50", "14:10", "14:50", "15:20", "15:50", "16:05", "16:40", "16:50", "17:05", "17:50", "18:50", "19:00", "19:50", "20:00", "20:50"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["05:00", "05:30", "05:40", "06:20", "06:40", "07:00", "08:00", "08:20", "09:00", "09:20", "10:00", "11:00", "11:15", "11:30", "11:45", "12:20", "13:00", "13:40", "14:00", "14:20", "15:00", "15:30", "16:00", "16:20", "17:00", "17:20", "17:30", "18:00", "18:20", "19:00", "19:20"]
+      - days: [sun]
+        direction: return
+        departures: ["06:00", "06:45", "07:00", "08:00", "08:40", "09:20", "10:40", "11:00", "11:30", "12:00", "12:20", "13:00", "14:00", "14:30", "15:00", "16:00", "16:30", "17:00", "17:20", "17:40", "18:00", "18:15", "18:45", "19:20"]
+
+  - id: laceja-rionegro
+    long_name: La Ceja - Rionegro (vía Pontezuela)
+    stops:
+      - CO001490   # Terminal de La Ceja
+      - CO002845   # Pontezuela
+      - CO001362   # Terminal de Rionegro
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        departures: ["05:45", "06:00", "06:30", "07:00", "07:30", "09:40", "11:20", "14:05", "16:00", "16:40", "17:30"]
+      - days: [sun]
+        direction: outbound
+        departures: ["06:00", "06:30", "08:00", "12:00", "16:00", "16:40"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["06:00", "07:00", "09:00", "11:20", "14:00", "15:00", "16:00", "16:40", "17:20", "18:00"]
+      - days: [sun]
+        direction: return
+        departures: ["12:30", "14:00", "16:00", "17:00"]
+
+  - id: launion-rionegro
+    long_name: La Unión - Rionegro
+    stops:
+      - CO001469   # Terminal de La Unión
+      - CO001362   # Terminal de Rionegro
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        departures: ["05:00", "05:40", "05:55", "06:20", "06:40", "07:05", "08:20", "09:00", "10:00", "11:15", "11:45", "13:00", "13:30", "15:00", "16:00", "17:30", "18:00", "19:00"]
+      - days: [sun]
+        direction: outbound
+        departures: ["06:00", "06:45", "08:40", "09:40", "10:40", "11:30", "12:00", "13:00", "14:30", "15:00", "16:40", "17:20", "18:45"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["06:32", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:15", "17:42", "18:08", "19:20", "20:00"]
+      - days: [sun]
+        direction: return
+        departures: ["08:00", "09:30", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"]
+
+  - id: launion-medellin-norte
+    long_name: La Unión - La Ceja - Medellín (Terminal del Norte) por Las Palmas
+    stops:
+      - CO001469   # Terminal de La Unión
+      - CO001490   # Terminal de La Ceja
+      - CO001433   # Terminal del Norte
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        departures: ["07:00", "08:00", "09:20", "11:00", "12:20", "14:20", "16:20", "17:00", "18:20", "19:20"]
+      - days: [sun]
+        direction: outbound
+        departures: ["07:00", "08:00", "09:20", "11:00", "12:20", "14:00", "16:00", "17:00", "17:40", "18:15", "19:20"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["05:20", "05:40", "06:20", "07:20", "09:15", "11:20", "12:20", "13:20", "14:20", "15:20", "17:00", "18:00"]
+      - days: [sun]
+        direction: return
+        departures: ["05:15", "07:20", "09:20", "10:20", "11:20", "12:20", "13:30", "14:15", "15:15", "17:00", "18:00"]
+
+  - id: launion-medellin-sur
+    long_name: La Unión - La Ceja - Medellín (Terminal del Sur)
+    stops:
+      - CO001469   # Terminal de La Unión
+      - CO001490   # Terminal de La Ceja
+      - CO001432   # Terminal del Sur
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        departures: ["05:15", "05:30", "11:30", "15:30"]
+      - days: [sun]
+        direction: outbound
+        departures: ["15:30"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["08:10", "10:10", "14:50"]
+      - days: [sun]
+        direction: return
+        departures: ["08:00", "10:10", "14:50", "15:50"]
+
+  - id: abejorral-colmenas-medellin-norte
+    long_name: Abejorral - Colmenas - La Ceja - Medellín (Terminal del Norte)
+    stops:
+      - CO001289   # Abejorral
+      - CO002846   # Colmenas
+      - CO001490   # Terminal de La Ceja
+      - CO001433   # Terminal del Norte
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        departures: ["05:00", "06:00", "09:00", "10:00", "11:30", "16:30", "17:30"]
+      - days: [sun]
+        direction: outbound
+        departures: ["05:00", "06:00", "09:00", "10:00", "11:30", "15:20", "16:30", "17:30"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["06:00", "08:00", "10:00", "12:00", "14:40", "15:40"]
+      - days: [sun]
+        direction: return
+        departures: ["06:00", "08:00", "12:00", "14:45", "15:45"]
+
+  - id: abejorral-colmenas-medellin-sur
+    long_name: Abejorral - Colmenas - La Ceja - Medellín (Terminal del Sur)
+    stops:
+      - CO001289   # Abejorral
+      - CO002846   # Colmenas
+      - CO001490   # Terminal de La Ceja
+      - CO001432   # Terminal del Sur
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        departures: ["08:00", "13:00", "14:30", "15:20"]
+      - days: [sun]
+        direction: outbound
+        departures: ["08:00", "13:00", "14:30"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["04:50", "07:10", "09:10", "13:30", "16:30"]
+      - days: [sun]
+        direction: return
+        departures: ["05:00", "07:00", "09:00", "11:30", "13:30", "16:30"]
+
+  - id: abejorral-guaico-medellin
+    long_name: Abejorral - El Guaico - La Ceja - Medellín (Terminal del Norte)
+    stops:
+      - CO001289   # Abejorral
+      - CO000194   # El Guaico
+      - CO001490   # Terminal de La Ceja
+      - CO001433   # Terminal del Norte
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["06:15", "15:00"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["05:40", "13:00"]
+      - days: [sun]
+        direction: return
+        departures: ["05:45", "13:00"]
+
+  - id: abejorral-mesopotamia-medellin
+    long_name: Abejorral - Mesopotamia - La Ceja - Medellín (Terminal del Norte)
+    stops:
+      - CO001289   # Abejorral
+      - CO002847   # Mesopotamia
+      - CO001490   # Terminal de La Ceja
+      - CO001433   # Terminal del Norte
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:30", "14:00"]
+
+  - id: abejorral-rionegro
+    long_name: Abejorral - Rionegro
+    stops:
+      - CO001289   # Abejorral
+      - CO001362   # Terminal de Rionegro
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["04:30"]
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        departures: ["15:50"]
+
+  - id: abejorral-pantanillo
+    long_name: Abejorral - Pantanillo
+    stops:
+      - CO001289   # Abejorral
+      - CO002848   # Pantanillo
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["06:00", "14:00"]
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        departures: ["08:00", "16:00"]
+
+  - id: medellin-pantanillo
+    long_name: Medellín (Terminal del Norte) - Pantanillo
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO002848   # Pantanillo
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["10:00"]
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        departures: ["08:00"]
