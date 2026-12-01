@@ -17,7 +17,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from gtfslib import DAYS, ROOT, load_operator, load_stops, operator_slugs, to_minutes, validate
+from gtfslib import DAYS, ROOT, fill_run_times, load_operator, load_stops, operator_slugs, to_minutes, validate
 
 DIST = ROOT / "dist"
 DAY_NAMES = dict(zip(DAYS, ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]))
@@ -50,14 +50,14 @@ def build(cfg, stops, out_dir):
             "route_type": r.get("route_type", 3),
         })
         used.update(r["stops"])
-        directions = [(0, r["stops"], r["run_times"])]
+        rt, exact = fill_run_times(r["stops"], r["run_times"], stops)
+        directions = [(0, r["stops"], rt, exact)]
         if r.get("bidirectional", True):
-            total = r["run_times"][-1]
-            directions.append((1, r["stops"][::-1], [total - x for x in r["run_times"][::-1]]))
+            directions.append((1, r["stops"][::-1], [rt[-1] - x for x in rt[::-1]], exact[::-1]))
         for j, sv in enumerate(r["service"]):
             key = tuple(d in sv["days"] for d in DAYS)
             sid = services.setdefault(key, "S" + "".join("1" if x else "0" for x in key))
-            for direction, seq, rt in directions:
+            for direction, seq, rt, exact in directions:
                 if direction == 1 and sv.get("return_departures"):
                     deps = sv["return_departures"]
                 else:
@@ -67,10 +67,10 @@ def build(cfg, stops, out_dir):
                     t["trips"].append({"route_id": r["id"], "service_id": sid, "trip_id": trip_id,
                                        "trip_headsign": stops[seq[-1]]["name"], "direction_id": direction})
                     base = to_minutes(dep)
-                    for k, (s, off) in enumerate(zip(seq, rt)):
+                    for k, (s, off, ex) in enumerate(zip(seq, rt, exact)):
                         tm = hhmmss(base + off)
                         t["stop_times"].append({"trip_id": trip_id, "arrival_time": tm, "departure_time": tm,
-                                                "stop_id": s, "stop_sequence": k + 1})
+                                                "stop_id": s, "stop_sequence": k + 1, "timepoint": int(ex)})
                     if sv.get("frequency"):
                         f = sv["frequency"]
                         t["frequencies"].append({"trip_id": trip_id, "start_time": hhmmss(to_minutes(f["start"])),
@@ -90,7 +90,7 @@ def build(cfg, stops, out_dir):
                            ["stop_id", "stop_name", "stop_lat", "stop_lon"]),
         "routes.txt": table(t["routes"], ["route_id", "agency_id", "route_short_name", "route_long_name", "route_type"]),
         "trips.txt": table(t["trips"], ["route_id", "service_id", "trip_id", "trip_headsign", "direction_id"]),
-        "stop_times.txt": table(t["stop_times"], ["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence"]),
+        "stop_times.txt": table(t["stop_times"], ["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence", "timepoint"]),
         "calendar.txt": table(t["calendar"], ["service_id", "monday", "tuesday", "wednesday", "thursday", "friday",
                                               "saturday", "sunday", "start_date", "end_date"]),
         "feed_info.txt": table([{"feed_publisher_name": "ColombiaTransit",

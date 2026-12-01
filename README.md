@@ -33,7 +33,8 @@ routes:
   - id: duitama-floresta
     long_name: Duitama - Floresta      # optional, default first - last stop
     stops: [CO002304, CO002188]        # colombia-stops ids, in order
-    run_times: [0, 50]                 # minutes from the first stop
+    run_times: [0, 50]                 # minutes from the first stop; null = estimate
+                                       # from distance (exported with timepoint=0)
     bidirectional: true                # default true: a return trip is generated
     service:
       - days: [mon, tue, wed, thu, fri, sat]

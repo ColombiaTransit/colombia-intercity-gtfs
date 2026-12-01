@@ -94,8 +94,11 @@ def validate(cfg, stops):
         if cfg.get("status") != "timetable":
             continue
         rt = r.get("run_times")
-        if not rt or len(rt) != len(seq) or rt[0] != 0 or any(b < a for a, b in zip(rt, rt[1:])):
-            e.append(f"{where}: run_times must start at 0, be non-decreasing and match the number of stops")
+        known = [x for x in (rt or []) if x is not None]
+        if (not rt or len(rt) != len(seq) or rt[0] != 0 or rt[-1] is None
+                or any(b < a for a, b in zip(known, known[1:]))):
+            e.append(f"{where}: run_times must start at 0, end with a number, be non-decreasing "
+                     "and match the number of stops (null = estimate from distance)")
         svc = r.get("service") or []
         if not svc:
             e.append(f"{where}: service is required when status is timetable")
@@ -117,3 +120,30 @@ def validate(cfg, stops):
                 if not isinstance(freq.get("headway_min"), int) or freq["headway_min"] <= 0:
                     e.append(f"{sw}: frequency.headway_min must be a positive integer")
     return e
+
+
+def haversine_km(a, b):
+    from math import asin, cos, radians, sin, sqrt
+    la1, lo1, la2, lo2 = map(radians, (float(a["lat"]), float(a["lon"]), float(b["lat"]), float(b["lon"])))
+    h = sin((la2 - la1) / 2) ** 2 + cos(la1) * cos(la2) * sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371 * asin(sqrt(h))
+
+
+def fill_run_times(seq, rt, stops):
+    """Replace null run_times by interpolation along straight-line distance between known times.
+    Returns (minutes list, exact flags)."""
+    cum = [0.0]
+    for a, b in zip(seq, seq[1:]):
+        cum.append(cum[-1] + haversine_km(stops[a], stops[b]))
+    out, exact = list(rt), [x is not None for x in rt]
+    i = 0
+    while i < len(out) - 1:
+        j = i + 1
+        while out[j] is None:
+            j += 1
+        for k in range(i + 1, j):
+            span = cum[j] - cum[i]
+            frac = (cum[k] - cum[i]) / span if span else (k - i) / (j - i)
+            out[k] = round(out[i] + frac * (out[j] - out[i]))
+        i = j
+    return out, exact
