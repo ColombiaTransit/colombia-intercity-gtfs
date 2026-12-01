@@ -1,0 +1,145 @@
+# Surandina (Flota Comercio / Transportes Surandina), Medellín - Suroeste antioqueño & Chocó
+agency:
+  name: Surandina
+  url: https://surandina.com.co/
+  phone: "+57 604 322 4754"
+  email: flotacomercio@une.net.co
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://surandina.com.co/destinos.html (departure times per route R01-R08), checked 2026-12-01
+  - https://surandina.com.co/itinerarios-r01.html ... r08.html (time at every stop per trip): run times
+  - terminalesmedellin.com/rutas-de-transportes/surandina/ - Terminal del Sur
+
+notes: |
+  Departure times are from destinos.html. The itinerary pages list partly different (older?)
+  departure times but give the time at each stop; those offsets are used as run_times
+  (identical for all trips, except MED-GUI 1:00 pm and GUI-MED 5:00 am, which look like typos).
+  R07 runs Monday-Saturday, R07F Sundays and holidays (modelled as Sunday); the others
+  "Lunes a Domingo". Holidays are not modelled yet.
+  Stops not in colombia-stops yet (left out, times kept for the others): Entrada Titiribí,
+  La Siria, Puerto Escondido, La Sinifana, Remolinos, La Habita, La Selva, La Selvita,
+  La Comiá, La Barca de Los Pobres, Arbolitos, Sabaleticas, La Hondura, Purco, Moritos,
+  Toritos, La Herradura, El Pedrero.
+  Fares (tarifas.html): Medellín - Bolombolo $25,000, - Ciudad Bolívar $38,000; per route
+  bus/microbús $56,000 / $30,000 / $47,000 / $40,000 (camioneta $59,000 / $30,000 / $50,000 / $40,000).
+
+routes:
+  - id: medellin-el-carmen-de-atrato
+    short_name: R01/R05
+    long_name: Medellín - El Carmen de Atrato
+    stops:
+      - CO001432   # Terminal del Sur (Medellín)
+      - CO002470   # Camilocé
+      - CO001288   # Amagá
+      - CO001408   # Bolombolo
+      - CO000126   # Peñalisa
+      - CO002457   # El Barroso
+      - CO001509   # Ciudad Bolívar
+      - CO002837   # La Mansa
+      - CO002482   # El Siete
+      - CO002836   # El Carmen de Atrato
+    run_times: [0, 66, 68, 131, 142, 156, 201, 237, 260, 268]
+    return_stops:
+      - CO002836   # El Carmen de Atrato
+      - CO002482   # El Siete
+      - CO002837   # La Mansa
+      - CO001509   # Ciudad Bolívar
+      - CO002457   # El Barroso
+      - CO000126   # Peñalisa
+      - CO001408   # Bolombolo
+      - CO001288   # Amagá
+      - CO002470   # Camilocé
+      - CO001432   # Terminal del Sur (Medellín)
+    return_run_times: [0, 8, 31, 66, 111, 125, 136, 199, 201, 268]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:45", "06:30", "07:45", "09:15", "10:45", "12:30", "13:30", "14:30", "15:30", "16:30", "17:15"]
+        return_departures: ["04:00", "05:00", "06:00", "07:00", "08:00", "09:30", "11:00", "12:30", "14:00", "15:00", "16:00"]
+
+  - id: medellin-concordia
+    short_name: R02/R06
+    long_name: Medellín - Concordia
+    stops:
+      - CO001432   # Terminal del Sur (Medellín)
+      - CO002470   # Camilocé
+      - CO001288   # Amagá
+      - CO001408   # Bolombolo
+      - CO002838   # La Metida
+      - CO001399   # Concordia
+    run_times: [0, 65, 67, 128, 133, 175]
+    return_stops:
+      - CO001399   # Concordia
+      - CO002838   # La Metida
+      - CO001408   # Bolombolo
+      - CO001288   # Amagá
+      - CO002470   # Camilocé
+      - CO001432   # Terminal del Sur (Medellín)
+    return_run_times: [0, 42, 46, 107, 109, 175]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "07:00", "08:45", "10:00", "11:45", "12:45", "14:00", "15:00", "16:00", "16:45"]
+        return_departures: ["05:00", "06:00", "09:00", "10:00", "11:00", "13:00", "14:00", "16:00", "17:00"]
+
+  - id: medellin-altamira
+    short_name: R03/R07
+    long_name: Medellín - Altamira
+    stops:
+      - CO001432   # Terminal del Sur (Medellín)
+      - CO002470   # Camilocé
+      - CO001288   # Amagá
+      - CO001408   # Bolombolo
+      - CO002839   # El Golpe
+      - CO002840   # Cangrejo
+      - CO002841   # Altamira
+    run_times: [0, 72, 74, 141, 154, 207, 254]
+    return_stops:
+      - CO002841   # Altamira
+      - CO002840   # Cangrejo
+      - CO002839   # El Golpe
+      - CO001408   # Bolombolo
+      - CO001288   # Amagá
+      - CO002470   # Camilocé
+      - CO001432   # Terminal del Sur (Medellín)
+    return_run_times: [0, 47, 100, 113, 180, 182, 254]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["06:30", "11:15", "13:15", "15:45"]
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: return
+        departures: ["05:00", "06:00", "10:00", "10:30", "14:30"]
+      - days: [sun]
+        direction: return
+        departures: ["07:00", "09:00", "11:00", "13:30", "14:30"]
+
+  - id: medellin-guintar
+    short_name: R04/R08
+    long_name: Medellín - Güintar
+    stops:
+      - CO001432   # Terminal del Sur (Medellín)
+      - CO002470   # Camilocé
+      - CO001288   # Amagá
+      - CO001408   # Bolombolo
+      - CO002839   # El Golpe
+      - CO002840   # Cangrejo
+      - CO001303   # Anzá
+      - CO002842   # Güintar
+    run_times: [0, 78, 80, 153, 167, 225, 269, 312]
+    return_stops:
+      - CO002842   # Güintar
+      - CO001303   # Anzá
+      - CO002840   # Cangrejo
+      - CO002839   # El Golpe
+      - CO001408   # Bolombolo
+      - CO001288   # Amagá
+      - CO002470   # Camilocé
+      - CO001432   # Terminal del Sur (Medellín)
+    return_run_times: [0, 43, 87, 145, 159, 232, 234, 312]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:00", "13:00", "15:15"]
+        return_departures: ["07:00", "09:30", "14:00"]
