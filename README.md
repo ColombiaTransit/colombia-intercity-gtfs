@@ -16,6 +16,7 @@ scripts/gtfslib.py               stops loader and validation
 scripts/segments.py              road times between stops (GraphHopper) -> segments.csv
 scripts/overpass_lookup.py       find places / municipality via the org Overpass server
 docs/stops-todo.md               stops still to look up properly
+scripts/merge.py                 merges all feeds into one (workflow release)
 scripts/scrapers/<operator>.py   scrapers for operators with an online ticket search (workflow scrape-<operator>)
 tests/fixtures/ejemplo/          fictional operator to test the build
 ```
@@ -87,3 +88,11 @@ STOPS_CSV=../colombia-stops/data/stops.csv python scripts/build.py cootracero
 
 CI (`.github/workflows/build.yml`) builds changed operators on pull requests and everything on `main`,
 runs the MobilityData GTFS validator, and publishes feeds and validation reports to GitHub Pages.
+
+## Merged feed
+
+The workflow `release` builds every operator feed, merges them into one feed (`scripts/merge.py`) and
+validates it. Each stop is written once, and route, service, trip and shape ids get the operator slug
+as a prefix (`autofusa:ibague-alpujarra`). The feed is published as a GitHub release whenever its
+content changes. The latest version is always at
+https://github.com/ColombiaTransit/colombia-intercity-gtfs/releases/latest/download/colombia-intercity-gtfs.zip
