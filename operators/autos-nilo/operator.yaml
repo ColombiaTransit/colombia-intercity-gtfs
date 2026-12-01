@@ -1,0 +1,65 @@
+# Autos Nilo, Nilo (Cundinamarca)
+agency:
+  name: Autos Nilo
+  url: https://autosnilo.com/
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://autosnilo.com/rutas.html (route cards with outbound and return times), checked 2026-12-01
+
+notes: |
+  "Servicio mixto". Days of operation are not stated: assumed daily. The site says times may
+  change and should be confirmed. Run times and shapes from the org GraphHopper server (bus).
+  Nilo stop is the town centre (OSM), the exact departure point is not published.
+
+routes:
+  - id: nilo-girardot
+    short_name: "01"
+    long_name: Nilo - Girardot
+    stops:
+      - CO002849   # Nilo
+      - CO002184   # Terminal de Girardot
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["05:00", "05:30", "18:30", "19:00", "20:00"]
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        frequency: {start: "06:00", end: "18:00", headway_min: 20}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        departures: ["06:10", "06:40", "19:30", "20:00", "21:00"]
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        frequency: {start: "07:00", end: "19:00", headway_min: 20}
+
+  - id: nilo-agua-de-dios
+    short_name: "02"
+    long_name: Nilo - Agua de Dios
+    stops:
+      - CO002849   # Nilo
+      - CO002585   # Agua de Dios
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "09:00", "13:30", "17:00"]
+        return_departures: ["07:00", "10:30", "14:30", "18:00"]
+
+  - id: nilo-melgar
+    short_name: "03"
+    long_name: Nilo - Melgar
+    stops:
+      - CO002849   # Nilo
+      - CO002095   # Terminal de Melgar
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        frequency: {start: "05:00", end: "19:00", headway_min: 60}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        frequency: {start: "06:00", end: "20:00", headway_min: 60}
