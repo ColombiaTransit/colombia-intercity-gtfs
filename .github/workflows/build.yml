@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Commits made by the segments workflow (GITHUB_TOKEN) do not trigger a push build.
+  workflow_run:
+    workflows: [segments]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
