@@ -63,7 +63,7 @@ routes:
 
   - id: cali-san-agustin
     long_name: Cali - Popayán - Isnos - San Agustín
-    stops: [CO001591, CO001840, CO002570, CO002598]
+    stops: [CO001591, CO001840, CO002570, CO001457]   # Cali, Popayán, Isnos, San Agustín
     run_times: [0, null, null, null]
     bidirectional: false
     service:
