@@ -1,0 +1,69 @@
+# Berlinastur (Berlinas Tur) - Grupo Berlinas / Berlinas del Fonce, vans on the Caribbean coast
+agency:
+  name: Berlinastur
+  url: https://www.berlinasdelfonce.com/berlinastur/
+  phone: "+57 316 784 4999"
+  email: info@berlinastur.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://www.berlinasdelfonce.com/berlinastur/ (routes Cartagena-Barranquilla, Barranquilla-Santa Marta, Cartagena-Santa Marta)
+  - "Booking system viaje.berlinasdelfonce.com (Reservamos, one-api.berlinasdelfonce.com/api/v2/search): all trips with line_id berlinastur for 3-9 December 2026, all six city pairs; checked 2026-12-01"
+
+notes: |
+  Van service (16 seats), between Berlinas offices, not the bus terminals.
+  Monday-Saturday and the holiday of 8 December have the same timetable; Sunday has no 05:00
+  and no 12:00 departures. Holidays are therefore treated as weekdays (not modelled separately).
+  Santa Marta: one van serves El Rodadero, La 18 and Mamatoco (all three get the same departure
+  from Barranquilla; arrival +120 / +150 / +180 min). The 15:00 from Barranquilla is listed with
+  +150 / +165 / +180, the 16:00 from Mamatoco with 185 min: the regular run times are used.
+  Barranquilla -> Cartagena 05:00 is listed with 110 min, the others 120 min: 120 used.
+  Cartagena - Santa Marta ("desde $90.000") returned no Berlinastur trips: not included.
+  Fares: $44,500 Cartagena-Barranquilla and Barranquilla-Santa Marta.
+  Stop "La 18" (CO002874) is the OSM "Berlinas del Fonce" station, to be confirmed.
+
+routes:
+  - id: cartagena-barranquilla
+    long_name: Cartagena (Marbella) - Barranquilla (La 93)
+    stops:
+      - CO002871   # Berlinastur Marbella (Cartagena)
+      - CO002872   # Berlinas La 93 (Barranquilla)
+    run_times: [0, 120]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00",
+                     "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"]
+        return_departures: ["05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00",
+                            "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"]
+      - days: [sun]
+        departures: ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00",
+                     "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"]
+
+  - id: barranquilla-santa-marta
+    long_name: Barranquilla (La 93) - Santa Marta (El Rodadero, La 18, Mamatoco)
+    stops:
+      - CO002872   # Berlinas La 93 (Barranquilla)
+      - CO002873   # Berlinastur El Rodadero
+      - CO002874   # Berlinas La 18
+      - CO002875   # Berlinastur Mamatoco
+    run_times: [0, 120, 150, 180]
+    return_stops:
+      - CO002875   # Berlinastur Mamatoco
+      - CO002874   # Berlinas La 18
+      - CO002873   # Berlinastur El Rodadero
+      - CO002872   # Berlinas La 93 (Barranquilla)
+    return_run_times: [0, 30, 60, 180]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00",
+                     "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"]
+        return_departures: ["05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00",
+                            "13:00", "14:00", "15:00", "16:00", "17:00"]
+      - days: [sun]
+        departures: ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00",
+                     "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"]
+        return_departures: ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00",
+                            "13:00", "14:00", "15:00", "16:00", "17:00"]
