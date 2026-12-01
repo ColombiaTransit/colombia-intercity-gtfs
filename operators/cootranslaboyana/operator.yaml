@@ -1,0 +1,71 @@
+# Cootranslaboyana (Cooperativa de Transportadores La Boyana), Pitalito (Huila)
+agency:
+  name: Cootranslaboyana
+  url: https://www.cootranslaboyana.com.co/
+  phone: "+57 310 245 1821"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://www.cootranslaboyana.com.co/rutas/rutas.html (routes and fares only, no times), checked 2026-12-01
+  - Terminal de Cali timetable (colombia-operators raw/departures/CO001591.csv): departures from Cali
+
+notes: |
+  The operator publishes no times. Departures from Cali come from the Cali terminal's list, where the
+  same departure times appear for several destinations; they are combined into one trip per departure,
+  ending at the furthest destination listed for that time (order from the operator's fare list:
+  Popayán - Pitalito - Florencia - Doncello - Puerto Rico - San Vicente del Caguán):
+  5:00, 6:15, 8:00, 9:15, 11:30, 16:45 to Pitalito; 13:30 to Florencia; 18:30 to Doncello;
+  18:00 to San Vicente del Caguán; 19:30 to San Agustín (via Isnos). Isnos (5:00, 6:15) and
+  San Agustín (5:00-11:30) are served by the Pitalito buses and are not separate trips.
+  Return trips are not published: one-way only. Days not stated: assumed daily.
+  Terminal durations (Popayán 3 h, Pitalito 9 h, Florencia 11 h, San Vicente 17 h) are not used;
+  run times and shapes from the org GraphHopper server (bus).
+
+routes:
+  - id: cali-pitalito
+    long_name: Cali - Popayán - Pitalito
+    stops: [CO001591, CO001840, CO002387]   # Cali, Popayán, Pitalito
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00", "06:15", "08:00", "09:15", "11:30", "16:45"]
+
+  - id: cali-florencia
+    long_name: Cali - Popayán - Pitalito - Florencia
+    stops: [CO001591, CO001840, CO002387, CO001827]
+    run_times: [0, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["13:30"]
+
+  - id: cali-doncello
+    long_name: Cali - Popayán - Pitalito - Florencia - Doncello
+    stops: [CO001591, CO001840, CO002387, CO001827, CO001842]
+    run_times: [0, null, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["18:30"]
+
+  - id: cali-san-vicente
+    long_name: Cali - Popayán - Pitalito - Florencia - Doncello - Puerto Rico - San Vicente del Caguán
+    stops: [CO001591, CO001840, CO002387, CO001827, CO001842, CO001963, CO001607]
+    run_times: [0, null, null, null, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["18:00"]
+
+  - id: cali-san-agustin
+    long_name: Cali - Popayán - Isnos - San Agustín
+    stops: [CO001591, CO001840, CO002570, CO001457]   # Cali, Popayán, Isnos, San Agustín
+    run_times: [0, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["19:30"]
