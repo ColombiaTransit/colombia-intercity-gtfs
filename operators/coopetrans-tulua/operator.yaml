@@ -1,0 +1,74 @@
+# Coopetrans de Tuluá (Valle del Cauca)
+agency:
+  name: Coopetrans Tuluá
+  url: https://coopetranstulua.com/
+  phone: "+57 317 666 8898"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://coopetranstulua.com/rutas/ (routes, hours, headways, fares), checked 2026-12-01
+
+notes: |
+  Only Tuluá - Buenaventura has departure times for both directions. The other routes are published
+  as "from Tuluá, first - last departure, every X min"; the same hours and headway are assumed for the
+  return. Headway ranges: the longer interval is used (20-30 -> 30 min). Days not stated: assumed daily.
+  Not included: Tuluá - Buga vía San Pedro (alternative route, no times).
+  Fares: Tuluá-Cali $24,000, Buga $10,000 (vía San Pedro $9,000), Buenaventura $40,000,
+  Zarzal $12,500, Roldanillo $15,500, Sevilla $17,000.
+  Run times and shapes from the org GraphHopper server (bus).
+
+routes:
+  - id: tulua-cali
+    long_name: Tuluá - Cali
+    stops:
+      - CO001841   # Terminal de Tuluá
+      - CO001591   # Terminal de Cali
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "04:30", end: "20:00", headway_min: 30}
+
+  - id: tulua-buga
+    long_name: Tuluá - Buga
+    stops:
+      - CO001841   # Terminal de Tuluá
+      - CO001794   # Terminal de Buga
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "05:00", end: "20:00", headway_min: 30}
+
+  - id: tulua-buenaventura
+    long_name: Tuluá - Buenaventura
+    stops:
+      - CO001841   # Terminal de Tuluá
+      - CO001766   # Terminal de Buenaventura
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:30", "06:00", "08:00", "10:00", "11:30", "13:30", "15:00"]
+        return_departures: ["06:00", "07:30", "09:15", "11:00", "12:45", "14:15", "15:45", "18:00"]
+
+  - id: tulua-zarzal-roldanillo
+    long_name: Tuluá - Zarzal - Roldanillo
+    stops:
+      - CO001841   # Terminal de Tuluá
+      - CO001277   # Zarzal
+      - CO002636   # Roldanillo
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "05:00", end: "19:00", headway_min: 40}
+
+  - id: tulua-sevilla
+    long_name: Tuluá - Sevilla
+    stops:
+      - CO001841   # Terminal de Tuluá
+      - CO001283   # Sevilla
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "06:00", end: "18:00", headway_min: 60}
