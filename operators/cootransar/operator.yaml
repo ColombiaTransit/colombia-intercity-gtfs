@@ -1,0 +1,34 @@
+# Cootransar - Cooperativa Integral de Transporte de Arjona
+agency:
+  name: Cootransar
+  url: http://www.cootransar.webnode.com.co
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "HORARIO_DE_RUTAS.xlsx (Horarios de lunes a viernes, vehicle rotation Arjona - Cartagena), supplied 2026-12-01"
+  - https://www.eluniversal.com.co/regional/2024/01/03/usuarios-de-transporte-intermunicipal-cartagena-arjona-varados-por-falta-de-buses/ (Cartagena end is the Terminal de Transportes)
+
+notes: |
+  The sheet lists per vehicle (row) five round trips: departure from Arjona, then departure from Cartagena.
+  Times are written on a 12-hour clock without a.m./p.m.; afternoon blocks converted to 24 h.
+  Monday to Friday only; the sheet has no weekend or holiday timetable, so none is modelled.
+  Cell colours: plain = vehicles leaving from the La Cruz locality, orange = from El Tanque (both in Arjona;
+  modelled as the Arjona stop on the Troncal), green = air-conditioned busetones (not separated).
+  Skipped: one row starting at "PUEBLITO" (its Cartagena departure 07:18 is kept), an unreadable cell
+  (E19) and a Cartagena departure 6 minutes after the vehicle's Arjona departure (B30, 06:24).
+  Run times and shapes from the org GraphHopper server (bus).
+
+routes:
+  - id: arjona-cartagena
+    long_name: Arjona - Cartagena (Terminal de Transportes)
+    stops:
+      - CO002528   # Arjona
+      - CO001796   # Terminal de Cartagena
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["03:50", "04:05", "04:20", "04:28", "04:36", "04:44", "04:51", "04:58", "05:05", "05:10", "05:15", "05:20", "05:25", "05:30", "05:32", "05:37", "05:42", "05:44", "05:49", "05:54", "05:56", "06:01", "06:06", "06:08", "06:13", "06:18", "06:20", "06:25", "06:30", "06:32", "06:37", "06:42", "06:44", "06:49", "06:56", "06:58", "07:05", "07:08", "07:15", "07:22", "07:29", "07:36", "07:44", "07:52", "08:00", "08:08", "08:16", "08:24", "08:32", "08:40", "08:48", "08:56", "09:04", "09:06", "09:14", "09:22", "09:24", "09:32", "09:40", "09:42", "09:50", "09:58", "10:00", "10:10", "10:20", "10:30", "10:40", "10:50", "11:00", "11:10", "11:20", "11:30", "11:40", "11:50", "12:00", "12:08", "12:10", "12:18", "12:26", "12:28", "12:36", "12:44", "12:46", "12:54", "13:02", "13:04", "13:12", "13:20", "13:22", "13:30", "13:38", "13:40", "13:48", "13:56", "13:58", "14:06", "14:14", "14:16", "14:24", "14:32", "14:34", "14:42", "14:50", "14:58", "15:00", "15:08", "15:16", "15:18", "15:26", "15:34", "15:36", "15:44", "15:52", "15:54", "16:02", "16:10", "16:12", "16:20", "16:28", "16:30", "16:38", "16:46", "16:48", "16:56", "17:04", "17:06", "17:14", "17:22", "17:24", "17:34", "17:36", "17:44", "17:46", "17:54", "17:56", "18:05", "18:10", "18:20", "18:25", "18:35", "18:40", "18:50", "19:00", "19:10"]
+        return_departures: ["05:20", "05:28", "05:36", "05:44", "05:52", "06:00", "06:08", "06:16", "06:24", "06:32", "06:40", "06:42", "06:50", "06:58", "07:00", "07:08", "07:10", "07:18", "07:20", "07:28", "07:30", "07:38", "07:40", "07:48", "07:50", "07:58", "08:00", "08:08", "08:10", "08:18", "08:26", "08:42", "08:50", "08:58", "09:06", "09:14", "09:22", "09:30", "09:38", "09:46", "09:54", "10:02", "10:10", "10:18", "10:20", "10:36", "10:38", "10:46", "10:54", "10:56", "11:04", "11:12", "11:14", "11:22", "11:30", "11:38", "11:46", "11:54", "12:02", "12:10", "12:18", "12:26", "12:34", "12:42", "12:50", "12:58", "13:06", "13:14", "13:22", "13:30", "13:38", "13:40", "13:48", "13:56", "13:58", "14:06", "14:14", "14:16", "14:24", "14:32", "14:34", "14:42", "14:50", "14:52", "15:00", "15:08", "15:10", "15:18", "15:26", "15:28", "15:36", "15:44", "15:46", "15:54", "16:02", "16:04", "16:12", "16:20", "16:22", "16:30", "16:38", "16:40", "16:48", "16:56", "16:58", "17:06", "17:14", "17:16", "17:24", "17:32", "17:34", "17:42", "17:50", "17:52", "18:00", "18:08", "18:10", "18:18", "18:26", "18:28", "18:36", "18:44", "18:46", "18:54", "18:56", "19:04", "19:12", "19:22", "19:25", "19:32", "19:34", "19:42", "19:50", "20:00", "20:04", "20:05", "20:10", "20:15", "20:20", "20:25", "20:30", "20:35", "20:45"]
