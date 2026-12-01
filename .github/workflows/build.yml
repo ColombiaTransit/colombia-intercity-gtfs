@@ -62,6 +62,7 @@ jobs:
             [ -f "$z" ] || continue
             n=$(basename "$z" .zip)
             java -jar gv.jar -i "$z" -o "reports/$n" -c co > /dev/null
+            python -c "import json;r=json.load(open('reports/$n/report.json'));[print('   ',x['severity'],x['code'],x['totalNotices']) for x in r['notices']]"
             errors=$(python -c "import json,sys;r=json.load(open('reports/$n/report.json'));print(sum(x['totalNotices'] for x in r['notices'] if x['severity']=='ERROR'))")
             echo "$n: $errors errors"
             [ "$errors" = "0" ] || status=1
