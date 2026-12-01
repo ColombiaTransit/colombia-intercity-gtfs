@@ -11,6 +11,7 @@ the fixes go into colombia-stops.
 | CO002845 | Pontezuela | Transunidos | OSM vereda point, 121 m from the route (validator: stop_too_far_from_shape) |
 | CO002867 | Valencia (San Sebastián) | Coomotoristas del Cauca | OSM hamlet point, 110 m from the route |
 | CO002866 | Santiago (San Sebastián) | Coomotoristas del Cauca | OSM village point, 91 m from the route |
+| CO002885 | Santa Elena (Medellín) | Flota Rionegro | OSM village point, 161 m from the route (park vs. road stop) |
 | CO000205 | La Quiebra | Transportes Cisneros Entrerríos | OSM locality point, 170 m from the route; is the "vía La Quiebra" road really through this place? |
 | CO002874 | Berlinas La 18 (Santa Marta) | Berlinastur | Assumed to be the OSM "Berlinas del Fonce" station; marked NAKIJKEN |
 | CO001394 | Terminal de Yarumal | Yameya | Legacy coordinate = town centre; real terminal unknown |
