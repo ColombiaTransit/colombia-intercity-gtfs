@@ -1,0 +1,136 @@
+# Expreso Belmira S.A., Terminal del Norte (Medellín)
+agency:
+  name: Expreso Belmira
+  url: https://expresobelmira.com/
+  phone: "+57 604 322 1847"
+  email: contacto@expresobelmira.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://expresobelmira.com/rutas.html (tabs per origin: first/last departure and headway, fares), checked 2026-12-01
+
+notes: |
+  Most services are published as first/last departure and headway ("cada 45 minutos en promedio"
+  for Belmira and Entrerríos): modelled as regular departures. Days are not stated except for
+  Horizontes (Monday-Saturday 4:30 pm, Sundays and holidays 2:00 pm): assumed daily.
+  Stop order on the San Pedro corridor from the fares (San Cristóbal $7,500, San Félix $9,500,
+  Unión-China $10,500, Tambo $11,500, San Pedro $13,000 by bus/microbús).
+  Not included: Horizontes -> Medellín ("inicia 7:15 am, finaliza 9:00 pm", no headway); the
+  veredal fare stages from San Pedro (Jalisco, La Y/La María, La Peña, La Plancha, La Bodega,
+  Descanso, Zancudo, Yerbabuenal, El Chispero), which share the San Pedro buses' window.
+  Labores -> Belmira and Labores -> Entrerríos share four departure times (4:45, 10:00, 12:30, 5:15 pm);
+  they may be the same buses. Run times and shapes from the org GraphHopper server (bus).
+  Fares Medellín: San Pedro $13,000 (aerovan $16,000), Belmira/Entrerríos $19,000, Horizontes $30,000.
+
+routes:
+  - id: medellin-san-pedro-aerovan
+    long_name: Medellín - San Pedro de los Milagros (aerovan)
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO002879   # San Cristóbal
+      - CO002880   # San Félix
+      - CO002881   # La Unión (Unión-China)
+      - CO002882   # El Tambo
+      - CO002878   # Terminal de San Pedro de los Milagros
+    run_times: [0, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        frequency: {start: "04:15", end: "19:20", headway_min: 20}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        frequency: {start: "04:15", end: "18:20", headway_min: 20}
+
+  - id: medellin-san-pedro
+    long_name: Medellín - San Pedro de los Milagros (bus, microbús)
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO002879   # San Cristóbal
+      - CO002880   # San Félix
+      - CO002881   # La Unión (Unión-China)
+      - CO002882   # El Tambo
+      - CO002878   # Terminal de San Pedro de los Milagros
+    run_times: [0, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        frequency: {start: "04:30", end: "20:30", headway_min: 15}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        frequency: {start: "04:00", end: "20:30", headway_min: 15}
+
+  - id: medellin-belmira
+    long_name: Medellín - San Pedro de los Milagros - Belmira
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO002879   # San Cristóbal
+      - CO002880   # San Félix
+      - CO002881   # La Unión (Unión-China)
+      - CO002882   # El Tambo
+      - CO002878   # Terminal de San Pedro de los Milagros
+      - CO001346   # Terminal de Belmira
+    run_times: [0, null, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        frequency: {start: "05:00", end: "19:45", headway_min: 45}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        frequency: {start: "04:10", end: "18:25", headway_min: 45}
+
+  - id: medellin-entrerrios
+    long_name: Medellín - San Pedro de los Milagros - Entrerríos
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO002879   # San Cristóbal
+      - CO002880   # San Félix
+      - CO002881   # La Unión (Unión-China)
+      - CO002882   # El Tambo
+      - CO002878   # Terminal de San Pedro de los Milagros
+      - CO001355   # Terminal de Entrerríos
+    run_times: [0, null, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        frequency: {start: "04:30", end: "19:30", headway_min: 45}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        frequency: {start: "04:10", end: "18:25", headway_min: 45}
+
+  - id: medellin-horizontes
+    long_name: Medellín - Horizontes (Sopetrán)
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO002796   # Terminal de Horizontes
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["16:30"]
+      - days: [sun]
+        departures: ["14:00"]
+
+  - id: belmira-labores
+    long_name: Belmira - Labores
+    stops:
+      - CO001346   # Terminal de Belmira
+      - CO002883   # Labores
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:40", "07:40", "13:15", "16:45"]
+        return_departures: ["04:45", "10:00", "12:30", "17:15"]
+
+  - id: entrerrios-labores
+    long_name: Entrerríos - Labores
+    stops:
+      - CO001355   # Terminal de Entrerríos
+      - CO002883   # Labores
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:45", "08:45", "10:00", "14:30", "16:00", "18:00"]
+        return_departures: ["04:45", "06:00", "10:00", "12:30", "17:15"]
