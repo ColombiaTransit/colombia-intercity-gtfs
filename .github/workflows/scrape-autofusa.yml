@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "17 6 * * 1"
   workflow_dispatch:
+    inputs:
+      scrape:
+        description: "Scrape the site (false: only regenerate operator.yaml from raw/latest.csv)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -24,7 +29,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Scrape and generate
-        run: python scripts/scrapers/autofusa.py
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+        run: python scripts/scrapers/autofusa.py ${{ inputs.scrape == false && '--no-scrape' || '' }}
       - name: GraphHopper segments
         env:
           GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}

@@ -6,13 +6,14 @@ operators/autofusa/operator.yaml.
 
 For every origin/destination pair of the search form one POST per sample day. Results are written
 to operators/autofusa/raw/latest.csv. Departures from one origin at the same time towards destinations
-in the same direction (within 50 degrees) are merged into one trip ending at the furthest destination.
+on the way (road via it at most 5% longer than direct, GraphHopper road distances cached in
+operators/autofusa/road_km.csv) are merged into one trip ending at the furthest destination.
 """
 import argparse
 import csv
 import datetime as dt
 import html
-import math
+import os
 import re
 import sys
 import time
@@ -21,7 +22,8 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from gtfslib import OPERATORS_DIR, haversine_km, load_stops  # noqa: E402
+from gtfslib import OPERATORS_DIR, load_stops  # noqa: E402
+from segments import GraphHopper  # noqa: E402
 
 BASE = "https://www.autofusa.com/"
 OP = OPERATORS_DIR / "autofusa"
@@ -100,24 +102,55 @@ def scrape(delay):
     return rows
 
 
-def bearing(a, b):
-    la1, lo1, la2, lo2 = map(math.radians, (float(a["lat"]), float(a["lon"]), float(b["lat"]), float(b["lon"])))
-    y = math.sin(lo2 - lo1) * math.cos(la2)
-    x = math.cos(la1) * math.sin(la2) - math.sin(la1) * math.cos(la2) * math.cos(lo2 - lo1)
-    return math.degrees(math.atan2(y, x)) % 360
+class Road:
+    """Road distances (km) between stops from GraphHopper, cached in operators/autofusa/road_km.csv."""
+    FILE = OP / "road_km.csv"
+
+    def __init__(self, stops):
+        self.stops = stops
+        self.km = {}
+        if self.FILE.exists():
+            for r in csv.DictReader(open(self.FILE, encoding="utf-8")):
+                self.km[(r["from_stop"], r["to_stop"])] = float(r["km"])
+        url = os.environ.get("GRAPHHOPPER_URL", "")
+        self.gh = GraphHopper(url) if url else None
+        self.used = set()
+
+    def __call__(self, a, b):
+        self.used.add((a, b))
+        if (a, b) not in self.km and self.gh:
+            sa, sb = dict(self.stops[a], stop_id=a), dict(self.stops[b], stop_id=b)
+            try:
+                self.km[(a, b)] = round(self.gh.route(sa, sb)[0] / 1000, 1)
+            except RuntimeError as e:
+                print(e, file=sys.stderr)
+        return self.km.get((a, b))
+
+    def save(self):
+        with open(self.FILE, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["from_stop", "to_stop", "km"])
+            for k in sorted(self.used & set(self.km)):
+                w.writerow([*k, self.km[k]])
 
 
-def merge(origin, dests, stops, max_angle=50):
-    """Group destinations reached by one departure into stop patterns (same direction, by distance)."""
-    left = sorted(set(dests), key=lambda s: -haversine_km(stops[origin], stops[s]))
+def merge(origin, dests, road, tolerance=1.05):
+    """Group destinations served by departures at the same time from one origin into trips: a destination
+    is an intermediate stop of the trip to a further destination when the road via it is at most 5% longer
+    than the direct road. Without a known road distance destinations stay separate trips."""
+    dist = {s: road(origin, s) for s in set(dests)}
+    left = sorted(dist, key=lambda s: -(dist[s] or 0))
     patterns = []
     while left:
         far = left.pop(0)
-        bf = bearing(stops[origin], stops[far])
-        group = [s for s in left if abs((bearing(stops[origin], stops[s]) - bf + 180) % 360 - 180) <= max_angle]
+        group = []
+        if dist[far]:
+            for s in left:
+                via = road(s, far)
+                if dist[s] and via and dist[s] + via <= tolerance * dist[far]:
+                    group.append(s)
         left = [s for s in left if s not in group]
-        seq = sorted(group, key=lambda s: haversine_km(stops[origin], stops[s])) + [far]
-        patterns.append(tuple([origin] + seq))
+        patterns.append(tuple([origin] + sorted(group, key=lambda s: dist[s]) + [far]))
     return patterns
 
 
@@ -139,8 +172,9 @@ def generate(rows):
             continue
         by.setdefault((r["day_type"], o, r["time"]), set()).add(d)
     pats = {}
-    for (day_type, o, t), ds in by.items():
-        for p in merge(o, ds, stops):
+    road = Road(stops)
+    for (day_type, o, t), ds in sorted(by.items()):
+        for p in merge(o, ds, road):
             pats.setdefault(p, {}).setdefault(day_type, set()).add(t)
     days = {"weekday": "[mon, tue, wed, thu, fri]", "sat": "[sat]", "sun": "[sun]"}
     dates = sorted({(r["day_type"], r["date"]) for r in rows})
@@ -151,8 +185,8 @@ def generate(rows):
            "", "notes: |",
            "  Only departures offered in the online ticket search; the full timetable may have more.",
            "  Sample days: next Wednesday (used for Monday-Friday), Saturday and Sunday. Holidays not modelled.",
-           "  Departures from one origin at the same time towards destinations in the same direction (within",
-           "  50 degrees) are merged into one trip ending at the furthest destination; stop order by distance.",
+           "  Departures from one origin at the same time towards destinations on the way (road via the stop at most",
+           "  5% longer, GraphHopper distances) are merged into one trip ending at the furthest destination.",
            "  Run times and shapes from the org GraphHopper server (bus).",
            f"  Places without a colombia-stops id (trips skipped): {', '.join(unmapped) or 'none'}.",
            "", "routes:"]
@@ -172,6 +206,7 @@ def generate(rows):
             out += [f"      - days: {days[dtp]}",
                     "        departures: [" + ", ".join(f'"{t}"' for t in sorted(times)) + "]"]
         out.append("")
+    road.save()
     (OP / "operator.yaml").write_text("\n".join(out), encoding="utf-8")
     print(f"{len(pats)} routes, {sum(len(t) for v in pats.values() for t in v.values())} departures; unmapped: {unmapped}")
 
