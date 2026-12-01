@@ -112,9 +112,9 @@ def build(cfg, stops, out_dir):
                                               "saturday", "sunday", "start_date", "end_date"]),
         "feed_info.txt": table([{"feed_publisher_name": "ColombiaTransit",
                                  "feed_publisher_url": "https://github.com/ColombiaTransit/colombia-intercity-gtfs",
-                                 "feed_lang": "es", "feed_start_date": start, "feed_end_date": end,
+                                 "feed_lang": "es", "feed_contact_url": "https://github.com/ColombiaTransit/colombia-intercity-gtfs/issues", "feed_start_date": start, "feed_end_date": end,
                                  "feed_version": dt.date.today().isoformat()}],
-                               ["feed_publisher_name", "feed_publisher_url", "feed_lang", "feed_start_date",
+                               ["feed_publisher_name", "feed_publisher_url", "feed_lang", "feed_contact_url", "feed_start_date",
                                 "feed_end_date", "feed_version"]),
     }
     if t["shapes"]:
