@@ -1,0 +1,100 @@
+name: release
+
+# Builds all operator feeds, merges them into one feed (scripts/merge.py: ids prefixed per operator,
+# every stop once), validates the merged feed and publishes it as a GitHub release when its content
+# changed since the latest release.
+on:
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Publish even if the content did not change"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FEED: colombia-intercity-gtfs
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Build operator feeds
+        run: python scripts/build.py --all --out dist
+
+      - name: Merge
+        id: merge
+        run: |
+          python scripts/merge.py dist/*.zip --out "merged/$FEED.zip" | tee merge.log
+          echo "sha=$(cat merged/$FEED.sha256)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Validate merged feed
+        run: |
+          curl -sL -o gv.jar https://github.com/MobilityData/gtfs-validator/releases/download/v7.1.0/gtfs-validator-7.1.0-cli.jar
+          java -jar gv.jar -i "merged/$FEED.zip" -o report -c co > /dev/null
+          python - <<'PY' | tee notices.md
+          import json
+          r = json.load(open("report/report.json"))
+          for x in sorted(r["notices"], key=lambda x: ("ERROR", "WARNING", "INFO").index(x["severity"])):
+              print(f"| {x['severity']} | {x['code']} | {x['totalNotices']} |")
+          PY
+          errors=$(python -c "import json;r=json.load(open('report/report.json'));print(sum(x['totalNotices'] for x in r['notices'] if x['severity']=='ERROR'))")
+          echo "errors: $errors"
+          [ "$errors" = "0" ]
+
+      - name: Changed since latest release?
+        id: diff
+        run: |
+          prev=$(gh release download --pattern "$FEED.sha256" --output - 2>/dev/null || true)
+          echo "previous: ${prev:-none}"
+          if [ "$prev" = "${{ steps.merge.outputs.sha }}" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish release
+        if: steps.diff.outputs.publish == 'true'
+        run: |
+          sha=${{ steps.merge.outputs.sha }}
+          tag="feed-$(date -u +%Y-%m-%d)-${sha:0:8}"
+          cp report/report.html "merged/validation-report.html"
+          {
+            echo "Merged GTFS feed of all operators in this repository with a timetable."
+            echo
+            echo "\`$(tail -1 merge.log)\`"
+            echo
+            echo "| operator | routes | trips | stops |"
+            echo "|---|---|---|---|"
+            python -c "import json;[print(f\"| {x['name']} ({x['slug']}) | {x['routes']} | {x['trips']} | {x['stops']} |\") for x in json.load(open('dist/index.json')) if 'feed' in x]"
+            echo
+            echo "MobilityData GTFS validator 7.1.0 (country CO):"
+            echo
+            echo "| severity | notice | count |"
+            echo "|---|---|---|"
+            cat notices.md
+          } > notes.md
+          gh release create "$tag" "merged/$FEED.zip" "merged/$FEED.sha256" merged/validation-report.html \
+            --title "Feed $(date -u +%Y-%m-%d) (${sha:0:8})" --notes-file notes.md --latest
+          echo "Published $tag" >> "$GITHUB_STEP_SUMMARY"
