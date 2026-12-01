@@ -1,0 +1,48 @@
+# Cootransda - Cooperativa de Transportadores de Donmatías
+agency:
+  name: Cootransda
+  url: https://cootransda.com/
+  phone: "+57 312 834 9798"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://cootransda.com/horarios/ (Donmatías - Medellín, Donmatías - Santa Rosa), checked 2026-12-01
+  - terminalesmedellin.com (Cootransda at Terminal del Norte)
+
+notes: |
+  Domingos y festivos: first departure Donmatías 5:30, Medellín 7:15 (earlier departures dropped);
+  modelled as Sunday, holidays not modelled. Donmatías - Santa Rosa: days not stated, assumed daily.
+  Run times and shapes from the org GraphHopper server (bus).
+
+routes:
+  - id: donmatias-medellin
+    long_name: Donmatías - Medellín (Terminal del Norte)
+    stops:
+      - CO001495   # Terminal de Donmatías
+      - CO001433   # Terminal del Norte
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["04:15", "04:45", "05:30", "06:30", "07:15", "08:15", "09:15", "09:45", "10:30",
+                     "11:15", "12:00", "13:15", "14:00", "14:30", "15:15", "16:15", "17:15", "18:30"]
+        return_departures: ["06:00", "07:15", "08:15", "09:15", "10:15", "11:15", "12:15", "13:15", "14:15",
+                            "15:15", "16:15", "16:45", "17:15", "17:45", "18:15", "19:15", "20:00", "20:30"]
+      - days: [sun]
+        departures: ["05:30", "06:30", "07:15", "08:15", "09:15", "09:45", "10:30",
+                     "11:15", "12:00", "13:15", "14:00", "14:30", "15:15", "16:15", "17:15", "18:30"]
+        return_departures: ["07:15", "08:15", "09:15", "10:15", "11:15", "12:15", "13:15", "14:15",
+                            "15:15", "16:15", "16:45", "17:15", "17:45", "18:15", "19:15", "20:00", "20:30"]
+
+  - id: donmatias-santa-rosa
+    long_name: Donmatías - Santa Rosa de Osos
+    stops:
+      - CO001495   # Terminal de Donmatías
+      - CO001531   # Terminal de Santa Rosa de Osos
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "09:00", "10:00", "11:00", "12:00", "13:00", "16:00"]
+        return_departures: ["07:00", "10:00", "11:00", "12:00", "13:00", "14:00", "17:15"]
