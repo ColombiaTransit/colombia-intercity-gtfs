@@ -14,8 +14,8 @@ sources:
 notes: |
   Only departures offered in the online ticket search; the full timetable may have more.
   Sample days: next Wednesday (used for Monday-Friday), Saturday and Sunday. Holidays not modelled.
-  Departures from one origin at the same time towards destinations in the same direction (within
-  50 degrees) are merged into one trip ending at the furthest destination; stop order by distance.
+  Departures from one origin at the same time towards destinations on the way (road via the stop at most
+  5% longer, GraphHopper distances) are merged into one trip ending at the furthest destination.
   Run times and shapes from the org GraphHopper server (bus).
   Places without a colombia-stops id (trips skipped): CABRERA, PANDI, VENECIA.
 
@@ -52,13 +52,12 @@ routes:
         departures: ["03:00", "04:00", "05:00", "06:00", "07:00", "08:00", "10:00", "12:00", "13:00", "15:00"]
 
   - id: salitre-alpujarra
-    long_name: Terminal Salitre - Terminal de Ibague - Terminal de Dolores - Terminal de Alpujarra
+    long_name: Terminal Salitre - Terminal de Dolores - Terminal de Alpujarra
     stops:
       - CO002035   # Terminal Salitre
-      - CO002028   # Terminal de Ibague
       - CO002316   # Terminal de Dolores
       - CO001374   # Terminal de Alpujarra
-    run_times: [0, null, null, null]
+    run_times: [0, null, null]
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri]
@@ -67,6 +66,22 @@ routes:
         departures: ["06:30", "10:30"]
       - days: [sun]
         departures: ["06:30", "10:30"]
+
+  - id: salitre-san-bernardo
+    long_name: Terminal Salitre - Terminal De Arbelaez - Terminal de San Bernardo
+    stops:
+      - CO002035   # Terminal Salitre
+      - CO001712   # Terminal De Arbelaez
+      - CO001980   # Terminal de San Bernardo
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["05:00", "08:00"]
+      - days: [sat]
+        departures: ["05:00", "08:00"]
+      - days: [sun]
+        departures: ["05:00", "08:00"]
 
   - id: salitre-ibague
     long_name: Terminal Salitre - Terminal de Ibague
@@ -77,53 +92,19 @@ routes:
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri]
-        departures: ["03:45", "04:15", "11:30", "12:30", "13:30", "15:30", "16:30", "17:15"]
+        departures: ["03:45", "04:15", "05:30", "06:30", "08:00", "10:30", "11:30", "12:30", "13:30", "15:30", "16:30", "17:15"]
       - days: [sat]
-        departures: ["03:45", "04:15", "11:30", "12:30", "13:30", "15:30", "16:30", "17:15"]
+        departures: ["03:45", "04:15", "05:30", "06:30", "08:00", "10:30", "11:30", "12:30", "13:30", "15:30", "16:30", "17:15"]
       - days: [sun]
-        departures: ["03:45", "04:15", "11:30", "12:30", "13:30", "15:30", "16:30", "17:15"]
+        departures: ["03:45", "04:15", "05:30", "06:30", "08:00", "10:30", "11:30", "12:30", "13:30", "15:30", "16:30", "17:15"]
 
   - id: salitre-ibague-2
-    long_name: Terminal Salitre - Icononzo - Terminal de Ibague
-    stops:
-      - CO002035   # Terminal Salitre
-      - CO002781   # Icononzo
-      - CO002028   # Terminal de Ibague
-    run_times: [0, null, null]
-    bidirectional: false
-    service:
-      - days: [mon, tue, wed, thu, fri]
-        departures: ["05:30"]
-      - days: [sat]
-        departures: ["05:30"]
-      - days: [sun]
-        departures: ["05:30"]
-
-  - id: salitre-ibague-3
-    long_name: Terminal Salitre - Terminal De Arbelaez - Terminal de San Bernardo - Terminal de Ibague
-    stops:
-      - CO002035   # Terminal Salitre
-      - CO001712   # Terminal De Arbelaez
-      - CO001980   # Terminal de San Bernardo
-      - CO002028   # Terminal de Ibague
-    run_times: [0, null, null, null]
-    bidirectional: false
-    service:
-      - days: [mon, tue, wed, thu, fri]
-        departures: ["08:00"]
-      - days: [sat]
-        departures: ["08:00"]
-      - days: [sun]
-        departures: ["08:00"]
-
-  - id: salitre-ibague-4
-    long_name: Terminal Salitre - Terminal de Fusagasuga - Icononzo - Terminal de Ibague
+    long_name: Terminal Salitre - Terminal de Fusagasuga - Terminal de Ibague
     stops:
       - CO002035   # Terminal Salitre
       - CO002354   # Terminal de Fusagasuga
-      - CO002781   # Icononzo
       - CO002028   # Terminal de Ibague
-    run_times: [0, null, null, null]
+    run_times: [0, null, null]
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri]
@@ -133,13 +114,27 @@ routes:
       - days: [sun]
         departures: ["14:00"]
 
-  - id: salitre-girardot
-    long_name: Terminal Salitre - Terminal de Melgar - Terminal de Girardot
+  - id: salitre-melgar
+    long_name: Terminal Salitre - Terminal de Melgar
     stops:
       - CO002035   # Terminal Salitre
       - CO002095   # Terminal de Melgar
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["03:50", "06:20", "07:50", "09:50", "14:20"]
+      - days: [sat]
+        departures: ["03:50", "06:20", "07:50", "09:50", "14:20"]
+      - days: [sun]
+        departures: ["03:50", "06:20", "07:50", "09:50", "14:20"]
+
+  - id: salitre-girardot
+    long_name: Terminal Salitre - Terminal de Girardot
+    stops:
+      - CO002035   # Terminal Salitre
       - CO002184   # Terminal de Girardot
-    run_times: [0, null, null]
+    run_times: [0, null]
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri]
@@ -158,28 +153,11 @@ routes:
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri]
-        departures: ["13:00"]
+        departures: ["05:00", "13:00"]
       - days: [sat]
-        departures: ["13:00"]
+        departures: ["05:00", "13:00"]
       - days: [sun]
-        departures: ["13:00"]
-
-  - id: salitre-dolores-2
-    long_name: Terminal Salitre - Terminal De Arbelaez - Terminal de San Bernardo - Terminal de Dolores
-    stops:
-      - CO002035   # Terminal Salitre
-      - CO001712   # Terminal De Arbelaez
-      - CO001980   # Terminal de San Bernardo
-      - CO002316   # Terminal de Dolores
-    run_times: [0, null, null, null]
-    bidirectional: false
-    service:
-      - days: [mon, tue, wed, thu, fri]
-        departures: ["05:00"]
-      - days: [sat]
-        departures: ["05:00"]
-      - days: [sun]
-        departures: ["05:00"]
+        departures: ["05:00", "13:00"]
 
   - id: salitre-fusagasuga
     long_name: Terminal Salitre - Terminal de Fusagasuga
@@ -196,14 +174,28 @@ routes:
       - days: [sun]
         departures: ["04:40", "06:00", "12:00"]
 
-  - id: salitre-de-prado
-    long_name: Terminal Salitre - Terminal De Purificación - Terminal de Saldaña - Terminal De Prado
+  - id: salitre-de-purificaci-n
+    long_name: Terminal Salitre - Terminal de Saldaña - Terminal De Purificación
     stops:
       - CO002035   # Terminal Salitre
-      - CO002406   # Terminal De Purificación
       - CO001777   # Terminal de Saldaña
+      - CO002406   # Terminal De Purificación
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["04:30"]
+      - days: [sat]
+        departures: ["04:30"]
+      - days: [sun]
+        departures: ["04:30"]
+
+  - id: salitre-de-prado
+    long_name: Terminal Salitre - Terminal De Prado
+    stops:
+      - CO002035   # Terminal Salitre
       - CO002407   # Terminal De Prado
-    run_times: [0, null, null, null]
+    run_times: [0, null]
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri]
@@ -214,6 +206,21 @@ routes:
         departures: ["04:30"]
 
   - id: salitre-icononzo
+    long_name: Terminal Salitre - Icononzo
+    stops:
+      - CO002035   # Terminal Salitre
+      - CO002781   # Icononzo
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["05:30", "14:00"]
+      - days: [sat]
+        departures: ["05:30", "14:00"]
+      - days: [sun]
+        departures: ["05:30", "14:00"]
+
+  - id: salitre-icononzo-2
     long_name: Terminal Salitre - Terminal de Fusagasuga - Icononzo
     stops:
       - CO002035   # Terminal Salitre
