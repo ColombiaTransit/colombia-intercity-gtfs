@@ -5,10 +5,13 @@ on:
     inputs:
       bbox:
         description: "south,west,north,east"
-        required: true
+        required: false
       names:
         description: "name regex, e.g. Hatillo|Matazano"
-        required: true
+        required: false
+      municipality_of:
+        description: "lat,lon;lat,lon -> municipality (admin_level 8) of each point"
+        required: false
 
 permissions:
   contents: read
@@ -26,8 +29,10 @@ jobs:
           OVERPASS_URL: ${{ vars.OVERPASS_URL }}
           BBOX: ${{ inputs.bbox }}
           NAMES: ${{ inputs.names }}
-        run: python scripts/overpass_lookup.py --bbox "$BBOX" --names "$NAMES" --out candidates.csv
+          MUNI: ${{ inputs.municipality_of }}
+        run: python scripts/overpass_lookup.py --bbox "$BBOX" --names "$NAMES" --municipality-of "$MUNI" --out candidates.csv
       - uses: actions/upload-artifact@v5
         with:
           name: overpass-candidates
           path: candidates.csv
+          if-no-files-found: ignore

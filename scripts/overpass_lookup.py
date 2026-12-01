@@ -44,10 +44,19 @@ def post(q):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--bbox", required=True, help="south,west,north,east")
-    ap.add_argument("--names", required=True, help="regex on name (case-insensitive)")
+    ap.add_argument("--bbox", default="", help="south,west,north,east")
+    ap.add_argument("--names", default="", help="regex on name (case-insensitive)")
+    ap.add_argument("--municipality-of", default="",
+                    help="comma-separated lat,lon;lat,lon points: print the admin_level 8 area of each")
     ap.add_argument("--out", default="overpass_candidates.csv")
     a = ap.parse_args()
+    if a.municipality_of:
+        for pt in a.municipality_of.split(";"):
+            lat, lon = pt.split(",")
+            d = post(f'[out:json];is_in({lat},{lon})->.a;area.a["admin_level"="8"];out tags;')
+            names = [e["tags"].get("name", "") for e in d.get("elements", [])]
+            print(f"{lat},{lon} -> {'; '.join(names) or '?'}")
+        return
     rx = a.names.replace('"', '\\"')
     q = f"""[out:json][timeout:120];
 (
