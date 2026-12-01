@@ -17,7 +17,7 @@ import urllib.request
 
 from gtfslib import OPERATORS_DIR, load_operator, load_stops, operator_slugs
 
-FIELDS = ["from_stop", "to_stop", "distance_m", "time_s", "source"]
+FIELDS = ["from_stop", "to_stop", "distance_m", "time_s", "source", "geometry"]
 
 
 def read_segments(slug):
@@ -26,6 +26,21 @@ def read_segments(slug):
         return {}
     with open(p, newline="", encoding="utf-8") as f:
         return {(r["from_stop"], r["to_stop"]): r for r in csv.DictReader(f)}
+
+
+def encode_polyline(points, precision=5):
+    """Google encoded polyline of [(lat, lon), ...]."""
+    out, plat, plon, f = [], 0, 0, 10 ** precision
+    for lat, lon in points:
+        ilat, ilon = round(lat * f), round(lon * f)
+        for d in (ilat - plat, ilon - plon):
+            v = ~(d << 1) if d < 0 else d << 1
+            while v >= 0x20:
+                out.append(chr((0x20 | (v & 0x1f)) + 63))
+                v >>= 5
+            out.append(chr(v + 63))
+        plat, plon = ilat, ilon
+    return "".join(out)
 
 
 class GraphHopper:
@@ -39,7 +54,7 @@ class GraphHopper:
         pts = [("point", f"{a['lat']},{a['lon']}"), ("point", f"{b['lat']},{b['lon']}")]
         for path in ("route", "api/1/route"):
             for prof in (("profile", "bus"),):
-                q = urllib.parse.urlencode(pts + [prof, ("calc_points", "false"), ("instructions", "false")])
+                q = urllib.parse.urlencode(pts + [prof, ("calc_points", "true"), ("points_encoded", "false"), ("instructions", "false")])
                 yield self.base + path + "?" + q
 
     def route(self, a, b):
@@ -56,7 +71,8 @@ class GraphHopper:
                 if self.working is None:
                     self.working = i
                     print(f"using {url.split('?')[0]}", file=sys.stderr)
-                return round(p["distance"]), round(p["time"] / 1000)
+                coords = [(c[1], c[0]) for c in p["points"]["coordinates"]]   # (lat, lon)
+                return round(p["distance"]), round(p["time"] / 1000), encode_polyline(coords)
             except (urllib.error.HTTPError, urllib.error.URLError, KeyError, IndexError, json.JSONDecodeError) as e:
                 body = e.read()[:200] if isinstance(e, urllib.error.HTTPError) else ""
                 last = f"{url.split('?')[0]}: {e} {body!r}"
@@ -87,15 +103,16 @@ def main():
                 back = r.get("return_stops") or seq[::-1]
                 pairs += list(zip(back, back[1:]))
         for a, b in dict.fromkeys(pairs):
-            if (a, b) in segs:
+            if (a, b) in segs and segs[(a, b)].get("geometry"):
                 continue
             try:
-                dist, t = gh.route(stops[a], stops[b])
+                dist, t, geom = gh.route(stops[a], stops[b])
             except RuntimeError as e:
                 print(f"✗ {slug}: {e}", file=sys.stderr)
                 failed = True
                 continue
-            segs[(a, b)] = {"from_stop": a, "to_stop": b, "distance_m": dist, "time_s": t, "source": "graphhopper"}
+            segs[(a, b)] = {"from_stop": a, "to_stop": b, "distance_m": dist, "time_s": t, "source": "graphhopper",
+                            "geometry": geom}
             print(f"{slug}: {a} -> {b}: {dist / 1000:.1f} km, {t / 60:.0f} min")
         keep = [segs[p] for p in dict.fromkeys(pairs) if p in segs]
         with open(OPERATORS_DIR / slug / "segments.csv", "w", newline="", encoding="utf-8") as f:
