@@ -21,10 +21,8 @@ notes: |
   Days of operation are not stated except: on Sundays and holidays the first bus from
   Yarumal leaves at 4:40 am (instead of 4:00). Assumed daily otherwise.
   Holidays (festivos) are not modelled yet.
-  Fare stops not yet in colombia-stops (to add): Hatillo, Matazano, Riogrande, La Cabaña,
-  Hoyo Rico, El Roble, Vallecitos, El Chaquiro, La Piedra, Los Llanos (de Cuivá),
-  La Teresita, Manicomio. Don Matías and Santa Rosa de Osos use the town terminal
-  (exact stopping place to be confirmed).
+  Stop order follows the fare table; places along Ruta 25 are OSM place points
+  (colombia-stops CO002823-CO002833, CO000094), not exact stopping places.
 
 # Fares in COP incl. taxes, as published (not exported to GTFS yet).
 fares:
@@ -38,9 +36,24 @@ fares:
 routes:
   - id: medellin-yarumal
     long_name: Medellín - Yarumal
-    # Terminal del Norte -> Don Matías -> Santa Rosa de Osos -> Terminal de Yarumal
-    stops: [CO001433, CO001495, CO001531, CO001394]
-    run_times: [0, null, null, 180]
+    stops:
+      - CO001433   # Terminal del Norte (Medellín)
+      - CO002823   # El Hatillo
+      - CO002824   # Matasano
+      - CO001495   # Don Matías
+      - CO000094   # Riogrande
+      - CO002825   # La Cabaña
+      - CO002826   # Hoyorrico
+      - CO001531   # Santa Rosa de Osos
+      - CO002827   # El Roble
+      - CO002828   # Vallecitos
+      - CO002829   # El Chaquiro
+      - CO002830   # La Piedra
+      - CO002831   # Llanos de Cuivá
+      - CO002832   # La Teresita
+      - CO002833   # El Manicomio
+      - CO001394   # Terminal de Yarumal
+    run_times: [0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 180]
     service:
       - days: [mon, tue, wed, thu, fri, sat]
         departures: ["05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00",
