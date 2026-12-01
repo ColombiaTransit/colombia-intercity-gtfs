@@ -38,17 +38,23 @@ routes:
     run_times: [0, 50]                 # minutes from the first stop; null = estimate
                                        # from distance (exported with timepoint=0)
     bidirectional: true                # default true: a return trip is generated
+    return_stops: [...]                # optional, if the return trip uses other stops
+    return_run_times: [...]            # optional, default: all estimated
     service:
       - days: [mon, tue, wed, thu, fri, sat]
         departures: ["06:00", "08:00"]
         return_departures: ["07:00"]   # optional, default = departures
       - days: [sun]
-        frequency: {start: "06:00", end: "18:00", headway_min: 60}
+        direction: outbound            # both (default) | outbound | return
+        frequency:                     # expanded into departures, end inclusive
+          - {start: "06:00", end: "12:00", headway_min: 20}
+          - {start: "12:30", end: "18:00", headway_min: 30}
 ```
 
 Terminals without coordinates take the coordinates of their parent city.
 
-Unknown intermediate times (`null` in `run_times`) are spread over the known times in proportion
+A `null` last run time means the whole trip time is unknown: it is then taken from the
+GraphHopper segments (required). Unknown intermediate times (`null` in `run_times`) are spread over the known times in proportion
 to road travel time from `operators/<slug>/segments.csv`, or straight-line distance if that file
 has no entry. Fill it with the *segments* workflow (Actions → segments → run on the operator's
 branch), which asks the org GraphHopper server (`GRAPHHOPPER_URL`) for each pair of consecutive

@@ -82,10 +82,10 @@ def main():
         pairs = []
         for r in cfg.get("routes") or []:
             seq = r.get("stops") or []
-            for a, b in zip(seq, seq[1:]):
-                pairs += [(a, b)]
-                if r.get("bidirectional", True):
-                    pairs += [(b, a)]
+            pairs += list(zip(seq, seq[1:]))
+            if r.get("bidirectional", True):
+                back = r.get("return_stops") or seq[::-1]
+                pairs += list(zip(back, back[1:]))
         for a, b in dict.fromkeys(pairs):
             if (a, b) in segs:
                 continue

@@ -93,12 +93,23 @@ def validate(cfg, stops):
                 e.append(f"{where}: stop {s} has no coordinates (not even via parent)")
         if cfg.get("status") != "timetable":
             continue
-        rt = r.get("run_times")
-        known = [x for x in (rt or []) if x is not None]
-        if (not rt or len(rt) != len(seq) or rt[0] != 0 or rt[-1] is None
-                or any(b < a for a, b in zip(known, known[1:]))):
-            e.append(f"{where}: run_times must start at 0, end with a number, be non-decreasing "
-                     "and match the number of stops (null = estimate from distance)")
+        for key, sq in (("run_times", seq), ("return_run_times", r.get("return_stops"))):
+            rt = r.get(key)
+            if rt is None:
+                if key == "run_times":
+                    e.append(f"{where}: run_times is required when status is timetable")
+                continue
+            known = [x for x in rt if x is not None]
+            if len(rt) != len(sq or []) or rt[0] != 0 or any(y < x for x, y in zip(known, known[1:])):
+                e.append(f"{where}: {key} must start at 0, be non-decreasing and match the number of stops "
+                         "(null = estimate; a null last value needs segments.csv)")
+        rs = r.get("return_stops")
+        if rs is not None:
+            if not r.get("bidirectional", True):
+                e.append(f"{where}: return_stops given but bidirectional is false")
+            for s in rs:
+                if s not in stops:
+                    e.append(f"{where}: unknown stop_id {s} in return_stops")
         svc = r.get("service") or []
         if not svc:
             e.append(f"{where}: service is required when status is timetable")
@@ -107,17 +118,21 @@ def validate(cfg, stops):
             days = sv.get("days") or []
             if not days or any(d not in DAYS for d in days):
                 e.append(f"{sw}: days must be a non-empty subset of {DAYS}")
+            if sv.get("direction", "both") not in ("both", "outbound", "return"):
+                e.append(f"{sw}: direction must be both, outbound or return")
+            if sv.get("direction") == "return" and not r.get("bidirectional", True):
+                e.append(f"{sw}: direction return on a one-way route")
             deps, freq = sv.get("departures"), sv.get("frequency")
             if bool(deps) == bool(freq):
                 e.append(f"{sw}: give exactly one of departures or frequency")
-            for t in deps or []:
+            for t in (deps or []) + (sv.get("return_departures") or []):
                 if not TIME_RE.match(str(t)):
                     e.append(f"{sw}: bad time {t!r} (use HH:MM)")
-            if freq:
+            for f in ([freq] if isinstance(freq, dict) else freq or []):
                 for k in ("start", "end"):
-                    if not TIME_RE.match(str(freq.get(k, ""))):
+                    if not TIME_RE.match(str(f.get(k, ""))):
                         e.append(f"{sw}: frequency.{k} must be HH:MM")
-                if not isinstance(freq.get("headway_min"), int) or freq["headway_min"] <= 0:
+                if not isinstance(f.get("headway_min"), int) or f["headway_min"] <= 0:
                     e.append(f"{sw}: frequency.headway_min must be a positive integer")
     return e
 
@@ -144,6 +159,13 @@ def fill_run_times(seq, rt, stops, segments=None):
     Returns (minutes list, exact flags)."""
     segments = segments or {}
     out, exact = list(rt), [x is not None for x in rt]
+    if out[-1] is None:
+        legs = list(zip(seq, seq[1:]))
+        missing = [l for l in legs if l not in segments]
+        if missing:
+            raise ValueError(f"last run time unknown and no segments for {missing} (run the segments workflow)")
+        known = max(k for k, x in enumerate(out) if x is not None)
+        out[-1] = out[known] + round(sum(segments[l] for l in legs[known:]) / 60)
     i = 0
     while i < len(out) - 1:
         j = i + 1
@@ -162,3 +184,17 @@ def fill_run_times(seq, rt, stops, segments=None):
             out[k] = round(out[i] + frac * (out[j] - out[i]))
         i = j
     return out, exact
+
+
+def expand_departures(spec):
+    """departures list, or frequency {start,end,headway_min} (or a list of them) -> sorted HH:MM list."""
+    if spec.get("departures"):
+        return list(spec["departures"])
+    out = []
+    freq = spec["frequency"]
+    for f in [freq] if isinstance(freq, dict) else freq:
+        t, end = to_minutes(f["start"]), to_minutes(f["end"])
+        while t <= end:
+            out.append(f"{t // 60:02d}:{t % 60:02d}")
+            t += f["headway_min"]
+    return sorted(dict.fromkeys(out), key=to_minutes)
