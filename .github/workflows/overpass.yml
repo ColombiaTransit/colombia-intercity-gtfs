@@ -1,0 +1,33 @@
+name: overpass-lookup
+
+on:
+  workflow_dispatch:
+    inputs:
+      bbox:
+        description: "south,west,north,east"
+        required: true
+      names:
+        description: "name regex, e.g. Hatillo|Matazano"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Query org Overpass server
+        env:
+          OVERPASS_URL: ${{ vars.OVERPASS_URL }}
+          BBOX: ${{ inputs.bbox }}
+          NAMES: ${{ inputs.names }}
+        run: python scripts/overpass_lookup.py --bbox "$BBOX" --names "$NAMES" --out candidates.csv
+      - uses: actions/upload-artifact@v5
+        with:
+          name: overpass-candidates
+          path: candidates.csv
