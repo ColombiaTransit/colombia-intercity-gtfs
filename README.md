@@ -54,6 +54,19 @@ routes:
 
 Terminals without coordinates take the coordinates of their parent city.
 
+### Holidays (festivos) and puentes
+
+Colombian holidays come from the Python `holidays` package (`holidays.Colombia`). Per route:
+
+- `holiday_as: sun` (on the operator or a route): on a holiday the Sunday services run instead of
+  the regular ones ("domingos y festivos"). Without it, holidays follow the normal weekday timetable.
+- `days: [holiday]`: a service that runs only on holidays (replaces the regular services that day).
+- `days: [puente_sat]`, `[puente_sun]`, `[puente_mon]`, `[puente_tue]`: services for the long weekend
+  around a holiday moved to Monday (Ley Emiliani): Saturday and Sunday before, the holiday Monday
+  and the Tuesday after. On those days they replace the route's regular services.
+
+Weekday services go to `calendar.txt`, the exceptions to `calendar_dates.txt`.
+
 A `null` last run time means the whole trip time is unknown: it is then taken from the
 GraphHopper segments (required). Unknown intermediate times (`null` in `run_times`) are spread over the known times in proportion
 to road travel time from `operators/<slug>/segments.csv`, or straight-line distance if that file

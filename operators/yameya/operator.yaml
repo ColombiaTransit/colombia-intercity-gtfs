@@ -8,6 +8,7 @@ agency:
   lang: es
 
 status: timetable
+holiday_as: sun   # holidays (festivos) run the Sunday timetable
 
 sources:
   - https://yameya.co/?page_id=692 (Horarios, tarifas y reservas), checked 2026-12-01

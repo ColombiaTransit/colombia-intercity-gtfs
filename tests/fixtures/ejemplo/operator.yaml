@@ -17,6 +17,10 @@ routes:
         return_departures: ["07:00", "14:00"]
       - days: [sat, sun]
         frequency: {start: "07:00", end: "18:00", headway_min: 60}
+      - days: [holiday]
+        departures: ["09:00"]
+      - days: [puente_mon]
+        departures: ["10:00", "16:00"]
   - id: duitama-siachoque
     stops: [CO002304, CO002321, CO002328]
     run_times: [0, 40, 75]

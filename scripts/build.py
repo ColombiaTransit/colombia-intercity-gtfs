@@ -27,6 +27,61 @@ def hhmmss(m):
     return f"{m // 60:02d}:{m % 60:02d}:00"
 
 
+def service_id(route_id, days):
+    return route_id + ":" + "-".join(days)
+
+
+def calendar_tables(route_services, start, end):
+    """calendar.txt rows for weekday services; calendar_dates.txt rows for holidays and puentes.
+
+    Per route: on a puente day (Saturday-Tuesday around a holiday on Monday) the services with the
+    matching puente_* token run instead of the regular ones; on any other holiday the services with
+    the token "holiday" run, or, with holiday_as (e.g. "sun"), the regular services of that weekday.
+    """
+    d0 = dt.datetime.strptime(start, "%Y%m%d").date()
+    d1 = dt.datetime.strptime(end, "%Y%m%d").date()
+    hol = holiday_dates(d0, d1)
+    puente = {}
+    for h in hol:
+        if h.weekday() == 0:
+            for off, tok in ((-2, "puente_sat"), (-1, "puente_sun"), (0, "puente_mon"), (1, "puente_tue")):
+                puente[h + dt.timedelta(days=off)] = tok
+    cal, cdates = [], []
+    for rid, info in route_services.items():
+        sids = info["sids"]
+        regular = {sid: set(days) for sid, days in sids.items() if all(d in DAYS for d in days)}
+        special = {sid: set(days) for sid, days in sids.items() if sid not in regular}
+        for sid, days in regular.items():
+            cal.append({"service_id": sid, **{DAY_NAMES[d]: int(d in days) for d in DAYS},
+                        "start_date": start, "end_date": end})
+        tokens = set().union(*special.values()) if special else set()
+        if not tokens and not info["holiday_as"]:
+            continue
+        day = d0
+        while day <= d1:
+            wd = DAYS[day.weekday()]
+            natural = {sid for sid, days in regular.items() if wd in days}
+            target = None
+            if puente.get(day) in tokens:
+                target = {sid for sid, days in special.items() if puente[day] in days}
+            elif day in hol and "holiday" in tokens:
+                target = {sid for sid, days in special.items() if "holiday" in days}
+            elif day in hol and info["holiday_as"]:
+                target = {sid for sid, days in regular.items() if info["holiday_as"] in days}
+            if target is not None:
+                ds = day.strftime("%Y%m%d")
+                cdates += [{"service_id": sid, "date": ds, "exception_type": 2} for sid in sorted(natural - target)]
+                cdates += [{"service_id": sid, "date": ds, "exception_type": 1} for sid in sorted(target - natural)]
+            day += dt.timedelta(days=1)
+    return cal, cdates
+
+
+def holiday_dates(d0, d1):
+    import holidays
+    h = holidays.Colombia(years=range(d0.year, d1.year + 1))
+    return {d for d in h if d0 <= d <= d1}
+
+
 def table(rows, fields):
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=fields, lineterminator="\n")
@@ -41,7 +96,7 @@ def build(cfg, stops, out_dir):
     start = str(cfg.get("valid_from") or dt.date.today().strftime("%Y%m%d")).replace("-", "")
     end = str(cfg.get("valid_until") or (dt.date.today() + dt.timedelta(days=365)).strftime("%Y%m%d")).replace("-", "")
     t = {k: [] for k in ("routes", "trips", "stop_times", "calendar")}
-    used, services, shapes = set(), {}, {}
+    used, shapes, route_services = set(), {}, {}
     segments = read_segments(cfg["slug"])
     geoms = read_geometries(cfg["slug"])
     t["shapes"] = []
@@ -63,9 +118,10 @@ def build(cfg, stops, out_dir):
                 used.update(rs)
             else:
                 directions[1] = (r["stops"][::-1], [rt[-1] - x for x in rt[::-1]], exact[::-1])
+        route_services[r["id"]] = {"holiday_as": r.get("holiday_as", cfg.get("holiday_as")), "sids": {}}
         for j, sv in enumerate(r["service"]):
-            key = tuple(d in sv["days"] for d in DAYS)
-            sid = services.setdefault(key, "S" + "".join("1" if x else "0" for x in key))
+            sid = service_id(r["id"], sv["days"])
+            route_services[r["id"]]["sids"][sid] = sv["days"]
             dirn = sv.get("direction", "both")
             for direction, (seq, drt, dex) in directions.items():
                 if (dirn == "outbound" and direction == 1) or (dirn == "return" and direction == 0):
@@ -93,9 +149,7 @@ def build(cfg, stops, out_dir):
                         t["stop_times"].append({"trip_id": trip_id, "arrival_time": tm, "departure_time": tm,
                                                 "stop_id": s, "stop_sequence": k + 1, "timepoint": int(ex),
                                                 "shape_dist_traveled": round(shp[1][k]) if shp else ""})
-    for key, sid in services.items():
-        t["calendar"].append({"service_id": sid, **{DAY_NAMES[d]: int(x) for d, x in zip(DAYS, key)},
-                              "start_date": start, "end_date": end})
+    t["calendar"], t["calendar_dates"] = calendar_tables(route_services, start, end)
     files = {
         "agency.txt": table([{"agency_id": agency_id, "agency_name": a["name"], "agency_url": a["url"],
                               "agency_timezone": a["timezone"], "agency_lang": a.get("lang", "es"),
@@ -117,6 +171,8 @@ def build(cfg, stops, out_dir):
                                ["feed_publisher_name", "feed_publisher_url", "feed_lang", "feed_contact_url", "feed_start_date",
                                 "feed_end_date", "feed_version"]),
     }
+    if t["calendar_dates"]:
+        files["calendar_dates.txt"] = table(t["calendar_dates"], ["service_id", "date", "exception_type"])
     if t["shapes"]:
         files["shapes.txt"] = table(t["shapes"], ["shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence",
                                                   "shape_dist_traveled"])

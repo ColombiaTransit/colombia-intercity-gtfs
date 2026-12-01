@@ -17,6 +17,7 @@ STOPS_URL = os.environ.get(
 STOPS_CACHE = ROOT / ".cache" / "stops.csv"
 
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+SPECIAL_DAYS = ["holiday", "puente_sat", "puente_sun", "puente_mon", "puente_tue"]
 TIME_RE = re.compile(r"^\d{1,2}:\d{2}$")
 STATUSES = {"routes-only", "timetable"}
 
@@ -70,6 +71,9 @@ def validate(cfg, stops):
     for k in ("name", "url", "timezone"):
         if not a.get(k):
             e.append(f"agency.{k} is required")
+    for where, ha in [("holiday_as", cfg.get("holiday_as"))] + [(f"routes[{i}].holiday_as", r.get("holiday_as")) for i, r in enumerate(cfg.get("routes") or [])]:
+        if ha is not None and ha not in DAYS:
+            e.append(f"{where} must be one of {DAYS}")
     if cfg.get("status") not in STATUSES:
         e.append(f"status must be one of {sorted(STATUSES)}")
     routes = cfg.get("routes") or []
@@ -116,8 +120,10 @@ def validate(cfg, stops):
         for j, sv in enumerate(svc):
             sw = f"{where}.service[{j}]"
             days = sv.get("days") or []
-            if not days or any(d not in DAYS for d in days):
-                e.append(f"{sw}: days must be a non-empty subset of {DAYS}")
+            if not days or any(d not in DAYS + SPECIAL_DAYS for d in days):
+                e.append(f"{sw}: days must be a non-empty subset of {DAYS + SPECIAL_DAYS}")
+            elif any(d in DAYS for d in days) and any(d in SPECIAL_DAYS for d in days):
+                e.append(f"{sw}: do not mix weekdays and {SPECIAL_DAYS} in one service")
             if sv.get("direction", "both") not in ("both", "outbound", "return"):
                 e.append(f"{sw}: direction must be both, outbound or return")
             if sv.get("direction") == "return" and not r.get("bidirectional", True):
