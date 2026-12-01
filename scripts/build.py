@@ -17,7 +17,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from gtfslib import DAYS, ROOT, fill_run_times, read_segments, load_operator, load_stops, operator_slugs, to_minutes, validate
+from gtfslib import DAYS, ROOT, expand_departures, fill_run_times, read_segments, load_operator, load_stops, operator_slugs, to_minutes, validate
 
 DIST = ROOT / "dist"
 DAY_NAMES = dict(zip(DAYS, ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]))
@@ -40,7 +40,7 @@ def build(cfg, stops, out_dir):
     agency_id = cfg["slug"]
     start = str(cfg.get("valid_from") or dt.date.today().strftime("%Y%m%d")).replace("-", "")
     end = str(cfg.get("valid_until") or (dt.date.today() + dt.timedelta(days=365)).strftime("%Y%m%d")).replace("-", "")
-    t = {k: [] for k in ("routes", "trips", "stop_times", "calendar", "frequencies")}
+    t = {k: [] for k in ("routes", "trips", "stop_times", "calendar")}
     used, services = set(), {}
     segments = read_segments(cfg["slug"])
     for r in cfg["routes"]:
@@ -52,31 +52,35 @@ def build(cfg, stops, out_dir):
         })
         used.update(r["stops"])
         rt, exact = fill_run_times(r["stops"], r["run_times"], stops, segments)
-        directions = [(0, r["stops"], rt, exact)]
+        directions = {0: (r["stops"], rt, exact)}
         if r.get("bidirectional", True):
-            directions.append((1, r["stops"][::-1], [rt[-1] - x for x in rt[::-1]], exact[::-1]))
+            if r.get("return_stops"):
+                rs = r["return_stops"]
+                rrt = r.get("return_run_times") or [0] + [None] * (len(rs) - 1)
+                directions[1] = (rs, *fill_run_times(rs, rrt, stops, segments))
+                used.update(rs)
+            else:
+                directions[1] = (r["stops"][::-1], [rt[-1] - x for x in rt[::-1]], exact[::-1])
         for j, sv in enumerate(r["service"]):
             key = tuple(d in sv["days"] for d in DAYS)
             sid = services.setdefault(key, "S" + "".join("1" if x else "0" for x in key))
-            for direction, seq, rt, exact in directions:
+            dirn = sv.get("direction", "both")
+            for direction, (seq, drt, dex) in directions.items():
+                if (dirn == "outbound" and direction == 1) or (dirn == "return" and direction == 0):
+                    continue
                 if direction == 1 and sv.get("return_departures"):
                     deps = sv["return_departures"]
                 else:
-                    deps = sv.get("departures") or [sv["frequency"]["start"]]
+                    deps = expand_departures(sv)
                 for n, dep in enumerate(deps):
                     trip_id = f"{r['id']}_{direction}_{j}_{n}"
                     t["trips"].append({"route_id": r["id"], "service_id": sid, "trip_id": trip_id,
                                        "trip_headsign": stops[seq[-1]]["name"], "direction_id": direction})
                     base = to_minutes(dep)
-                    for k, (s, off, ex) in enumerate(zip(seq, rt, exact)):
+                    for k, (s, off, ex) in enumerate(zip(seq, drt, dex)):
                         tm = hhmmss(base + off)
                         t["stop_times"].append({"trip_id": trip_id, "arrival_time": tm, "departure_time": tm,
                                                 "stop_id": s, "stop_sequence": k + 1, "timepoint": int(ex)})
-                    if sv.get("frequency"):
-                        f = sv["frequency"]
-                        t["frequencies"].append({"trip_id": trip_id, "start_time": hhmmss(to_minutes(f["start"])),
-                                                 "end_time": hhmmss(to_minutes(f["end"])),
-                                                 "headway_secs": f["headway_min"] * 60, "exact_times": 0})
     for key, sid in services.items():
         t["calendar"].append({"service_id": sid, **{DAY_NAMES[d]: int(x) for d, x in zip(DAYS, key)},
                               "start_date": start, "end_date": end})
@@ -101,8 +105,6 @@ def build(cfg, stops, out_dir):
                                ["feed_publisher_name", "feed_publisher_url", "feed_lang", "feed_start_date",
                                 "feed_end_date", "feed_version"]),
     }
-    if t["frequencies"]:
-        files["frequencies.txt"] = table(t["frequencies"], ["trip_id", "start_time", "end_time", "headway_secs", "exact_times"])
     out_dir.mkdir(parents=True, exist_ok=True)
     zp = out_dir / f"{cfg['slug']}.zip"
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
@@ -135,7 +137,12 @@ def main():
             print(f"- {cfg['slug']}: {cfg['status']}, no feed built")
             index.append({"slug": cfg["slug"], "name": cfg["agency"]["name"], "status": cfg["status"]})
             continue
-        zp, stats = build(cfg, stops, out)
+        try:
+            zp, stats = build(cfg, stops, out)
+        except ValueError as ex:
+            failed = True
+            print(f"✗ {cfg['slug']}: {ex}")
+            continue
         print(f"✓ {cfg['slug']}: {zp} {stats}")
         index.append({"slug": cfg["slug"], "name": cfg["agency"]["name"], "status": cfg["status"],
                       "feed": zp.name, **stats})
