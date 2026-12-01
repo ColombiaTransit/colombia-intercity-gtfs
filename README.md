@@ -16,6 +16,7 @@ scripts/gtfslib.py               stops loader and validation
 scripts/segments.py              road times between stops (GraphHopper) -> segments.csv
 scripts/overpass_lookup.py       find places / municipality via the org Overpass server
 docs/stops-todo.md               stops still to look up properly
+scripts/scrapers/<operator>.py   scrapers for operators with an online ticket search (workflow scrape-<operator>)
 tests/fixtures/ejemplo/          fictional operator to test the build
 ```
 
