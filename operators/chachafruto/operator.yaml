@@ -1,0 +1,41 @@
+# Transportes Chachafruto S.A., Rionegro (Antioquia)
+agency:
+  name: Transportes Chachafruto
+  url: https://transchachafruto.com/
+  phone: "+57 604 444 0786"
+  email: pqrs@transchachafruto.com
+  timezone: America/Bogota
+  lang: es
+
+# No timetable published: routes only, no feed is built.
+status: routes-only
+
+sources:
+  - https://transchachafruto.com/rutas-y-tarifas/transporte-intermunicipal (4 routes, each with an embedded Google My Maps road-safety map with the route line), checked 2026-12-01
+  - https://transchachafruto.com/rutas-y-tarifas/tarifas (fares and intermediate places)
+  - https://transchachafruto.com/rutas-y-tarifas/colectivo-municipal (10 urban/veredal routes in Rionegro, names only; not included)
+
+notes: |
+  Offices: Terminal del Norte oficina 105; Terminal del Sur taquilla 30; base in Rionegro
+  (Calle 46/47, next to the Rionegro terminal).
+  Fares 2026: Norte - Belén - Rionegro $13,000 (Rionegro - Norte $11,500); Sur - Santa Elena - Rionegro $14,000;
+  Sur - Túnel de Oriente - Rionegro $15,000.
+  My Maps ids (KML via https://www.google.com/maps/d/kml?mid=...&forcekml=1):
+  Autopista/Belén 1XHInp3CmI96N0nK2FL-KqxnyNbw, Santa Elena 1Xj_Kb3UNVfRNhMZoUfUyKQAOwRw,
+  Túnel de Oriente 1M_oToa9PD3EntFEgE3CZTe8UlOCZ7pQ, Cauchope-Llanogrande 1p8sq39xQ6XH44jp6SOKpimKCqwg.
+  Intermediate places not yet in colombia-stops: Alto de la Sierra, Guarne/Hipódromo, Chaparral,
+  Crucero, Batallón, Belén (Rionegro), Santa Elena, La Catalana, Las Delicias, La Cascada, Cauchope.
+
+routes:
+  - id: medellin-norte-autopista-belen-rionegro
+    long_name: Medellín (Terminal del Norte) - Autopista - Belén - Rionegro
+    stops: [CO001433, CO001362]
+  - id: medellin-sur-santa-elena-rionegro
+    long_name: Medellín (Terminal del Sur) - Santa Elena - Rionegro
+    stops: [CO001432, CO001362]
+  - id: medellin-sur-tunel-rionegro
+    long_name: Medellín (Terminal del Sur) - Exposiciones - Túnel de Oriente - Rionegro
+    stops: [CO001432, CO001436, CO001362]
+  - id: medellin-norte-cauchope-llanogrande-rionegro
+    long_name: Medellín (Terminal del Norte) - Autopista - Cauchope - Llanogrande - Rionegro
+    stops: [CO001433, CO002843, CO001362]
