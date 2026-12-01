@@ -129,21 +129,36 @@ def haversine_km(a, b):
     return 2 * 6371 * asin(sqrt(h))
 
 
-def fill_run_times(seq, rt, stops):
-    """Replace null run_times by interpolation along straight-line distance between known times.
+def read_segments(slug):
+    """{(from_stop, to_stop): time_s} from operators/<slug>/segments.csv (GraphHopper), if present."""
+    p = OPERATORS_DIR / slug / "segments.csv"
+    if not p.exists():
+        return {}
+    with open(p, newline="", encoding="utf-8") as f:
+        return {(r["from_stop"], r["to_stop"]): float(r["time_s"]) for r in csv.DictReader(f)}
+
+
+def fill_run_times(seq, rt, stops, segments=None):
+    """Replace null run_times by interpolation between known times, weighted by road travel time
+    (segments.csv from GraphHopper) or, if a segment is missing there, by straight-line distance.
     Returns (minutes list, exact flags)."""
-    cum = [0.0]
-    for a, b in zip(seq, seq[1:]):
-        cum.append(cum[-1] + haversine_km(stops[a], stops[b]))
+    segments = segments or {}
     out, exact = list(rt), [x is not None for x in rt]
     i = 0
     while i < len(out) - 1:
         j = i + 1
         while out[j] is None:
             j += 1
+        legs = list(zip(seq[i:j], seq[i + 1:j + 1]))
+        if all(l in segments for l in legs):
+            w = [segments[l] for l in legs]
+        else:
+            w = [haversine_km(stops[x], stops[y]) for x, y in legs]
+        total = sum(w)
+        acc = 0.0
         for k in range(i + 1, j):
-            span = cum[j] - cum[i]
-            frac = (cum[k] - cum[i]) / span if span else (k - i) / (j - i)
+            acc += w[k - i - 1]
+            frac = acc / total if total else (k - i) / (j - i)
             out[k] = round(out[i] + frac * (out[j] - out[i]))
         i = j
     return out, exact

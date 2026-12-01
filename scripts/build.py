@@ -17,7 +17,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from gtfslib import DAYS, ROOT, fill_run_times, load_operator, load_stops, operator_slugs, to_minutes, validate
+from gtfslib import DAYS, ROOT, fill_run_times, read_segments, load_operator, load_stops, operator_slugs, to_minutes, validate
 
 DIST = ROOT / "dist"
 DAY_NAMES = dict(zip(DAYS, ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]))
@@ -42,6 +42,7 @@ def build(cfg, stops, out_dir):
     end = str(cfg.get("valid_until") or (dt.date.today() + dt.timedelta(days=365)).strftime("%Y%m%d")).replace("-", "")
     t = {k: [] for k in ("routes", "trips", "stop_times", "calendar", "frequencies")}
     used, services = set(), {}
+    segments = read_segments(cfg["slug"])
     for r in cfg["routes"]:
         t["routes"].append({
             "route_id": r["id"], "agency_id": agency_id,
@@ -50,7 +51,7 @@ def build(cfg, stops, out_dir):
             "route_type": r.get("route_type", 3),
         })
         used.update(r["stops"])
-        rt, exact = fill_run_times(r["stops"], r["run_times"], stops)
+        rt, exact = fill_run_times(r["stops"], r["run_times"], stops, segments)
         directions = [(0, r["stops"], rt, exact)]
         if r.get("bidirectional", True):
             directions.append((1, r["stops"][::-1], [rt[-1] - x for x in rt[::-1]], exact[::-1]))

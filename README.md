@@ -13,6 +13,8 @@ One folder per operator; every operator gets its own feed.
 operators/<slug>/operator.yaml   one file per operator
 scripts/build.py                 validate + build feeds into dist/
 scripts/gtfslib.py               stops loader and validation
+scripts/segments.py              road times between stops (GraphHopper) -> segments.csv
+scripts/overpass_lookup.py       find places / municipality via the org Overpass server
 tests/fixtures/ejemplo/          fictional operator to test the build
 ```
 
@@ -45,6 +47,12 @@ routes:
 ```
 
 Terminals without coordinates take the coordinates of their parent city.
+
+Unknown intermediate times (`null` in `run_times`) are spread over the known times in proportion
+to road travel time from `operators/<slug>/segments.csv`, or straight-line distance if that file
+has no entry. Fill it with the *segments* workflow (Actions → segments → run on the operator's
+branch), which asks the org GraphHopper server (`GRAPHHOPPER_URL`) for each pair of consecutive
+stops and commits the result.
 
 ## Build
 
