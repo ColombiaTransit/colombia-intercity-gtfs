@@ -16,6 +16,7 @@ the fixes go into colombia-stops.
 | CO001394 | Terminal de Yarumal | Yameya | Legacy coordinate = town centre; real terminal unknown |
 | CO001840 | Terminal de Popayán | Coomotoristas del Cauca | Legacy coordinate = city centre |
 | CO001587 | Terminal de Manizales | Cootransnorte | Legacy coordinate = city centre |
+| CO001495 | Terminal de Donmatías | Cootransda, Yameya | Legacy coordinate = town centre |
 | CO002849 | Nilo | Autos Nilo | Town centre; departure point not published |
 | CO001196 | Mesones | Cootransnorte | Operator lists Padua, Delgaditas, Mesones, Letras; on the map Mesones lies between Padua and Delgaditas (wrong coordinate or wrong order?) |
 
