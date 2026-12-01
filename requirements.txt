@@ -1,1 +1,2 @@
 PyYAML>=6
+holidays>=0.50

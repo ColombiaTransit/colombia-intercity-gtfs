@@ -8,6 +8,7 @@ agency:
   lang: es
 
 status: timetable
+# no holiday_as: on 8 December the weekday timetable was sold
 
 sources:
   - https://www.berlinasdelfonce.com/berlinastur/ (routes Cartagena-Barranquilla, Barranquilla-Santa Marta, Cartagena-Santa Marta)

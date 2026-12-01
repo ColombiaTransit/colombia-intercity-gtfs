@@ -8,6 +8,7 @@ agency:
   lang: es
 
 status: timetable
+holiday_as: sun   # holidays (festivos) run the Sunday timetable
 
 sources:
   - https://surandina.com.co/destinos.html (departure times per route R01-R08), checked 2026-12-01
