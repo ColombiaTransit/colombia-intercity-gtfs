@@ -16,8 +16,9 @@ notes: |
   Headways are published as ranges; the longer interval is used (5-10 -> 10, 15-20 -> 20,
   20-30 / 25-30 -> 30 min). Santa Elena has fixed times every 90 min (list given for weekdays).
   The same timetable is assumed for both directions. Holidays not modelled (no information).
-  Run times: the published route durations (Autopista 45, Túnel 30, Santa Elena 80,
-  Llanogrande-Cauchope 50 min); intermediate stops estimated (GraphHopper).
+  Run times from the org GraphHopper server (bus). The site's durations (Autopista 45, Túnel 30,
+  Santa Elena 80, Llanogrande-Cauchope 50 min) look too short from the Medellín terminals
+  (GraphHopper: about 76, 78, 85 and 85 min) and are not used.
   The Llanogrande-Cauchope route ends at Hospital San Vicente (Rionegro); the Rionegro terminal is
   used as end stop. Waypoints in the site data (Zamora, Chaparral, El Crucero, Batallón, Belén,
   Galería, Punto Clave, Zona Franca, El Porvenir, Media Luna, La Catalana, Sajonia, La Mosquita,
@@ -33,7 +34,7 @@ routes:
       - CO001433   # Terminal del Norte
       - CO001332   # Terminal de Guarne (Guarne - Hipódromo)
       - CO001362   # Terminal de Rionegro
-    run_times: [0, null, 45]
+    run_times: [0, null, null]
     service:
       - days: [mon, tue, wed, thu, fri]
         frequency:
@@ -52,7 +53,7 @@ routes:
       - CO001436   # Exposiciones / San Diego
       - CO002641   # Aeropuerto José María Córdova
       - CO001362   # Terminal de Rionegro
-    run_times: [0, null, null, 30]
+    run_times: [0, null, null, null]
     service:
       - days: [mon, tue, wed, thu, fri]
         frequency:
@@ -71,7 +72,7 @@ routes:
       - CO002885   # Santa Elena
       - CO002641   # Aeropuerto José María Córdova
       - CO001362   # Terminal de Rionegro
-    run_times: [0, null, null, 80]
+    run_times: [0, null, null, null]
     service:
       - days: [mon, tue, wed, thu, fri]
         departures: ["05:00", "06:30", "08:00", "09:30", "11:00", "12:30", "14:00", "15:30", "17:00", "18:30", "20:00"]
@@ -87,7 +88,7 @@ routes:
       - CO001332   # Terminal de Guarne
       - CO002641   # Aeropuerto José María Córdova
       - CO001362   # Terminal de Rionegro (route ends at Hospital San Vicente)
-    run_times: [0, null, null, 50]
+    run_times: [0, null, null, null]
     service:
       - days: [mon, tue, wed, thu, fri]
         frequency:
