@@ -1,0 +1,43 @@
+name: segments
+
+# Fetch road travel times between consecutive stops from the org GraphHopper server
+# and commit operators/<slug>/segments.csv to the selected branch.
+on:
+  workflow_dispatch:
+    inputs:
+      operators:
+        description: "operator slugs (space separated) or --all"
+        required: true
+      refresh:
+        description: "refetch existing segments"
+        type: boolean
+        default: false
+      stops_ref:
+        description: "colombia-stops branch to read stops from"
+        default: main
+
+permissions:
+  contents: write
+
+jobs:
+  segments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Fetch segments
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/${{ inputs.stops_ref }}/data/stops.csv
+          OPS: ${{ inputs.operators }}
+          REFRESH: ${{ inputs.refresh && '--refresh' || '' }}
+        run: python scripts/segments.py $OPS $REFRESH
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add operators/*/segments.csv
+          git diff --cached --quiet || { git commit -m "Update GraphHopper segments: ${{ inputs.operators }}"; git push; }

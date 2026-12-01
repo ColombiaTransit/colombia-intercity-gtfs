@@ -1,0 +1,109 @@
+"""Fetch road travel time/distance between consecutive stops from the org GraphHopper server
+and store them in operators/<slug>/segments.csv (used by build.py to spread unknown run times).
+
+    GRAPHHOPPER_URL=... python scripts/segments.py yameya [--refresh]
+    GRAPHHOPPER_URL=... python scripts/segments.py --all
+
+Existing pairs are kept unless --refresh. Stops come from colombia-stops (STOPS_CSV / STOPS_URL).
+"""
+import argparse
+import csv
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from gtfslib import OPERATORS_DIR, load_operator, load_stops, operator_slugs
+
+FIELDS = ["from_stop", "to_stop", "distance_m", "time_s", "source"]
+
+
+def read_segments(slug):
+    p = OPERATORS_DIR / slug / "segments.csv"
+    if not p.exists():
+        return {}
+    with open(p, newline="", encoding="utf-8") as f:
+        return {(r["from_stop"], r["to_stop"]): r for r in csv.DictReader(f)}
+
+
+class GraphHopper:
+    def __init__(self, base):
+        if not base:
+            sys.exit("GRAPHHOPPER_URL is not set")
+        self.base = base if base.endswith("/") else base + "/"
+        self.working = None
+
+    def _variants(self, a, b):
+        pts = [("point", f"{a['lat']},{a['lon']}"), ("point", f"{b['lat']},{b['lon']}")]
+        for path in ("route", "api/1/route"):
+            for prof in (("profile", "bus"),):
+                q = urllib.parse.urlencode(pts + [prof, ("calc_points", "false"), ("instructions", "false")])
+                yield self.base + path + "?" + q
+
+    def route(self, a, b):
+        variants = list(self._variants(a, b))
+        if self.working is not None:
+            variants = [variants[self.working]] + variants
+        last = None
+        for i, url in enumerate(variants):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "colombia-intercity-gtfs"}),
+                                            timeout=60) as r:
+                    d = json.load(r)
+                p = d["paths"][0]
+                if self.working is None:
+                    self.working = i
+                    print(f"using {url.split('?')[0]}", file=sys.stderr)
+                return round(p["distance"]), round(p["time"] / 1000)
+            except (urllib.error.HTTPError, urllib.error.URLError, KeyError, IndexError, json.JSONDecodeError) as e:
+                body = e.read()[:200] if isinstance(e, urllib.error.HTTPError) else ""
+                last = f"{url.split('?')[0]}: {e} {body!r}"
+                print("  " + last, file=sys.stderr)
+        raise RuntimeError(f"no route {a['stop_id']} -> {b['stop_id']}: {last}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("operators", nargs="*")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--refresh", action="store_true")
+    args = ap.parse_args()
+    targets = operator_slugs() if args.all else args.operators
+    if not targets:
+        ap.error("give operator slugs or --all")
+    stops = load_stops()
+    gh = GraphHopper(os.environ.get("GRAPHHOPPER_URL", ""))
+    failed = False
+    for slug in targets:
+        cfg = load_operator(slug)
+        segs = {} if args.refresh else read_segments(slug)
+        pairs = []
+        for r in cfg.get("routes") or []:
+            seq = r.get("stops") or []
+            for a, b in zip(seq, seq[1:]):
+                pairs += [(a, b)]
+                if r.get("bidirectional", True):
+                    pairs += [(b, a)]
+        for a, b in dict.fromkeys(pairs):
+            if (a, b) in segs:
+                continue
+            try:
+                dist, t = gh.route(stops[a], stops[b])
+            except RuntimeError as e:
+                print(f"✗ {slug}: {e}", file=sys.stderr)
+                failed = True
+                continue
+            segs[(a, b)] = {"from_stop": a, "to_stop": b, "distance_m": dist, "time_s": t, "source": "graphhopper"}
+            print(f"{slug}: {a} -> {b}: {dist / 1000:.1f} km, {t / 60:.0f} min")
+        keep = [segs[p] for p in dict.fromkeys(pairs) if p in segs]
+        with open(OPERATORS_DIR / slug / "segments.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
+            w.writeheader()
+            w.writerows(keep)
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()
