@@ -1,0 +1,74 @@
+# Trejos Premium (Expreso Trejos), Manizales - Cali - Medellín / Eje Cafetero / Buenaventura
+agency:
+  name: Trejos Premium
+  url: https://trejos.co/
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://trejos.co/ route pages (bus-cali-medellin, pasaje-cali-manizales, cali-pereira-bus, pasaje-cali-armenia, medellin-cali-bus, manizales-cali-bus, pereira-cali-bus, pasaje-armenia-cali, buenaventura-armenia, armenia-buenaventura-bus), checked 2026-12-01"
+
+notes: |
+  ONLY the trips marked "Solo en taquilla" (sold only at the ticket office). The trips marked
+  "Compra online" are sold on Pinbus and are therefore in the Pinbus data (gtfs-pinbus).
+  Online trips per route for reference: Cali-Medellín 9:30, 19:30, 20:45, 22:00, 23:30;
+  Medellín-Cali 9:30, 19:30, 22:00, 23:30; Cali-Manizales 4:20, 12:00, 18:30, 21:30;
+  Manizales-Cali 5:00, 9:00, 11:00, 12:00, 20:00; Cali-Pereira 5:30, 7:20, 8:10, 9:00, 9:50,
+  10:40, 13:40, 14:20, 15:00, 15:40, 16:30, 19:45; Pereira-Cali 5:30, 7:20, 8:10, 9:00, 9:50,
+  10:40, 13:40, 14:20, 15:00, 15:40; Cali-Armenia 4:40; Armenia-Cali 10:10.
+  Run times are the published durations (departure to arrival). Days are not stated: assumed daily.
+  Medellín - Cali 11:30 "pm" (arrival 6:30 pm) read as 11:30 am.
+  Not included: Cali - Palmira / Palmira - Cali (only "4:40 am ... 8:00 pm", 30 min, no headway).
+  Vehicle types (taquilla): bus básico, microbus, new micro VIP, buseta, busetón, van.
+
+routes:
+  - id: cali-medellin
+    long_name: Cali - Medellín (Terminal del Sur)
+    stops: [CO001591, CO001432]   # Terminal de Cali, Terminal del Sur
+    run_times: [0, 420]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["11:30", "14:30", "16:30"]
+        return_departures: ["11:30", "14:30", "16:30"]
+
+  - id: cali-manizales
+    long_name: Cali - Manizales
+    stops: [CO001591, CO001587]   # Terminal de Cali, Terminal de Manizales
+    run_times: [0, 300]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "13:00", "14:00",
+                     "15:00", "16:00", "17:00"]
+        return_departures: ["07:00", "08:00", "10:00", "13:00", "14:00", "15:00", "16:00", "17:00",
+                            "18:00", "19:00", "21:30"]
+
+  - id: cali-pereira
+    long_name: Cali - Pereira
+    stops: [CO001591, CO002098]   # Terminal de Cali, Terminal de Pereira
+    run_times: [0, 240]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:30", "11:30", "12:50", "17:30"]
+        return_departures: ["06:30", "11:30", "12:50"]
+
+  - id: cali-armenia
+    long_name: Cali - Armenia
+    stops: [CO001591, CO001855]   # Terminal de Cali, Terminal de Armenia
+    run_times: [0, 180]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:40", "06:40", "07:40", "08:40", "09:40", "10:40", "11:40", "13:40", "14:40",
+                     "15:40", "16:40", "17:40", "18:40", "19:40", "21:40"]
+        return_departures: ["06:10", "07:10", "08:10", "09:10", "11:10", "12:10", "13:10", "14:10",
+                            "15:10", "16:10", "17:10", "18:10", "19:10", "20:10"]
+
+  - id: buenaventura-armenia
+    long_name: Buenaventura - Armenia
+    stops: [CO001766, CO001855]   # Terminal de Buenaventura, Terminal de Armenia
+    run_times: [0, 270]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["09:45", "15:30"]
+        return_departures: ["09:30", "15:30"]
