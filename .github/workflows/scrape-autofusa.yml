@@ -1,0 +1,39 @@
+name: scrape-autofusa
+
+# Weekly: scrape Autofusa's online ticket search, regenerate operators/autofusa/operator.yaml,
+# fetch GraphHopper segments for new stop pairs and commit. The build runs afterwards.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape-autofusa
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Scrape and generate
+        run: python scripts/scrapers/autofusa.py
+      - name: GraphHopper segments
+        env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+        run: python scripts/segments.py autofusa
+      - name: Validate
+        run: python scripts/build.py autofusa --out /tmp/check
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add operators/autofusa
+          git diff --cached --quiet || { git commit -m "Update Autofusa timetable (scraper)"; git push; }

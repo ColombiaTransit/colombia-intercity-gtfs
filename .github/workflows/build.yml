@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   # Commits made by the segments workflow (GITHUB_TOKEN) do not trigger a push build.
   workflow_run:
-    workflows: [segments]
+    workflows: [segments, scrape-autofusa]
     types: [completed]
     branches: [main]
 
