@@ -17,7 +17,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from gtfslib import DAYS, ROOT, expand_departures, fill_run_times, read_segments, load_operator, load_stops, operator_slugs, to_minutes, validate
+from gtfslib import DAYS, ROOT, build_shape, expand_departures, read_geometries, fill_run_times, read_segments, load_operator, load_stops, operator_slugs, to_minutes, validate
 
 DIST = ROOT / "dist"
 DAY_NAMES = dict(zip(DAYS, ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]))
@@ -41,8 +41,10 @@ def build(cfg, stops, out_dir):
     start = str(cfg.get("valid_from") or dt.date.today().strftime("%Y%m%d")).replace("-", "")
     end = str(cfg.get("valid_until") or (dt.date.today() + dt.timedelta(days=365)).strftime("%Y%m%d")).replace("-", "")
     t = {k: [] for k in ("routes", "trips", "stop_times", "calendar")}
-    used, services = set(), {}
+    used, services, shapes = set(), {}, {}
     segments = read_segments(cfg["slug"])
+    geoms = read_geometries(cfg["slug"])
+    t["shapes"] = []
     for r in cfg["routes"]:
         t["routes"].append({
             "route_id": r["id"], "agency_id": agency_id,
@@ -68,6 +70,14 @@ def build(cfg, stops, out_dir):
             for direction, (seq, drt, dex) in directions.items():
                 if (dirn == "outbound" and direction == 1) or (dirn == "return" and direction == 0):
                     continue
+                shape_id = f"{r['id']}_{direction}"
+                if shape_id not in shapes:
+                    shapes[shape_id] = build_shape(seq, geoms)
+                    if shapes[shape_id]:
+                        t["shapes"] += [{"shape_id": shape_id, "shape_pt_lat": f"{la:.5f}", "shape_pt_lon": f"{lo:.5f}",
+                                         "shape_pt_sequence": n + 1, "shape_dist_traveled": round(d)}
+                                        for n, (la, lo, d) in enumerate(shapes[shape_id][0])]
+                shp = shapes[shape_id]
                 if direction == 1 and sv.get("return_departures"):
                     deps = sv["return_departures"]
                 else:
@@ -75,12 +85,14 @@ def build(cfg, stops, out_dir):
                 for n, dep in enumerate(deps):
                     trip_id = f"{r['id']}_{direction}_{j}_{n}"
                     t["trips"].append({"route_id": r["id"], "service_id": sid, "trip_id": trip_id,
-                                       "trip_headsign": stops[seq[-1]]["name"], "direction_id": direction})
+                                       "trip_headsign": stops[seq[-1]]["name"], "direction_id": direction,
+                                       "shape_id": shape_id if shp else ""})
                     base = to_minutes(dep)
                     for k, (s, off, ex) in enumerate(zip(seq, drt, dex)):
                         tm = hhmmss(base + off)
                         t["stop_times"].append({"trip_id": trip_id, "arrival_time": tm, "departure_time": tm,
-                                                "stop_id": s, "stop_sequence": k + 1, "timepoint": int(ex)})
+                                                "stop_id": s, "stop_sequence": k + 1, "timepoint": int(ex),
+                                                "shape_dist_traveled": round(shp[1][k]) if shp else ""})
     for key, sid in services.items():
         t["calendar"].append({"service_id": sid, **{DAY_NAMES[d]: int(x) for d, x in zip(DAYS, key)},
                               "start_date": start, "end_date": end})
@@ -94,8 +106,8 @@ def build(cfg, stops, out_dir):
                              "stop_lon": stops[s]["lon"]} for s in sorted(used)],
                            ["stop_id", "stop_name", "stop_lat", "stop_lon"]),
         "routes.txt": table(t["routes"], ["route_id", "agency_id", "route_short_name", "route_long_name", "route_type"]),
-        "trips.txt": table(t["trips"], ["route_id", "service_id", "trip_id", "trip_headsign", "direction_id"]),
-        "stop_times.txt": table(t["stop_times"], ["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence", "timepoint"]),
+        "trips.txt": table(t["trips"], ["route_id", "service_id", "trip_id", "trip_headsign", "direction_id", "shape_id"]),
+        "stop_times.txt": table(t["stop_times"], ["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence", "timepoint", "shape_dist_traveled"]),
         "calendar.txt": table(t["calendar"], ["service_id", "monday", "tuesday", "wednesday", "thursday", "friday",
                                               "saturday", "sunday", "start_date", "end_date"]),
         "feed_info.txt": table([{"feed_publisher_name": "ColombiaTransit",
@@ -105,12 +117,16 @@ def build(cfg, stops, out_dir):
                                ["feed_publisher_name", "feed_publisher_url", "feed_lang", "feed_start_date",
                                 "feed_end_date", "feed_version"]),
     }
+    if t["shapes"]:
+        files["shapes.txt"] = table(t["shapes"], ["shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence",
+                                                  "shape_dist_traveled"])
     out_dir.mkdir(parents=True, exist_ok=True)
     zp = out_dir / f"{cfg['slug']}.zip"
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for name, body in files.items():
             z.writestr(name, body)
-    return zp, {"routes": len(t["routes"]), "trips": len(t["trips"]), "stops": len(used)}
+    return zp, {"routes": len(t["routes"]), "trips": len(t["trips"]), "stops": len(used),
+                "shapes": len({x["shape_id"] for x in t["shapes"]})}
 
 
 def main():

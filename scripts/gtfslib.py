@@ -198,3 +198,52 @@ def expand_departures(spec):
             out.append(f"{t // 60:02d}:{t % 60:02d}")
             t += f["headway_min"]
     return sorted(dict.fromkeys(out), key=to_minutes)
+
+
+def decode_polyline(s, precision=5):
+    pts, i, lat, lon, f = [], 0, 0, 0, 10 ** precision
+    while i < len(s):
+        vals = []
+        for _ in range(2):
+            shift = result = 0
+            while True:
+                b = ord(s[i]) - 63
+                i += 1
+                result |= (b & 0x1f) << shift
+                shift += 5
+                if b < 0x20:
+                    break
+            vals.append(~(result >> 1) if result & 1 else result >> 1)
+        lat += vals[0]
+        lon += vals[1]
+        pts.append((lat / f, lon / f))
+    return pts
+
+
+def read_geometries(slug):
+    """{(from_stop, to_stop): [(lat, lon), ...]} from segments.csv, where a geometry is stored."""
+    p = OPERATORS_DIR / slug / "segments.csv"
+    if not p.exists():
+        return {}
+    with open(p, newline="", encoding="utf-8") as f:
+        return {(r["from_stop"], r["to_stop"]): decode_polyline(r["geometry"])
+                for r in csv.DictReader(f) if r.get("geometry")}
+
+
+def build_shape(seq, geoms):
+    """Concatenate leg geometries for a stop sequence. Returns (points [(lat, lon, dist_m)],
+    stop_dists [m per stop]) or None if a leg has no geometry."""
+    legs = list(zip(seq, seq[1:]))
+    if not legs or any(l not in geoms for l in legs):
+        return None
+    pts, stop_d, dist = [], [0.0], 0.0
+    for leg in legs:
+        g = geoms[leg]
+        for k, (lat, lon) in enumerate(g):
+            if pts and k == 0:
+                continue   # first point of a leg = last point of the previous leg (same stop)
+            if pts:
+                dist += 1000 * haversine_km({"lat": pts[-1][0], "lon": pts[-1][1]}, {"lat": lat, "lon": lon})
+            pts.append((lat, lon, dist))
+        stop_d.append(dist)
+    return pts, stop_d

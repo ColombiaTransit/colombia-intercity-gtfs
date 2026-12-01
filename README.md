@@ -58,7 +58,9 @@ GraphHopper segments (required). Unknown intermediate times (`null` in `run_time
 to road travel time from `operators/<slug>/segments.csv`, or straight-line distance if that file
 has no entry. Fill it with the *segments* workflow (Actions → segments → run on the operator's
 branch), which asks the org GraphHopper server (`GRAPHHOPPER_URL`) for each pair of consecutive
-stops and commits the result.
+stops and commits the result, including the road geometry (encoded polyline). The build
+joins those geometries into `shapes.txt` (one shape per route and direction) with
+`shape_dist_traveled` in metres; a direction with a missing leg gets no shape.
 
 ## Build
 
