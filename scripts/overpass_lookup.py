@@ -14,11 +14,32 @@ import urllib.parse
 import urllib.request
 
 
-def endpoint():
-    url = os.environ.get("OVERPASS_URL", "").rstrip("/")
+def candidates():
+    url = os.environ.get("OVERPASS_URL", "")
     if not url:
         sys.exit("OVERPASS_URL is not set")
-    return url if url.endswith("interpreter") else url + "/api/interpreter"
+    base = url.rstrip("/")
+    if base.endswith("interpreter"):
+        return [base]
+    return [url, base + "/interpreter", base + "/api/interpreter"]
+
+
+def post(q):
+    import urllib.error
+    body = urllib.parse.urlencode({"data": q}).encode()
+    for url in candidates():
+        for method in ("POST", "GET"):
+            u = url if method == "POST" else url + ("&" if "?" in url else "?") + body.decode()
+            req = urllib.request.Request(u, data=body if method == "POST" else None, method=method,
+                                         headers={"User-Agent": "colombia-intercity-gtfs"})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    return json.load(r)
+            except urllib.error.HTTPError as e:
+                print(f"{method} {url}: HTTP {e.code} {e.read()[:200]!r}", file=sys.stderr)
+            except json.JSONDecodeError as e:
+                print(f"{method} {url}: not JSON ({e})", file=sys.stderr)
+    sys.exit("no working Overpass endpoint")
 
 
 def main():
@@ -36,10 +57,7 @@ def main():
   nwr["landuse"="residential"]["name"~"{rx}",i]({a.bbox});
 );
 out center tags;"""
-    req = urllib.request.Request(endpoint(), data=urllib.parse.urlencode({"data": q}).encode(),
-                                 headers={"User-Agent": "colombia-intercity-gtfs"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        data = json.load(r)
+    data = post(q)
     rows = []
     for e in data.get("elements", []):
         t = e.get("tags", {})
