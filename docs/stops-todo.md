@@ -44,3 +44,11 @@ Add the ids to operators/autofusa/places.csv and run scrape-autofusa with scrape
 ## Cootransrío (Riosucio)
 - Km 41 (Riosucio - Manizales, about 1 h from Riosucio) - not in colombia-stops
 - La Manuela (CO000799, Caldas) - city without coordinates
+
+## Terminal de Montería destinations (Tucurá and others) not in colombia-stops
+- San Bernardo del Viento (Córdoba) - Tucurá, Sotracor, Expreviensa hourly via Lorica
+- Arache (Chimá), Chimá, Caramelo, La Manta, Las Palomas, Morindó, Nueva Lucía, Puerto Escondido,
+  Santafé de Ralito, Villanueva (Córdoba) - Tucurá village routes, 1-3 times a day
+- El Carito, Mata de Caña, Palo de Agua (Lorica road) - every 7 min with the Lorica buses
+- San José de Uré, San Pedro de Urabá - destinations at the terminal without details
+
