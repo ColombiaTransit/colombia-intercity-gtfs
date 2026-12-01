@@ -1,0 +1,104 @@
+# Cootransnorte – Cooperativa de Transportadores del Norte del Tolima, Fresno (Tolima), NIT 890702122
+agency:
+  name: Cootransnorte
+  url: https://cootransnorte.com/
+  phone: "+57 315 6505080"
+  email: atencionalusuario@cootransnorte.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://cootransnorte.com/rutas/ (routes, stops and departure times), checked 2026-12-01
+  - Terminal de Manizales (WP REST entrada-destinos) for the Manizales ticket office
+  - Terminal de Transporte de Bogotá (Looker consulta-de-destinos) - Salitre, módulo 2 Azul
+
+notes: |
+  Not published: fares, travel times, holidays. Travel times come from the org GraphHopper
+  server (bus profile, operators/cootransnorte/segments.csv), all stops timepoint=0.
+  Not included yet: rural camperos from Fresno (Pavas-Tablazo, Campeón, Aguas Claras, Hatillo,
+  Las Marías, Palenque, Betania), Casabianca-Villahermosa and the veredales of Herveo
+  (these alternate weekly with another cooperative), and "Fresno - Ibagué 4:30/6:30" in the
+  Herveo microbus section (origin unclear).
+  The Manizales terminal lists other Manizales -> Herveo times (8:00, 12:00, 13:00, 14:00,
+  15:00, 17:00, 18:00; 2 hours); the operator's own page is used here.
+
+routes:
+  - id: fresno-bogota
+    long_name: Fresno - Bogotá
+    stops: [CO002835, CO001816, CO002312, CO002355, CO002382, CO000854, CO001379, CO001838, CO002035]
+    # Fresno, Mariquita, Honda, Guaduas, Villeta, Sasaima, Albán, Facatativá, Terminal Salitre
+    run_times: [0, null, null, null, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:00", "09:10", "11:10"]
+        return_departures: ["10:00", "13:00", "17:00"]
+
+  - id: fresno-ibague
+    long_name: Fresno - Ibagué
+    stops: [CO002835, CO001816, CO001749, CO001178, CO001177, CO001365, CO002028]
+    # Fresno, Mariquita, Guayabal (Armero), Lérida, Venadillo, Alvarado, Ibagué
+    run_times: [0, null, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        frequency:
+          - {start: "04:20", end: "12:00", headway_min: 20}
+          - {start: "12:30", end: "18:00", headway_min: 30}
+      - days: [sun]
+        direction: outbound
+        frequency: {start: "05:00", end: "18:00", headway_min: 30}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        departures: ["04:30", "05:00"]
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        frequency:
+          - {start: "06:00", end: "10:00", headway_min: 30}
+          - {start: "10:20", end: "18:00", headway_min: 20}
+          - {start: "18:30", end: "19:30", headway_min: 30}
+
+  - id: herveo-manizales
+    long_name: Herveo - Manizales
+    stops: [CO002834, CO001189, CO000930, CO001196, CO001172, CO001587]
+    # Herveo, Padua, Delgaditas, Mesones, Letras, Terminal de Manizales
+    run_times: [0, null, null, null, null, null]
+    # Manizales -> Herveo is published as ending in Fresno
+    return_stops: [CO001587, CO001172, CO001196, CO000930, CO001189, CO002835]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["05:30", "08:00", "09:30"]
+        return_departures: ["13:00", "15:00"]
+      - days: [sun]
+        departures: ["08:00", "09:30", "14:00"]
+        return_departures: ["15:00", "17:30"]
+
+  - id: herveo-manizales-microbus
+    long_name: Herveo - Manizales (microbús / van)
+    stops: [CO002834, CO001189, CO000930, CO001196, CO001172, CO001587]
+    run_times: [0, null, null, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["06:00", "09:00", "13:00", "17:00"]
+      - days: [sun]
+        departures: ["09:00", "14:00", "17:00"]
+
+  - id: herveo-bogota-microbus
+    long_name: Herveo - Bogotá (microbús)
+    stops: [CO002834, CO002835, CO002035]   # via Fresno (assumed)
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["09:00"]
+
+  - id: fresno-herveo
+    long_name: Fresno - Herveo
+    stops: [CO002835, CO002834]
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00"]
