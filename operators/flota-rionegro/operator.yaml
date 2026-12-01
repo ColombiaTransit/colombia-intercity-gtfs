@@ -1,0 +1,101 @@
+# Flota Rionegro S.A., Rionegro (Antioquia)
+agency:
+  name: Flota Rionegro
+  url: https://flotarionegro.com/
+  phone: "+57 604 615 2083"
+  email: info@flotarionegro.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://flotarionegro.com/#rutas and its route data (assets/index-*.js: per route first/last departure, peak and off-peak headway per day type, duration, waypoints), checked 2026-12-01"
+
+notes: |
+  Headways are published as ranges; the longer interval is used (5-10 -> 10, 15-20 -> 20,
+  20-30 / 25-30 -> 30 min). Santa Elena has fixed times every 90 min (list given for weekdays).
+  The same timetable is assumed for both directions. Holidays not modelled (no information).
+  Run times from the org GraphHopper server (bus). The site's durations (Autopista 45, Túnel 30,
+  Santa Elena 80, Llanogrande-Cauchope 50 min) look too short from the Medellín terminals
+  (GraphHopper: about 76, 78, 85 and 85 min) and are not used.
+  The Llanogrande-Cauchope route ends at Hospital San Vicente (Rionegro); the Rionegro terminal is
+  used as end stop. Waypoints in the site data (Zamora, Chaparral, El Crucero, Batallón, Belén,
+  Galería, Punto Clave, Zona Franca, El Porvenir, Media Luna, La Catalana, Sajonia, La Mosquita,
+  Élite, Cauchope, ...) have approximate coordinates and are not used as stops.
+  Same routes and fares as Transportes Chachafruto (routes-only).
+  Not included: Rionegro urban routes (Cabeceras, Hoyito, Pontezuela, Higuerón).
+  Fares: Autopista/Llanogrande $13,000, Santa Elena $14,000, Túnel $15,000 (Rionegro-Medellín $13,000).
+
+routes:
+  - id: autopista
+    long_name: Medellín (Terminal del Norte) - Autopista - Guarne - Rionegro
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO001332   # Terminal de Guarne (Guarne - Hipódromo)
+      - CO001362   # Terminal de Rionegro
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        frequency:
+          - {start: "04:00", end: "05:20", headway_min: 20}
+          - {start: "05:30", end: "08:00", headway_min: 10}
+          - {start: "08:20", end: "22:00", headway_min: 20}
+      - days: [sat]
+        frequency: {start: "04:40", end: "22:00", headway_min: 20}
+      - days: [sun]
+        frequency: {start: "05:30", end: "22:00", headway_min: 30}
+
+  - id: tunel
+    long_name: Medellín (Terminal del Sur) - Túnel de Oriente - Rionegro
+    stops:
+      - CO001432   # Terminal del Sur
+      - CO001436   # Exposiciones / San Diego
+      - CO002641   # Aeropuerto José María Córdova
+      - CO001362   # Terminal de Rionegro
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        frequency:
+          - {start: "05:30", end: "05:45", headway_min: 15}
+          - {start: "06:00", end: "08:30", headway_min: 10}
+          - {start: "08:45", end: "22:00", headway_min: 15}
+      - days: [sat]
+        frequency: {start: "05:30", end: "22:00", headway_min: 15}
+      - days: [sun]
+        frequency: {start: "06:00", end: "22:00", headway_min: 20}
+
+  - id: santa-elena
+    long_name: Medellín (Terminal del Sur) - Santa Elena - Aeropuerto - Rionegro
+    stops:
+      - CO001432   # Terminal del Sur
+      - CO002885   # Santa Elena
+      - CO002641   # Aeropuerto José María Córdova
+      - CO001362   # Terminal de Rionegro
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["05:00", "06:30", "08:00", "09:30", "11:00", "12:30", "14:00", "15:30", "17:00", "18:30", "20:00"]
+      - days: [sat]
+        frequency: {start: "05:30", end: "19:30", headway_min: 90}
+      - days: [sun]
+        frequency: {start: "06:00", end: "19:00", headway_min: 90}
+
+  - id: llanogrande-cauchope
+    long_name: Medellín (Terminal del Norte) - Guarne - Cauchope - Aeropuerto - Rionegro
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO001332   # Terminal de Guarne
+      - CO002641   # Aeropuerto José María Córdova
+      - CO001362   # Terminal de Rionegro (route ends at Hospital San Vicente)
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        frequency:
+          - {start: "04:20", end: "05:20", headway_min: 20}
+          - {start: "05:30", end: "08:00", headway_min: 15}
+          - {start: "08:20", end: "21:30", headway_min: 20}
+      - days: [sat]
+        frequency: {start: "04:40", end: "21:30", headway_min: 20}
+      - days: [sun]
+        frequency: {start: "05:30", end: "21:00", headway_min: 30}
