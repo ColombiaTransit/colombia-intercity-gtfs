@@ -1,0 +1,191 @@
+# Transportes Sultana del Valle S.A.S. (Cali)
+agency:
+  name: Sultana del Valle
+  url: https://transultana.com/
+  phone: "+57 311 719 3426"
+  email: info@transultana.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://transultana.com/sultana-del-valle-rutas.html (routes with operating hours "Cali - X - Cali"), checked 2026-12-01
+  - https://transultana.com/tarifas/1%20CALI-PALMIRA.pdf (fares 2026, stop list Cali - Palmira)
+  - Terminal de Cali información al viajero (raw/departures/CO001591.csv in colombia-operators, page last changed 2024) for intervals
+
+notes: |
+  The site gives only the operating window per route. Intervals come from the Cali terminal table where it has
+  a Sultana line for the route's destination; otherwise every 30 minutes is assumed. Each terminal line is used
+  for one route only (Candelaria every 7 min -> Cali - Palmira). Same window and interval in both directions,
+  every day; holidays not modelled.
+  Only intermunicipal routes. Left out: rural routes inside Cali (Aguacatal, Golondrinas, Pedregal - La Fragua -
+  La Guaca, Felidia, La Elvira - La Paz, Pichindé - Peñas Blancas, Pance), San Bernardo (not located),
+  Dapa - La Olga - Yumbillo (inside Yumbo) and Cali - Corinto - Saladito - Popayán (no information).
+  Terminal lines not matched to a site route: Cavasa (15 min), Caloto (20), El Carmelo (10), Miranda (5),
+  San Antonio (5), Gorgona/Villagorgona (7).
+  Run times and shapes from the org GraphHopper server (bus).
+
+routes:
+  - id: cali-corinto
+    long_name: Cali - Miranda - Corinto
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002858   # Miranda
+      - CO002857   # Corinto
+    run_times: [0, null, null]
+    service:
+      # terminal: Corinto via Cavasa every 7 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "03:30", end: "22:00", headway_min: 7}
+
+  - id: cali-palmira
+    long_name: Cali - Candelaria - Palmira
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002886   # Candelaria
+      - CO001272   # Palmira
+    run_times: [0, null, null]
+    service:
+      # terminal: Candelaria via Cavasa every 7 min (no Palmira line); fare sheet: Cali - Juanchito - Cavasa - Villagorgona - Crucero Candelaria - Candelaria - Lauro - Bolo - Palmira
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "22:00", headway_min: 7}
+
+  - id: cali-pradera
+    long_name: Cali - Pradera
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001212   # Pradera
+    run_times: [0, null]
+    service:
+      # terminal: Pradera via Cavasa every 5 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "05:20", end: "19:30", headway_min: 5}
+
+  - id: cali-el-cerrito
+    long_name: Cali - Rozo - El Cerrito
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002890   # Rozo
+      - CO002887   # El Cerrito
+    run_times: [0, null, null]
+    service:
+      # terminal: Rozo every 10 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:30", end: "21:00", headway_min: 10}
+
+  - id: cali-el-tiple
+    long_name: Cali - El Tiple
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002891   # El Tiple
+    run_times: [0, null]
+    service:
+      # terminal: El Tiple every 10 min (from Calle 30)
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "22:00", headway_min: 10}
+
+  - id: cali-florida
+    long_name: Cali - Florida
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002888   # Florida
+    run_times: [0, null]
+    service:
+      # terminal: Florida via Cavasa every 5 min; site route Cali - Florida - Samaria (Samaria not located)
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "22:00", headway_min: 5}
+
+  - id: cali-el-ortigal
+    long_name: Cali - El Ortigal
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002892   # El Ortigal
+    run_times: [0, null]
+    service:
+      # terminal: fixed departures; same times assumed from El Ortigal; site route continues to Cabuyal (not located)
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        departures: ["05:30", "06:00", "11:30", "12:00", "14:00", "15:00", "17:00", "18:00"]
+
+  - id: cali-puerto-tejada
+    long_name: Cali - Candelaria - Puerto Tejada
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002886   # Candelaria
+      - CO002860   # Puerto Tejada
+    run_times: [0, null, null]
+    service:
+      # no terminal line; assumed every 30 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "22:00", headway_min: 30}
+
+  - id: palmira-puerto-tejada
+    long_name: Palmira - Candelaria - Puerto Tejada
+    stops:
+      - CO001272   # Palmira
+      - CO002886   # Candelaria
+      - CO002860   # Puerto Tejada
+    run_times: [0, null, null]
+    service:
+      # no terminal line; assumed every 30 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "22:00", headway_min: 30}
+
+  - id: candelaria-pradera
+    long_name: Candelaria - Pradera
+    stops:
+      - CO002886   # Candelaria
+      - CO001212   # Pradera
+    run_times: [0, null]
+    service:
+      # no terminal line; assumed every 30 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "22:00", headway_min: 30}
+
+  - id: cali-villa-colombia
+    long_name: Cali - Jamundí - Villa Colombia
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001118   # Jamundí
+      - CO002893   # Villa Colombia
+    run_times: [0, null, null]
+    service:
+      # no terminal line; assumed every 30 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "22:00", headway_min: 30}
+
+  - id: cali-la-cumbre
+    long_name: Cali - La Cumbre
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002889   # La Cumbre
+    run_times: [0, null]
+    service:
+      # no terminal line; assumed every 30 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "22:00", headway_min: 30}
+
+  - id: cali-dapa
+    long_name: Cali - Dapa
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002894   # Dapa
+    run_times: [0, null]
+    service:
+      # no terminal line; assumed every 30 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:30", end: "21:00", headway_min: 30}
+
