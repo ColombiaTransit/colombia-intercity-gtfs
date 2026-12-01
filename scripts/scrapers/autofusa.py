@@ -6,7 +6,7 @@ operators/autofusa/operator.yaml.
 
 For every origin/destination pair of the search form one POST per sample day. Results are written
 to operators/autofusa/raw/latest.csv. Departures from one origin at the same time towards destinations
-on the way (road via it at most 5% longer than direct, GraphHopper road distances cached in
+on the way (road via it at most 8% longer than direct, GraphHopper road distances cached in
 operators/autofusa/road_km.csv) are merged into one trip ending at the furthest destination.
 """
 import argparse
@@ -134,9 +134,9 @@ class Road:
                 w.writerow([*k, self.km[k]])
 
 
-def merge(origin, dests, road, tolerance=1.05):
+def merge(origin, dests, road, tolerance=1.08):
     """Group destinations served by departures at the same time from one origin into trips: a destination
-    is an intermediate stop of the trip to a further destination when the road via it is at most 5% longer
+    is an intermediate stop of the trip to a further destination when the road via it is at most 8% longer
     than the direct road. Without a known road distance destinations stay separate trips."""
     dist = {s: road(origin, s) for s in set(dests)}
     left = sorted(dist, key=lambda s: -(dist[s] or 0))
