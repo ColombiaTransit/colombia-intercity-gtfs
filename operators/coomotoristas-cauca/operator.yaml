@@ -1,0 +1,309 @@
+# Coomotoristas del Cauca (Cooperativa de Motoristas del Cauca), Popayán
+agency:
+  name: Coomotoristas del Cauca
+  url: https://coomotoristas.com.co/
+  phone: "+57 602 8232700"
+  email: coomotorista@gmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://coomotoristas.com.co/sitio/?page_id=84 (Destinos y Horarios, desde Popayán / desde Cali), checked 2026-12-01
+
+notes: |
+  Only departures from Popayán and from Cali are published: all routes are one-way.
+  Return trips are not modelled.
+  Days: "Diario", "de lunes a sábado" (Suárez vía Morales) and "de lunes a viernes" (Jambaló)
+  as published; frequency routes without days are assumed daily. Holidays are not modelled.
+  Not included (no time window): Popayán - Morales "cada 15 minutos" and
+  "Kia y colectivo directo a Cali, cada 30 minutos".
+  Popayán - Marmato - Santiago ends in Santiago (San Sebastián); Marmato not found in OSM.
+  Run times and shapes from the org GraphHopper server (bus).
+  The Terminal de Cali timetable (colombia-operators raw/departures/CO001591.csv) lists more
+  Coomotoristas routes (Piendamó, Mondomo, Cajibío, Tunía, ...) with travel times and fares;
+  not used here.
+
+routes:
+  - id: popayan-almaguer
+    long_name: Popayán - Almaguer
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002850   # Almaguer
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:00"]
+
+  - id: popayan-santa-rosa
+    long_name: Popayán - Santa Rosa
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002851   # Santa Rosa
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00"]
+
+  - id: popayan-el-plateado
+    long_name: Popayán - El Plateado
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002865   # El Plateado
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:30", "10:45"]
+
+  - id: popayan-santiago
+    long_name: Popayán - Marmato - Santiago
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002866   # Santiago
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["08:30"]
+
+  - id: popayan-valencia-guachicono
+    long_name: Popayán - Valencia vía Guachicono
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002868   # Guachicono
+      - CO002867   # Valencia
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["08:30"]
+
+  - id: popayan-valencia-la-vega
+    long_name: Popayán - Valencia vía La Vega
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002852   # La Vega
+      - CO002867   # Valencia
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["10:00"]
+
+  - id: popayan-guachicono-barbillas
+    long_name: Popayán - Guachicono - Barbillas
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002868   # Guachicono
+      - CO002869   # Barbillas
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["15:00"]
+
+  - id: popayan-la-vega-pancitara
+    long_name: Popayán - La Vega - Pancitará
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002852   # La Vega
+      - CO002870   # Pancitará
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["09:00", "13:00", "16:00"]
+
+  - id: popayan-suarez
+    long_name: Popayán - Suárez vía Morales
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002854   # Morales
+      - CO002853   # Suárez
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["13:00"]
+
+  - id: popayan-jambalo
+    long_name: Popayán - Jambaló
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002855   # Jambaló
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["14:30"]
+
+  - id: popayan-silvia
+    long_name: Popayán - Silvia
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002856   # Silvia
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "05:30", end: "18:45", headway_min: 23}
+
+  - id: popayan-la-cruz
+    long_name: Popayán - La Cruz
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO002605   # Terminal La Cruz
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["11:30"]
+
+  - id: popayan-la-union
+    long_name: Popayán - La Unión
+    stops:
+      - CO001840   # Terminal de Popayán
+      - CO001647   # Terminal La Unión (Nariño)
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["12:30"]
+
+  - id: cali-corinto
+    long_name: Cali - Corinto
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002857   # Corinto
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "05:00", end: "19:00", headway_min: 18}
+
+  - id: cali-miranda
+    long_name: Cali - Miranda
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002858   # Miranda
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "05:00", end: "18:00", headway_min: 18}
+
+  - id: cali-guachene
+    long_name: Cali - Guachené
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002859   # Guachené
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "05:15", end: "19:00", headway_min: 18}
+
+  - id: cali-el-plateado
+    long_name: Cali - El Plateado
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002865   # El Plateado
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:20"]
+
+  - id: cali-la-cruz
+    long_name: Cali - La Cruz
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002605   # Terminal La Cruz
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:15"]
+
+  - id: cali-la-union
+    long_name: Cali - La Unión
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001647   # Terminal La Unión (Nariño)
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["08:20", "11:30"]
+
+  - id: cali-puerto-tejada
+    long_name: Cali - Puerto Tejada
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002860   # Puerto Tejada
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00"]
+
+  - id: cali-popayan
+    long_name: Cali - Popayán
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001840   # Terminal de Popayán
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "04:30", end: "20:30", headway_min: 30}
+
+  - id: cali-pasto-tumaco
+    long_name: Cali - Pasto - Tumaco
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001571   # Terminal de Pasto
+      - CO001767   # Terminal de Tumaco
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["19:30"]
+
+  - id: cali-suarez
+    long_name: Cali - Suárez
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002853   # Suárez
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "05:00", end: "18:30", headway_min: 30}
+
+  - id: cali-caloto
+    long_name: Cali - Caloto
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002861   # Caloto
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "07:00", end: "19:00", headway_min: 30}
+
+  - id: cali-santander-buenos-aires
+    long_name: Cali - Santander de Quilichao - Buenos Aires
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001666   # Terminal de Santander de Quilichao
+      - CO002862   # Buenos Aires
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        frequency: {start: "07:00", end: "19:00", headway_min: 30}
