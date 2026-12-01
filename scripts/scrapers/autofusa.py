@@ -186,7 +186,7 @@ def generate(rows):
            "  Only departures offered in the online ticket search; the full timetable may have more.",
            "  Sample days: next Wednesday (used for Monday-Friday), Saturday and Sunday. Holidays not modelled.",
            "  Departures from one origin at the same time towards destinations on the way (road via the stop at most",
-           "  5% longer, GraphHopper distances) are merged into one trip ending at the furthest destination.",
+           "  8% longer, GraphHopper distances) are merged into one trip ending at the furthest destination.",
            "  Run times and shapes from the org GraphHopper server (bus).",
            f"  Places without a colombia-stops id (trips skipped): {', '.join(unmapped) or 'none'}.",
            "", "routes:"]
