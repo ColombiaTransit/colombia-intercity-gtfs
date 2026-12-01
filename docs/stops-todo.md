@@ -40,3 +40,7 @@ the fixes go into colombia-stops.
 - Pandi (Cundinamarca) – Bogotá 05:30, 14:00, 16:00 (same departures as Icononzo)
 - Banqueo (Autofusa destination id 506) – no online departures found; unknown place
 Add the ids to operators/autofusa/places.csv and run scrape-autofusa with scrape=false.
+
+## Cootransrío (Riosucio)
+- Km 41 (Riosucio - Manizales, about 1 h from Riosucio) - not in colombia-stops
+- La Manuela (CO000799, Caldas) - city without coordinates
