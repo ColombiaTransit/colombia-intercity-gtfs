@@ -1,0 +1,34 @@
+# Cootralsinú - Cooperativa de Transportadores del Alto Sinú (Montería - Tierralta)
+agency:
+  name: Cootralsinú
+  url: https://cootralsinu.com/
+  phone: "+57 311 659 9933"
+  email: cootralsinultda@yahoo.es
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://cootralsinu.com/rutas-y-tarifas/ (route Montería - Tierralta both ways; offices Terminal de Montería taquilla 20B and Tierralta Cra 15 # 6-50; office hours Montería 05:00-18:00, Tierralta 04:00-18:00; no departure times), checked 2026-12-01
+  - Terminal de Montería /viajar (raw/departures/CO002236.csv in colombia-operators) - Tierralta via Km 15 hourly 05:00-18:00, 2 h
+
+notes: |
+  From Montería: hourly 05:00-18:00 (terminal). From Tierralta: hourly within the Tierralta office hours
+  04:00-18:00 (assumed; no times known). Every day; holidays not modelled. Tierralta stop is the town centre.
+  Run times and shapes from the org GraphHopper server (bus).
+
+routes:
+  - id: monteria-tierralta
+    long_name: Montería - Tierralta
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO000086   # Tierralta
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        frequency: {start: "05:00", end: "18:00", headway_min: 60}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        frequency: {start: "04:00", end: "18:00", headway_min: 60}

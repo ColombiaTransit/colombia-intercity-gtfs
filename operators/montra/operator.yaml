@@ -1,0 +1,43 @@
+# Montra S.A.S. (Montería)
+agency:
+  name: Montra
+  url: https://montrasas.com/
+  phone: "+57 301 576 2351"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://montrasas.com/index.php/rutas-y-tarifas/ (daily departures, same times on all four routes; fare 2026 $16,000), checked 2026-12-01
+
+notes: |
+  The site lists Montería - Planeta Rica, Planeta Rica - Montería, Montería - Sahagún and Sahagún - Montería,
+  all with the same daily departures 06:30, 08:00, 10:00, 12:30, 14:00, 16:30 ("horarios estimados", confirm by
+  WhatsApp). No direct Planeta Rica - Sahagún service. No stops or durations given.
+  The Terminal de Montería lists Montra to Planeta Rica every 15 minutes 05:00-19:00 (same as Tucurá); the
+  operator's own times are used. Holidays not modelled.
+  Run times and shapes from the org GraphHopper server (bus).
+
+routes:
+  - id: monteria-planeta-rica
+    long_name: Montería - Planeta Rica
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002334   # Terminal de Planeta Rica
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        departures: ["06:30", "08:00", "10:00", "12:30", "14:00", "16:30"]
+
+  - id: monteria-sahagun
+    long_name: Montería - Sahagún
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO001800   # Terminal de Sahagún
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        departures: ["06:30", "08:00", "10:00", "12:30", "14:00", "16:30"]
