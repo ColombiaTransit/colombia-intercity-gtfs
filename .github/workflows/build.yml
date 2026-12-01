@@ -1,0 +1,95 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Test build (fixture)
+        run: python scripts/build.py tests/fixtures/ejemplo/operator.yaml --out test-dist
+
+      - name: Select operators
+        id: sel
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+            if git diff --name-only "$base" HEAD | grep -qvE '^operators/'; then
+              echo "args=--all" >> "$GITHUB_OUTPUT"   # tooling changed: build everything
+            else
+              slugs=$(git diff --name-only "$base" HEAD -- operators | cut -d/ -f2 | sort -u | while read s; do [ -f "operators/$s/operator.yaml" ] && echo -n "$s "; done)
+              echo "args=${slugs:-}" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "args=--all" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate and build
+        if: steps.sel.outputs.args != ''
+        run: python scripts/build.py ${{ steps.sel.outputs.args }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: MobilityData GTFS validator
+        run: |
+          curl -sL -o gv.jar https://github.com/MobilityData/gtfs-validator/releases/download/v7.1.0/gtfs-validator-7.1.0-cli.jar
+          status=0
+          for z in test-dist/*.zip dist/*.zip; do
+            [ -f "$z" ] || continue
+            n=$(basename "$z" .zip)
+            java -jar gv.jar -i "$z" -o "reports/$n" -c co > /dev/null
+            errors=$(python -c "import json,sys;r=json.load(open('reports/$n/report.json'));print(sum(x['totalNotices'] for x in r['notices'] if x['severity']=='ERROR'))")
+            echo "$n: $errors errors"
+            [ "$errors" = "0" ] || status=1
+          done
+          exit $status
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: feeds
+          path: |
+            dist/
+            reports/
+
+      - name: Prepare site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir -p site/feeds
+          cp dist/*.zip site/feeds/ 2>/dev/null || true
+          cp dist/index.json site/feeds/index.json
+          for d in reports/*/; do n=$(basename "$d"); [ "$n" = ejemplo ] && continue; mkdir -p "site/reports/$n"; cp "$d/report.html" "site/reports/$n/" 2>/dev/null || true; done
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

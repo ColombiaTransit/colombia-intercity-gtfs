@@ -1,0 +1,22 @@
+# Transgracol – Gran Colombiana de Tuta S.A., Tuta (Boyacá)
+agency:
+  name: Transgracol
+  url: https://transgracol.com/
+  phone: "+57 314 226 2461"
+  email: contactenos@transgracol.com
+  timezone: America/Bogota
+  lang: es
+
+status: routes-only
+
+sources:
+  - Terminal de Duitama route list (terminalduitama.com.co, rutas JSON), checked 2026-11-30
+  - transgracol.com: contact details only, no timetable
+
+routes:
+  - id: duitama-tuta
+    long_name: Duitama - Tuta (vía El Cruce)
+    stops: [CO002304, CO002321]   # Terminal de Duitama -> Terminal Tuta
+  - id: duitama-siachoque
+    long_name: Duitama - Siachoque (vía El Cruce)
+    stops: [CO002304, CO002321, CO002328]   # via Tuta (to be confirmed)

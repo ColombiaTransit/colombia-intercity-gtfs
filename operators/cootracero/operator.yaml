@@ -1,0 +1,24 @@
+# Cootracero – Cooperativa de transportadores, Sogamoso (Boyacá)
+agency:
+  name: Cootracero
+  url: https://www.cootracero.com/
+  phone: "+57 321 222 8585"
+  email: info@cootracero.com
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: routes and stops known, no timetable yet -> no feed is built.
+# Switch to "timetable" once run_times and service are filled in.
+status: routes-only
+
+sources:
+  - Terminal de Duitama route list (terminalduitama.com.co, rutas JSON), checked 2026-11-30
+  - cootracero.com: no timetable online; WhatsApp +57 321 222 8585 / +57 310 858 2322 for "rutas y horarios"
+
+routes:
+  - id: duitama-floresta
+    stops: [CO002304, CO002188]   # Terminal de Duitama -> Terminal De Floresta
+    # run_times: [0, 50]          # minutes from first stop (to be confirmed)
+    # service:
+    #   - days: [mon, tue, wed, thu, fri, sat]
+    #     departures: ["06:00", "08:00"]

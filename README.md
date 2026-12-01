@@ -1,0 +1,57 @@
+# colombia-intercity-gtfs
+
+GTFS feeds for Colombian intercity bus operators that are not on redBus or Pinbus.
+One folder per operator; every operator gets its own feed.
+
+- Operators index: [ColombiaTransit/colombia-operators](https://github.com/ColombiaTransit/colombia-operators) (`data/operators.csv`)
+- Stops: [ColombiaTransit/colombia-stops](https://github.com/ColombiaTransit/colombia-stops) (`data/stops.csv`, stop ids `COxxxxxx`)
+- Feeds (after the first build on `main`): `https://colombiatransit.github.io/colombia-intercity-gtfs/feeds/<slug>.zip`, list in `feeds/index.json`
+
+## Layout
+
+```
+operators/<slug>/operator.yaml   one file per operator
+scripts/build.py                 validate + build feeds into dist/
+scripts/gtfslib.py               stops loader and validation
+tests/fixtures/ejemplo/          fictional operator to test the build
+```
+
+## operator.yaml
+
+```yaml
+agency:
+  name: Cootracero
+  url: https://www.cootracero.com/
+  phone: "+57 321 222 8585"
+  timezone: America/Bogota
+status: timetable          # or routes-only (validated, no feed built)
+valid_from: 2027-01-01     # optional, default today
+valid_until: 2027-12-31    # optional, default today + 1 year
+sources:
+  - where the data came from, with date
+routes:
+  - id: duitama-floresta
+    long_name: Duitama - Floresta      # optional, default first - last stop
+    stops: [CO002304, CO002188]        # colombia-stops ids, in order
+    run_times: [0, 50]                 # minutes from the first stop
+    bidirectional: true                # default true: a return trip is generated
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["06:00", "08:00"]
+        return_departures: ["07:00"]   # optional, default = departures
+      - days: [sun]
+        frequency: {start: "06:00", end: "18:00", headway_min: 60}
+```
+
+Terminals without coordinates take the coordinates of their parent city.
+
+## Build
+
+```sh
+pip install -r requirements.txt
+python scripts/build.py --all                 # downloads stops.csv from colombia-stops
+STOPS_CSV=../colombia-stops/data/stops.csv python scripts/build.py cootracero
+```
+
+CI (`.github/workflows/build.yml`) builds changed operators on pull requests and everything on `main`,
+runs the MobilityData GTFS validator, and publishes feeds and validation reports to GitHub Pages.

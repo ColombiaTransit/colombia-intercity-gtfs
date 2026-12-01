@@ -1,0 +1,26 @@
+# Fictional operator used to test the build. Not a real company or timetable.
+slug: ejemplo
+agency:
+  name: Expreso Ejemplo (test)
+  url: https://example.com/
+  timezone: America/Bogota
+status: timetable
+valid_from: 2026-01-01
+valid_until: 2026-12-31
+routes:
+  - id: duitama-tuta
+    stops: [CO002304, CO002321]
+    run_times: [0, 40]
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["06:00", "12:30"]
+        return_departures: ["07:00", "14:00"]
+      - days: [sat, sun]
+        frequency: {start: "07:00", end: "18:00", headway_min: 60}
+  - id: duitama-siachoque
+    stops: [CO002304, CO002321, CO002328]
+    run_times: [0, 40, 75]
+    bidirectional: false
+    service:
+      - days: [mon, wed, fri]
+        departures: ["05:30"]
