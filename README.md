@@ -15,6 +15,7 @@ scripts/build.py                 validate + build feeds into dist/
 scripts/gtfslib.py               stops loader and validation
 scripts/segments.py              road times between stops (GraphHopper) -> segments.csv
 scripts/overpass_lookup.py       find places / municipality via the org Overpass server
+docs/stops-todo.md               stops still to look up properly
 tests/fixtures/ejemplo/          fictional operator to test the build
 ```
 
