@@ -38,7 +38,7 @@ class GraphHopper:
     def _variants(self, a, b):
         pts = [("point", f"{a['lat']},{a['lon']}"), ("point", f"{b['lat']},{b['lon']}")]
         for path in ("route", "api/1/route"):
-            for prof in (("profile", "car"), ("vehicle", "car")):
+            for prof in (("profile", "bus"),):
                 q = urllib.parse.urlencode(pts + [prof, ("calc_points", "false"), ("instructions", "false")])
                 yield self.base + path + "?" + q
 
