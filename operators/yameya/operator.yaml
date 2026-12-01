@@ -1,0 +1,54 @@
+# Transportes Yarumal Medellín Yarumal S.A. (Yameya), NIT 800251627
+agency:
+  name: Yameya
+  url: https://yameya.co/
+  phone: "+57 311 749 6803"
+  email: administrativo@yameya.co
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://yameya.co/?page_id=692 (Horarios, tarifas y reservas), checked 2026-12-01
+  - Online booking https://nutria365v2.azurewebsites.net/800251627/reservas shows the same
+    Medellín departures for 2026-12-02 (route "Medellín Yarumal", id 93), checked 2026-12-01
+  - terminalesmedellin.com/rutas-de-transportes/yameya/ – departs from Terminal del Norte
+  - Travel time not published by Yameya; 3h used (aggregators bookaway/checkmybus list 3h,
+    rome2rio 2h45m). Intermediate times are estimated from distance (timepoint=0).
+
+notes: |
+  Days of operation are not stated except: on Sundays and holidays the first bus from
+  Yarumal leaves at 4:40 am (instead of 4:00). Assumed daily otherwise.
+  Holidays (festivos) are not modelled yet.
+  Fare stops not yet in colombia-stops (to add): Hatillo, Matazano, Riogrande, La Cabaña,
+  Hoyo Rico, El Roble, Vallecitos, El Chaquiro, La Piedra, Los Llanos (de Cuivá),
+  La Teresita, Manicomio. Don Matías and Santa Rosa de Osos use the town terminal
+  (exact stopping place to be confirmed).
+
+# Fares in COP incl. taxes, as published (not exported to GTFS yet).
+fares:
+  yarumal_to:  {Medellín: 32000, Hatillo: 28000, Matazano: 27000, Don Matías: 25000, Riogrande: 23000,
+                La Cabaña: 21000, Hoyo Rico: 19000, Santa Rosa de Osos: 17000, Roble: 16000,
+                Vallecitos: 15000, Chaquiro: 14000, Piedra: 13000, Llanos: 10000, Teresita: 6000, Manicomio: 6000}
+  medellin_to: {Yarumal: 32000, Don Matías: 15000, Riogrande: 16000, La Cabaña: 17000, Hoyo Rico: 18000,
+                Santa Rosa de Osos: 20000, Roble: 22000, Vallecitos: 24000, Chaquiro: 25000, Piedra: 26000,
+                Llanos: 26000, Teresita: 32000, Manicomio: 32000}
+
+routes:
+  - id: medellin-yarumal
+    long_name: Medellín - Yarumal
+    # Terminal del Norte -> Don Matías -> Santa Rosa de Osos -> Terminal de Yarumal
+    stops: [CO001433, CO001495, CO001531, CO001394]
+    run_times: [0, null, null, 180]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00",
+                     "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"]
+        return_departures: ["04:00", "04:45", "05:45", "06:45", "07:45", "08:45", "09:45", "10:45",
+                            "11:45", "12:45", "13:45", "14:45", "15:45", "16:45", "17:45", "18:45"]
+      - days: [sun]
+        departures: ["05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00",
+                     "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"]
+        return_departures: ["04:40", "04:45", "05:45", "06:45", "07:45", "08:45", "09:45", "10:45",
+                            "11:45", "12:45", "13:45", "14:45", "15:45", "16:45", "17:45", "18:45"]
