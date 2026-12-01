@@ -1,0 +1,201 @@
+# Cooperativa de Transportadores Tucurá (Montería)
+agency:
+  name: Tucurá
+  url: https://tucura.com.co/
+  phone: "+57 312 615 2210"
+  email: cooperativatucura@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://tucura.com.co/rutas/ (8 routes from the Terminal de Montería with arrival point, duration, distance; fare PDFs with intermediate places; no times), checked 2026-12-01
+  - Terminal de Montería /viajar (raw/departures/CO002236.csv in colombia-operators, scraped 2026-12-01) for times and intervals from Montería
+
+notes: |
+  Times come from the Terminal de Montería and only cover departures from Montería. Routes with an interval
+  are assumed to run the same window back to Montería; routes with a few fixed departures only have the
+  outbound trips (return times unknown). Every day; holidays not modelled.
+  Site route Montería - Arboletes - Necoclí - Turbo has no times at the terminal and is left out.
+  Terminal destinations left out: villages served once or twice a day (Arache, Chimá, Caramelo, La Manta,
+  Las Palomas, Morindó, Nueva Lucía, Puerto Escondido, Santafé de Ralito, Villanueva, La Apartada),
+  San Bernardo del Viento (not in colombia-stops) and the places on the Lorica road every 7 min
+  (Cotorra, El Carito, Mata de Caña, Palo de Agua; served by the Lorica buses).
+  Run times and shapes from the org GraphHopper server (bus).
+
+routes:
+  - id: monteria-lorica
+    long_name: Montería - Cereté - Lorica
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002104   # Terminal de Cereté
+      - CO002238   # Terminal de Lorica
+    run_times: [0, null, null]
+    service:
+      # Lorica via Cereté every 7 min (site: arrives at Terminal de Lorica, 1 h 03)
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "20:30", headway_min: 7}
+
+  - id: monteria-tierralta
+    long_name: Montería - Tierralta
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO000086   # Tierralta
+    run_times: [0, null]
+    service:
+      # Tierralta via Km 15 every 15 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "05:00", end: "18:00", headway_min: 15}
+
+  - id: monteria-planeta-rica
+    long_name: Montería - Planeta Rica
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002334   # Terminal de Planeta Rica
+    run_times: [0, null]
+    service:
+      # Planeta Rica via Km 15 every 15 min
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "05:00", end: "19:00", headway_min: 15}
+
+  - id: monteria-montelibano
+    long_name: Montería - Planeta Rica - Montelíbano
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002334   # Terminal de Planeta Rica
+      - CO000897   # Montelíbano
+    run_times: [0, null, null]
+    service:
+      # 5 fixed departures via Planeta Rica
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["05:45", "06:15", "11:45", "12:15", "15:15"]
+
+  - id: monteria-puerto-libertador
+    long_name: Montería - Planeta Rica - Montelíbano - Puerto Libertador
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002334   # Terminal de Planeta Rica
+      - CO000897   # Montelíbano
+      - CO002895   # Puerto Libertador
+    run_times: [0, null, null, null]
+    service:
+      # 4 fixed departures via Montelíbano
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["06:30", "11:00", "13:30", "15:30"]
+
+  - id: monteria-ayapel
+    long_name: Montería - Planeta Rica - Ayapel
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002334   # Terminal de Planeta Rica
+      - CO001580   # Terminal de Ayapel
+    run_times: [0, null, null]
+    service:
+      # 3 fixed departures via Planeta Rica
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["07:20", "12:45", "16:15"]
+
+  - id: monteria-sincelejo
+    long_name: Montería - Sincelejo
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002415   # Terminal Terrestre (Sincelejo)
+    run_times: [0, null]
+    service:
+      # Sincelejo hourly (terminal: via Sahagún; site: 122 km, so route left to GraphHopper)
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "05:30", end: "16:30", headway_min: 60}
+
+  - id: monteria-sahagun
+    long_name: Montería - Ciénaga de Oro - Sahagún
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002596   # Ciénaga de Oro
+      - CO001800   # Terminal de Sahagún
+    run_times: [0, null, null]
+    service:
+      # Sahagún via Ciénaga de Oro hourly
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "05:00", end: "16:30", headway_min: 60}
+
+  - id: monteria-tolu
+    long_name: Montería - Cereté - Lorica - Coveñas - Tolú
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002104   # Terminal de Cereté
+      - CO002238   # Terminal de Lorica
+      - CO002314   # Terminal de Coveñas
+      - CO002409   # Terminal de Tolú
+    run_times: [0, null, null, null, null]
+    service:
+      # 3 fixed departures via Lorica (site: via Coveñas)
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["09:00", "16:00", "18:00"]
+
+  - id: monteria-covenas
+    long_name: Montería - Cereté - Lorica - Coveñas
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002104   # Terminal de Cereté
+      - CO002238   # Terminal de Lorica
+      - CO002314   # Terminal de Coveñas
+    run_times: [0, null, null, null]
+    service:
+      # Coveñas via Lorica hourly
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "18:00", headway_min: 60}
+
+  - id: monteria-san-antero
+    long_name: Montería - Cereté - Lorica - San Antero
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002104   # Terminal de Cereté
+      - CO002238   # Terminal de Lorica
+      - CO001496   # Terminal de San Antero
+    run_times: [0, null, null, null]
+    service:
+      # San Antero via Lorica hourly
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "18:00", headway_min: 60}
+
+  - id: monteria-monitos
+    long_name: Montería - Cereté - Lorica - Moñitos
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002104   # Terminal de Cereté
+      - CO002238   # Terminal de Lorica
+      - CO000910   # Moñitos
+    run_times: [0, null, null, null]
+    service:
+      # Moñitos via Lorica hourly
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "17:30", headway_min: 60}
+
+  - id: monteria-caucasia
+    long_name: Montería - Planeta Rica - Caucasia
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002334   # Terminal de Planeta Rica
+      - CO001421   # Terminal de Caucasia
+    run_times: [0, null, null]
+    service:
+      # Caucasia via Planeta Rica: buseta hourly 04:00-17:30 and van hourly 06:00-19:00
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency:
+          - {start: "04:00", end: "17:30", headway_min: 60}
+          - {start: "06:00", end: "19:00", headway_min: 60}
+
