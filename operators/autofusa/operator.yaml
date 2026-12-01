@@ -15,7 +15,7 @@ notes: |
   Only departures offered in the online ticket search; the full timetable may have more.
   Sample days: next Wednesday (used for Monday-Friday), Saturday and Sunday. Holidays not modelled.
   Departures from one origin at the same time towards destinations on the way (road via the stop at most
-  5% longer, GraphHopper distances) are merged into one trip ending at the furthest destination.
+  8% longer, GraphHopper distances) are merged into one trip ending at the furthest destination.
   Run times and shapes from the org GraphHopper server (bus).
   Places without a colombia-stops id (trips skipped): CABRERA, PANDI, VENECIA.
 
@@ -114,27 +114,13 @@ routes:
       - days: [sun]
         departures: ["14:00"]
 
-  - id: salitre-melgar
-    long_name: Terminal Salitre - Terminal de Melgar
+  - id: salitre-girardot
+    long_name: Terminal Salitre - Terminal de Melgar - Terminal de Girardot
     stops:
       - CO002035   # Terminal Salitre
       - CO002095   # Terminal de Melgar
-    run_times: [0, null]
-    bidirectional: false
-    service:
-      - days: [mon, tue, wed, thu, fri]
-        departures: ["03:50", "06:20", "07:50", "09:50", "14:20"]
-      - days: [sat]
-        departures: ["03:50", "06:20", "07:50", "09:50", "14:20"]
-      - days: [sun]
-        departures: ["03:50", "06:20", "07:50", "09:50", "14:20"]
-
-  - id: salitre-girardot
-    long_name: Terminal Salitre - Terminal de Girardot
-    stops:
-      - CO002035   # Terminal Salitre
       - CO002184   # Terminal de Girardot
-    run_times: [0, null]
+    run_times: [0, null, null]
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri]
@@ -174,28 +160,14 @@ routes:
       - days: [sun]
         departures: ["04:40", "06:00", "12:00"]
 
-  - id: salitre-de-purificaci-n
-    long_name: Terminal Salitre - Terminal de Saldaña - Terminal De Purificación
+  - id: salitre-de-prado
+    long_name: Terminal Salitre - Terminal de Saldaña - Terminal De Purificación - Terminal De Prado
     stops:
       - CO002035   # Terminal Salitre
       - CO001777   # Terminal de Saldaña
       - CO002406   # Terminal De Purificación
-    run_times: [0, null, null]
-    bidirectional: false
-    service:
-      - days: [mon, tue, wed, thu, fri]
-        departures: ["04:30"]
-      - days: [sat]
-        departures: ["04:30"]
-      - days: [sun]
-        departures: ["04:30"]
-
-  - id: salitre-de-prado
-    long_name: Terminal Salitre - Terminal De Prado
-    stops:
-      - CO002035   # Terminal Salitre
       - CO002407   # Terminal De Prado
-    run_times: [0, null]
+    run_times: [0, null, null, null]
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri]
