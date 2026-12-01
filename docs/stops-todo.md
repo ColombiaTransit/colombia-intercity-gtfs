@@ -33,3 +33,10 @@ the fixes go into colombia-stops.
 
 - Cootransnorte Herveo - Manizales: GraphHopper gives about 3.5 h, the Manizales terminal says 2 h.
 - Cootransnorte Fresno - Bogotá: GraphHopper gives 4 h 19 min, probably too short.
+
+## Autofusa (missing in colombia-stops, trips skipped)
+- Cabrera (Cundinamarca) – Bogotá 04:20, 06:30, 11:00
+- Venecia (Cundinamarca) – Bogotá 04:20, 06:30, 11:00 (same departures as Cabrera, probably one route)
+- Pandi (Cundinamarca) – Bogotá 05:30, 14:00, 16:00 (same departures as Icononzo)
+- Banqueo (Autofusa destination id 506) – no online departures found; unknown place
+Add the ids to operators/autofusa/places.csv and run scrape-autofusa with scrape=false.
