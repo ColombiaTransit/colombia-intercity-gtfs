@@ -21,10 +21,9 @@ notes: |
   (identical for all trips, except MED-GUI 1:00 pm and GUI-MED 5:00 am, which look like typos).
   R07 runs Monday-Saturday, R07F Sundays and holidays (modelled as Sunday); the others
   "Lunes a Domingo". Holidays are not modelled yet.
-  Stops not in colombia-stops yet (left out, times kept for the others): Entrada Titiribí,
-  La Siria, Puerto Escondido, La Sinifana, Remolinos, La Habita, La Selva, La Selvita,
-  La Comiá, La Barca de Los Pobres, Arbolitos, Sabaleticas, La Hondura, Purco, Moritos,
-  Toritos, La Herradura, El Pedrero.
+  All itinerary stops are included (positions checked 2026-12-02, partly from Surandina's own stops in
+  Google Maps). Return trips: times only for the stops that had them before; the hamlets added later
+  are estimated (null) from the GraphHopper run times.
   Fares (tarifas.html): Medellín - Bolombolo $25,000, - Ciudad Bolívar $38,000; per route
   bus/microbús $56,000 / $30,000 / $47,000 / $40,000 (camioneta $59,000 / $30,000 / $50,000 / $40,000).
 
@@ -36,26 +35,38 @@ routes:
       - CO001432   # Terminal del Sur (Medellín)
       - CO002470   # Camilocé
       - CO001288   # Amagá
+      - CO002917   # Entrada Titiribí
+      - CO002918   # La Siria
+      - CO002919   # Puerto Escondido
+      - CO002920   # La Sinifaná
       - CO001408   # Bolombolo
       - CO000126   # Peñalisa
       - CO002457   # El Barroso
+      - CO000103   # Remolinos
       - CO001509   # Ciudad Bolívar
       - CO002837   # La Mansa
+      - CO002921   # La Habita
       - CO002482   # El Siete
       - CO002836   # El Carmen de Atrato
-    run_times: [0, 66, 68, 131, 142, 156, 201, 237, 260, 268]
+    run_times: [0, 66, 68, 88, 99, 102, 119, 131, 142, 156, 169, 201, 237, 258, 260, 268]
     return_stops:
       - CO002836   # El Carmen de Atrato
       - CO002482   # El Siete
+      - CO002921   # La Habita
       - CO002837   # La Mansa
       - CO001509   # Ciudad Bolívar
+      - CO000103   # Remolinos
       - CO002457   # El Barroso
       - CO000126   # Peñalisa
       - CO001408   # Bolombolo
+      - CO002920   # La Sinifaná
+      - CO002919   # Puerto Escondido
+      - CO002918   # La Siria
+      - CO002917   # Entrada Titiribí
       - CO001288   # Amagá
       - CO002470   # Camilocé
       - CO001432   # Terminal del Sur (Medellín)
-    return_run_times: [0, 8, 31, 66, 111, 125, 136, 199, 201, 268]
+    return_run_times: [0, 8, null, 31, 66, null, 111, 125, 136, null, null, null, null, 199, 201, 268]
     service:
       - days: [mon, tue, wed, thu, fri, sat, sun]
         departures: ["05:45", "06:30", "07:45", "09:15", "10:45", "12:30", "13:30", "14:30", "15:30", "16:30", "17:15"]
@@ -68,18 +79,30 @@ routes:
       - CO001432   # Terminal del Sur (Medellín)
       - CO002470   # Camilocé
       - CO001288   # Amagá
+      - CO002917   # Entrada Titiribí
+      - CO002918   # La Siria
+      - CO002919   # Puerto Escondido
+      - CO002920   # La Sinifaná
       - CO001408   # Bolombolo
       - CO002838   # La Metida
+      - CO002922   # La Selva
+      - CO002923   # La Selvita
       - CO001399   # Concordia
-    run_times: [0, 65, 67, 128, 133, 175]
+    run_times: [0, 65, 67, 86, 97, 100, 116, 128, 133, 146, 153, 175]
     return_stops:
       - CO001399   # Concordia
+      - CO002923   # La Selvita
+      - CO002922   # La Selva
       - CO002838   # La Metida
       - CO001408   # Bolombolo
+      - CO002920   # La Sinifaná
+      - CO002919   # Puerto Escondido
+      - CO002918   # La Siria
+      - CO002917   # Entrada Titiribí
       - CO001288   # Amagá
       - CO002470   # Camilocé
       - CO001432   # Terminal del Sur (Medellín)
-    return_run_times: [0, 42, 46, 107, 109, 175]
+    return_run_times: [0, null, null, 42, 46, null, null, null, null, 107, 109, 175]
     service:
       - days: [mon, tue, wed, thu, fri, sat, sun]
         departures: ["06:00", "07:00", "08:45", "10:00", "11:45", "12:45", "14:00", "15:00", "16:00", "16:45"]
@@ -92,20 +115,40 @@ routes:
       - CO001432   # Terminal del Sur (Medellín)
       - CO002470   # Camilocé
       - CO001288   # Amagá
+      - CO002917   # Entrada Titiribí
+      - CO002918   # La Siria
+      - CO002919   # Puerto Escondido
+      - CO002920   # La Sinifaná
       - CO001408   # Bolombolo
       - CO002839   # El Golpe
+      - CO002924   # La Comiá
+      - CO002933   # La Barca de Los Pobres
+      - CO002925   # Arbolitos
+      - CO002926   # Sabaleticas
       - CO002840   # Cangrejo
+      - CO002931   # La Hondura
+      - CO002932   # Purco
       - CO002841   # Altamira
-    run_times: [0, 72, 74, 141, 154, 207, 254]
+    run_times: [0, 72, 74, 94, 107, 109, 128, 141, 154, 157, 177, 203, 205, 207, 232, 236, 254]
     return_stops:
       - CO002841   # Altamira
+      - CO002932   # Purco
+      - CO002931   # La Hondura
       - CO002840   # Cangrejo
+      - CO002926   # Sabaleticas
+      - CO002925   # Arbolitos
+      - CO002933   # La Barca de Los Pobres
+      - CO002924   # La Comiá
       - CO002839   # El Golpe
       - CO001408   # Bolombolo
+      - CO002920   # La Sinifaná
+      - CO002919   # Puerto Escondido
+      - CO002918   # La Siria
+      - CO002917   # Entrada Titiribí
       - CO001288   # Amagá
       - CO002470   # Camilocé
       - CO001432   # Terminal del Sur (Medellín)
-    return_run_times: [0, 47, 100, 113, 180, 182, 254]
+    return_run_times: [0, null, null, 47, null, null, null, null, 100, 113, null, null, null, null, 180, 182, 254]
     service:
       - days: [mon, tue, wed, thu, fri, sat, sun]
         direction: outbound
@@ -124,22 +167,46 @@ routes:
       - CO001432   # Terminal del Sur (Medellín)
       - CO002470   # Camilocé
       - CO001288   # Amagá
+      - CO002917   # Entrada Titiribí
+      - CO002918   # La Siria
+      - CO002919   # Puerto Escondido
+      - CO002920   # La Sinifaná
       - CO001408   # Bolombolo
       - CO002839   # El Golpe
+      - CO002924   # La Comiá
+      - CO002933   # La Barca de Los Pobres
+      - CO002925   # Arbolitos
+      - CO002926   # Sabaleticas
       - CO002840   # Cangrejo
+      - CO002927   # Moritos
+      - CO002928   # Toritos
+      - CO002929   # La Herradura
       - CO001303   # Anzá
+      - CO002930   # El Pedrero
       - CO002842   # Güintar
-    run_times: [0, 78, 80, 153, 167, 225, 269, 312]
+    run_times: [0, 78, 80, 102, 116, 119, 139, 153, 167, 170, 192, 220, 222, 225, 232, 236, 265, 269, 296, 312]
     return_stops:
       - CO002842   # Güintar
+      - CO002930   # El Pedrero
       - CO001303   # Anzá
+      - CO002929   # La Herradura
+      - CO002928   # Toritos
+      - CO002927   # Moritos
       - CO002840   # Cangrejo
+      - CO002926   # Sabaleticas
+      - CO002925   # Arbolitos
+      - CO002933   # La Barca de Los Pobres
+      - CO002924   # La Comiá
       - CO002839   # El Golpe
       - CO001408   # Bolombolo
+      - CO002920   # La Sinifaná
+      - CO002919   # Puerto Escondido
+      - CO002918   # La Siria
+      - CO002917   # Entrada Titiribí
       - CO001288   # Amagá
       - CO002470   # Camilocé
       - CO001432   # Terminal del Sur (Medellín)
-    return_run_times: [0, 43, 87, 145, 159, 232, 234, 312]
+    return_run_times: [0, null, 43, null, null, null, 87, null, null, null, null, 145, 159, null, null, null, null, 232, 234, 312]
     service:
       - days: [mon, tue, wed, thu, fri, sat, sun]
         departures: ["07:00", "13:00", "15:15"]
