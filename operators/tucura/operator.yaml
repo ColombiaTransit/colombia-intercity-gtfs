@@ -19,9 +19,9 @@ notes: |
   outbound trips (return times unknown). Every day; holidays not modelled.
   Site route Montería - Arboletes - Necoclí - Turbo has no times at the terminal and is left out.
   Village routes with one or two departures (Arache/Chimá, Morindó, Nueva Lucía, La Manta, Caramelo,
-  Santa Fe de Ralito, Villanueva, Las Palomas) only have outbound trips. El Carito, Mata de Caña and Palo de
-  Agua (every 7 min at the terminal) are intermediate stops of the routes via Lorica.
-  Left out: Cotorra (every 7 min at the terminal; route not worked out yet).
+  Santa Fe de Ralito, Villanueva, Las Palomas) only have outbound trips. San Pelayo, Carrillo, El Carito, Mata de Caña and
+  Palo de Agua (Ruta 21; the last three every 7 min at the terminal) are intermediate stops of the routes via Lorica.
+  Cotorra: own route every 7 min, turning off Ruta 21 at El Carito.
   Run times and shapes from the org GraphHopper server (bus).
 
 routes:
@@ -30,11 +30,13 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO000927   # San Pelayo
+      - CO002911   # Carrillo
       - CO002899   # El Carito
       - CO002900   # Mata de Caña
       - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
-    run_times: [0, null, null, null, null, null]
+    run_times: [0, null, null, null, null, null, null, null]
     service:
       # Lorica via Cereté every 7 min (site: arrives at Terminal de Lorica, 1 h 03)
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -136,13 +138,15 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO000927   # San Pelayo
+      - CO002911   # Carrillo
       - CO002899   # El Carito
       - CO002900   # Mata de Caña
       - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
       - CO002314   # Terminal de Coveñas
       - CO002409   # Terminal de Tolú
-    run_times: [0, null, null, null, null, null, null, null]
+    run_times: [0, null, null, null, null, null, null, null, null, null]
     service:
       # 3 fixed departures via Lorica (site: via Coveñas)
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -154,12 +158,14 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO000927   # San Pelayo
+      - CO002911   # Carrillo
       - CO002899   # El Carito
       - CO002900   # Mata de Caña
       - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
       - CO002314   # Terminal de Coveñas
-    run_times: [0, null, null, null, null, null, null]
+    run_times: [0, null, null, null, null, null, null, null, null]
     service:
       # Coveñas via Lorica hourly
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -171,12 +177,14 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO000927   # San Pelayo
+      - CO002911   # Carrillo
       - CO002899   # El Carito
       - CO002900   # Mata de Caña
       - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
       - CO001496   # Terminal de San Antero
-    run_times: [0, null, null, null, null, null, null]
+    run_times: [0, null, null, null, null, null, null, null, null]
     service:
       # San Antero via Lorica hourly
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -188,12 +196,14 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO000927   # San Pelayo
+      - CO002911   # Carrillo
       - CO002899   # El Carito
       - CO002900   # Mata de Caña
       - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
       - CO000910   # Moñitos
-    run_times: [0, null, null, null, null, null, null]
+    run_times: [0, null, null, null, null, null, null, null, null]
     service:
       # Moñitos via Lorica hourly
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -220,12 +230,14 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO000927   # San Pelayo
+      - CO002911   # Carrillo
       - CO002899   # El Carito
       - CO002900   # Mata de Caña
       - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
       - CO002896   # San Bernardo del Viento
-    run_times: [0, null, null, null, null, null, null]
+    run_times: [0, null, null, null, null, null, null, null, null]
     service:
       # San Bernardo del Viento via Lorica hourly
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -342,3 +354,18 @@ routes:
         direction: outbound
         departures: ["12:00"]
 
+  - id: monteria-cotorra
+    long_name: Montería - Cereté - San Pelayo - Carrillo - El Carito - Cotorra
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002104   # Terminal de Cereté
+      - CO000927   # San Pelayo
+      - CO002911   # Carrillo
+      - CO002899   # El Carito (Ruta 21, turn-off to Cotorra)
+      - CO000846   # Cotorra
+    run_times: [0, null, null, null, null, null]
+    service:
+      # Cotorra via Cereté every 7 min (terminal, 45 min)
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:00", end: "20:30", headway_min: 7}
