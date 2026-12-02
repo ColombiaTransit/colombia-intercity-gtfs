@@ -63,7 +63,8 @@ routes:
     long_name: Herveo - Manizales
     stops: [CO002834, CO001189, CO001196, CO000930, CO001172, CO001587]
     # Herveo, Padua, Mesones, Delgaditas, Letras, Terminal de Manizales (operator lists Delgaditas before Mesones; on the map Mesones comes first)
-    run_times: [0, null, null, null, null, null]
+    # Herveo -> Padua fixed at 25 min: the direct road is incomplete in OSM, GraphHopper detours (36 km / 55 min)
+    run_times: [0, 25, null, null, null, null]
     # Manizales -> Herveo is published as ending in Fresno
     return_stops: [CO001587, CO001172, CO000930, CO001196, CO001189, CO002835]
     service:
@@ -78,7 +79,7 @@ routes:
     long_name: Herveo - Manizales (microbús / van)
     holiday_as: sun   # "Domingos y festivos"
     stops: [CO002834, CO001189, CO001196, CO000930, CO001172, CO001587]
-    run_times: [0, null, null, null, null, null]
+    run_times: [0, 25, null, null, null, null]   # Herveo -> Padua fixed, see herveo-manizales
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri, sat]
