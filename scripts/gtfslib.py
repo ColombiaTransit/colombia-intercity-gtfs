@@ -248,6 +248,8 @@ def build_shape(seq, geoms):
         for k, (lat, lon) in enumerate(g):
             if pts and k == 0:
                 continue   # first point of a leg = last point of the previous leg (same stop)
+            if pts and (round(lat, 5), round(lon, 5)) == (round(pts[-1][0], 5), round(pts[-1][1], 5)):
+                continue   # duplicate point (as written to shapes.txt): validator equal_shape_distance_same_coordinates
             if pts:
                 dist += 1000 * haversine_km({"lat": pts[-1][0], "lon": pts[-1][1]}, {"lat": lat, "lon": lon})
             pts.append((lat, lon, dist))
