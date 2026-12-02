@@ -18,10 +18,10 @@ notes: |
   are assumed to run the same window back to Montería; routes with a few fixed departures only have the
   outbound trips (return times unknown). Every day; holidays not modelled.
   Site route Montería - Arboletes - Necoclí - Turbo has no times at the terminal and is left out.
-  Terminal destinations left out: villages served once or twice a day (Arache, Chimá, Caramelo, La Manta,
-  Las Palomas, Morindó, Nueva Lucía, Puerto Escondido, Santafé de Ralito, Villanueva, La Apartada),
-  San Bernardo del Viento (not in colombia-stops) and the places on the Lorica road every 7 min
-  (Cotorra, El Carito, Mata de Caña, Palo de Agua; served by the Lorica buses).
+  Village routes with one or two departures (Arache/Chimá, Morindó, Nueva Lucía, La Manta, Caramelo,
+  Santa Fe de Ralito, Villanueva, Las Palomas) only have outbound trips. El Carito, Mata de Caña and Palo de
+  Agua (every 7 min at the terminal) are intermediate stops of the routes via Lorica.
+  Left out: La Apartada (Ayapel) and Cotorra (every 7 min at the terminal; route not worked out yet).
   Run times and shapes from the org GraphHopper server (bus).
 
 routes:
@@ -30,8 +30,11 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO002899   # El Carito
+      - CO002900   # Mata de Caña
+      - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
-    run_times: [0, null, null]
+    run_times: [0, null, null, null, null, null]
     service:
       # Lorica via Cereté every 7 min (site: arrives at Terminal de Lorica, 1 h 03)
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -132,10 +135,13 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO002899   # El Carito
+      - CO002900   # Mata de Caña
+      - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
       - CO002314   # Terminal de Coveñas
       - CO002409   # Terminal de Tolú
-    run_times: [0, null, null, null, null]
+    run_times: [0, null, null, null, null, null, null, null]
     service:
       # 3 fixed departures via Lorica (site: via Coveñas)
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -147,9 +153,12 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO002899   # El Carito
+      - CO002900   # Mata de Caña
+      - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
       - CO002314   # Terminal de Coveñas
-    run_times: [0, null, null, null]
+    run_times: [0, null, null, null, null, null, null]
     service:
       # Coveñas via Lorica hourly
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -161,9 +170,12 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO002899   # El Carito
+      - CO002900   # Mata de Caña
+      - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
       - CO001496   # Terminal de San Antero
-    run_times: [0, null, null, null]
+    run_times: [0, null, null, null, null, null, null]
     service:
       # San Antero via Lorica hourly
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -175,9 +187,12 @@ routes:
     stops:
       - CO002236   # Terminal de Montería
       - CO002104   # Terminal de Cereté
+      - CO002899   # El Carito
+      - CO002900   # Mata de Caña
+      - CO002901   # Palo de Agua
       - CO002238   # Terminal de Lorica
       - CO000910   # Moñitos
-    run_times: [0, null, null, null]
+    run_times: [0, null, null, null, null, null, null]
     service:
       # Moñitos via Lorica hourly
       - days: [mon, tue, wed, thu, fri, sat, sun]
@@ -198,4 +213,131 @@ routes:
         frequency:
           - {start: "04:00", end: "17:30", headway_min: 60}
           - {start: "06:00", end: "19:00", headway_min: 60}
+
+  - id: monteria-san-bernardo-del-viento
+    long_name: Montería - Lorica - San Bernardo del Viento
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002104   # Terminal de Cereté
+      - CO002899   # El Carito
+      - CO002900   # Mata de Caña
+      - CO002901   # Palo de Agua
+      - CO002238   # Terminal de Lorica
+      - CO002896   # San Bernardo del Viento
+    run_times: [0, null, null, null, null, null, null]
+    service:
+      # San Bernardo del Viento via Lorica hourly
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "04:15", end: "17:30", headway_min: 60}
+
+  - id: monteria-chima
+    long_name: Montería - Ciénaga de Oro - Arache - Chimá
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002596   # Ciénaga de Oro
+      - CO002898   # Arache
+      - CO002897   # Chimá
+    run_times: [0, null, null, null]
+    service:
+      # Arache and Chimá via Ciénaga de Oro, both 09:00 and 16:00 (assumed one route)
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["09:00", "16:00"]
+
+  - id: monteria-puerto-escondido
+    long_name: Montería - Puerto Escondido
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002902   # Puerto Escondido
+    run_times: [0, null]
+    service:
+      # Puerto Escondido via El Ébano, Canalete hourly
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "05:30", end: "15:00", headway_min: 60}
+
+  - id: monteria-morindo
+    long_name: Montería - Morindó
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002903   # Morindó
+    run_times: [0, null]
+    service:
+      # Morindó via Santa Cruz, Santana
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["11:20"]
+
+  - id: monteria-nueva-lucia
+    long_name: Montería - Nueva Lucía
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002904   # Nueva Lucía
+    run_times: [0, null]
+    service:
+      # Nueva Lucía via Manchego, La Poza, Cuatro Puertas
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["11:00", "16:00"]
+
+  - id: monteria-la-manta
+    long_name: Montería - La Manta
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002905   # La Manta
+    run_times: [0, null]
+    service:
+      # La Manta via Km 22, El Corozo, Los Limones
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["11:45"]
+
+  - id: monteria-caramelo
+    long_name: Montería - Caramelo
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002906   # Caramelo
+    run_times: [0, null]
+    service:
+      # Caramelo via Los Volcanes, El Viviano, Valentina, La Trinchera
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["10:30"]
+
+  - id: monteria-santa-fe-de-ralito
+    long_name: Montería - Santa Fe de Ralito
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002907   # Santa Fe de Ralito
+    run_times: [0, null]
+    service:
+      # Santa Fe de Ralito via Tierralta (terminal); stop between Montería and Ralito unknown
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["10:30"]
+
+  - id: monteria-villanueva
+    long_name: Montería - Villanueva
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002908   # Villanueva
+    run_times: [0, null]
+    service:
+      # Villanueva via Valencia, Guasimal
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["09:00", "13:00"]
+
+  - id: monteria-las-palomas
+    long_name: Montería - Las Palomas
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002909   # Las Palomas
+    run_times: [0, null]
+    service:
+      # Las Palomas via Nuevo Horizonte
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["12:00"]
 
