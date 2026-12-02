@@ -13,9 +13,3 @@ the fixes go into colombia-stops.
 - Autofusa: Banqueo (destination id 506) - unknown place, no online departures
 - Yameya: Río Cerón - listed by the Medellín terminal between La Cabaña and Don Matías; probably at or
   near Riogrande, left out (decided 2026-12-02)
-
-## Position uncertain (village point, exact stop unknown)
-- CO002905 La Manta (Montería), CO002906 Caramelo (Tierralta), CO002907 Santa Fe de Ralito (Tierralta),
-  CO002908 Villanueva (Valencia, Córdoba) - added in colombia-stops add/monteria-places
-- Valencia (Córdoba) itself is not in colombia-stops (parent of Villanueva)
-- CO002916 Marmato (San Sebastián, Cauca) - position from a Facebook page, not on the OSM map

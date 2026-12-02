@@ -332,11 +332,12 @@ routes:
         departures: ["10:30"]
 
   - id: monteria-villanueva
-    long_name: Montería - Villanueva
+    long_name: Montería - Valencia - Villanueva
     stops:
       - CO002236   # Terminal de Montería
+      - CO002934   # Valencia
       - CO002908   # Villanueva
-    run_times: [0, null]
+    run_times: [0, null, null]
     service:
       # Villanueva via Valencia, Guasimal
       - days: [mon, tue, wed, thu, fri, sat, sun]
