@@ -9,7 +9,8 @@ the fixes go into colombia-stops.
 - Cootransnorte Herveo - Manizales: the direct road Herveo - Padua is incomplete in OSM (GraphHopper detours
   36 km / 55 min); first leg fixed at 25 min, total now about 2 h 45 (terminal says 2 h). Complete the road
   in OSM, then set run_times back to null.
-- Cootransnorte Fresno - Bogotá: GraphHopper gives 4 h 19 min, probably too short.
+- Cootransnorte Fresno - Bogotá: GraphHopper gives 4 h 18 min (stops checked 2026-12-02), probably too short;
+  kept for now (no source for the real travel time).
 
 ## Not found / left out
 - Autofusa: Banqueo (destination id 506) - unknown place, no online departures
