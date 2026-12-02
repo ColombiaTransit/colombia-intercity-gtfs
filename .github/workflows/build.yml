@@ -56,7 +56,7 @@ jobs:
           java-version: "17"
       - name: MobilityData GTFS validator
         run: |
-          curl -sL -o gv.jar https://github.com/MobilityData/gtfs-validator/releases/download/v7.1.0/gtfs-validator-7.1.0-cli.jar
+          curl -fsSL -o gv.jar https://github.com/MobilityData/gtfs-validator/releases/download/v9.0.0/gtfs-validator-9.0.0-cli.jar
           status=0
           for z in test-dist/*.zip dist/*.zip; do
             [ -f "$z" ] || continue
