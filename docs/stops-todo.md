@@ -4,23 +4,6 @@ Stops whose position is a guess (OSM place point, city centre or unconfirmed off
 are still missing. To fix later by looking them up properly (Street View, operator, OSM);
 the fixes go into colombia-stops.
 
-## Position not on the road / not the real stopping place
-
-| stop_id | Name | Operator(s) | Problem |
-|---|---|---|---|
-| CO002845 | Pontezuela | Transunidos | OSM vereda point, 121 m from the route (validator: stop_too_far_from_shape) |
-| CO002867 | Valencia (San Sebastián) | Coomotoristas del Cauca | OSM hamlet point, 110 m from the route |
-| CO002866 | Santiago (San Sebastián) | Coomotoristas del Cauca | OSM village point, 91 m from the route |
-| CO002885 | Santa Elena (Medellín) | Flota Rionegro | OSM village point, 161 m from the route (park vs. road stop) |
-| CO000205 | La Quiebra | Transportes Cisneros Entrerríos | OSM locality point, 170 m from the route; is the "vía La Quiebra" road really through this place? |
-| CO002874 | Berlinas La 18 (Santa Marta) | Berlinastur | Assumed to be the OSM "Berlinas del Fonce" station; marked NAKIJKEN |
-| CO001394 | Terminal de Yarumal | Yameya | Legacy coordinate = town centre; real terminal unknown |
-| CO001840 | Terminal de Popayán | Coomotoristas del Cauca | Legacy coordinate = city centre |
-| CO001587 | Terminal de Manizales | Cootransnorte | Legacy coordinate = city centre |
-| CO001495 | Terminal de Donmatías | Cootransda, Yameya | Legacy coordinate = town centre |
-| CO002849 | Nilo | Autos Nilo | Town centre; departure point not published |
-| CO001196 | Mesones | Cootransnorte | Operator lists Padua, Delgaditas, Mesones, Letras; on the map Mesones lies between Padua and Delgaditas (wrong coordinate or wrong order?) |
-
 ## Missing stops (left out of the feeds)
 
 | Operator | Stops |
