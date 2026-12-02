@@ -4,12 +4,6 @@ Stops whose position is a guess (OSM place point, city centre or unconfirmed off
 are still missing. To fix later by looking them up properly (Street View, operator, OSM);
 the fixes go into colombia-stops.
 
-## Missing stops (left out of the feeds)
-
-| Operator | Stops |
-|---|---|
-| Surandina | Entrada Titiribí, La Siria, Puerto Escondido, La Sinifana, Remolinos (CO000103, no coordinate), La Habita, La Selva, La Selvita, La Comiá, La Barca de Los Pobres, Arbolitos, Sabaleticas, La Hondura, Purco, Moritos, Toritos, La Herradura, El Pedrero |
-
 ## Other doubts
 
 - Cootransnorte Herveo - Manizales: GraphHopper gives about 3.5 h, the Manizales terminal says 2 h.
