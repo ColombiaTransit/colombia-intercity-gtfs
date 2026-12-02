@@ -51,7 +51,7 @@ jobs:
           java-version: "17"
       - name: Validate merged feed
         run: |
-          curl -fsSL -o gv.jar https://github.com/MobilityData/gtfs-validator/releases/download/v8.0.1/gtfs-validator-8.0.1-cli.jar
+          curl -fsSL -o gv.jar https://github.com/MobilityData/gtfs-validator/releases/download/v9.0.0/gtfs-validator-9.0.0-cli.jar
           java -jar gv.jar -i "merged/$FEED.zip" -o report -c co > /dev/null
           python - <<'PY' | tee notices.md
           import json
@@ -89,7 +89,7 @@ jobs:
             echo "|---|---|---|---|"
             python -c "import json;[print(f\"| {x['name']} ({x['slug']}) | {x['routes']} | {x['trips']} | {x['stops']} |\") for x in json.load(open('dist/index.json')) if 'feed' in x]"
             echo
-            echo "MobilityData GTFS validator 8.0.1 (country CO):"
+            echo "MobilityData GTFS validator 9.0.0 (country CO):"
             echo
             echo "| severity | notice | count |"
             echo "|---|---|---|"
