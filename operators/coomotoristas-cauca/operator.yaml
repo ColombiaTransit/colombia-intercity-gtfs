@@ -19,7 +19,6 @@ notes: |
   as published; frequency routes without days are assumed daily. Holidays are not modelled.
   Not included (no time window): Popayán - Morales "cada 15 minutos" and
   "Kia y colectivo directo a Cali, cada 30 minutos".
-  Popayán - Marmato - Santiago ends in Santiago (San Sebastián); Marmato not found in OSM.
   Run times and shapes from the org GraphHopper server (bus).
   The Terminal de Cali timetable (colombia-operators raw/departures/CO001591.csv) lists more
   Coomotoristas routes (Piendamó, Mondomo, Cajibío, Tunía, ...) with travel times and fares;
@@ -63,8 +62,9 @@ routes:
     long_name: Popayán - Marmato - Santiago
     stops:
       - CO001840   # Terminal de Popayán
+      - CO002916   # Marmato (position from a Facebook page, unverified)
       - CO002866   # Santiago
-    run_times: [0, null]
+    run_times: [0, null, null]
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri, sat, sun]

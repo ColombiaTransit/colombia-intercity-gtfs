@@ -17,7 +17,7 @@ notes: |
   Departures from one origin at the same time towards destinations on the way (road via the stop at most
   8% longer, GraphHopper distances) are merged into one trip ending at the furthest destination.
   Run times and shapes from the org GraphHopper server (bus).
-  Places without a colombia-stops id (trips skipped): CABRERA, PANDI, VENECIA.
+  Places without a colombia-stops id (trips skipped): none.
 
 routes:
   - id: ibague-alpujarra
@@ -61,11 +61,28 @@ routes:
     bidirectional: false
     service:
       - days: [mon, tue, wed, thu, fri]
-        departures: ["06:30", "10:30"]
+        departures: ["10:30"]
       - days: [sat]
-        departures: ["06:30", "10:30"]
+        departures: ["10:30"]
       - days: [sun]
-        departures: ["06:30", "10:30"]
+        departures: ["10:30"]
+
+  - id: salitre-alpujarra-2
+    long_name: Terminal Salitre - Venecia - Terminal de Dolores - Terminal de Alpujarra
+    stops:
+      - CO002035   # Terminal Salitre
+      - CO002913   # Venecia
+      - CO002316   # Terminal de Dolores
+      - CO001374   # Terminal de Alpujarra
+    run_times: [0, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["06:30"]
+      - days: [sat]
+        departures: ["06:30"]
+      - days: [sun]
+        departures: ["06:30"]
 
   - id: salitre-san-bernardo
     long_name: Terminal Salitre - Terminal De Arbelaez - Terminal de San Bernardo
@@ -222,6 +239,52 @@ routes:
         departures: ["07:00"]
       - days: [sun]
         departures: ["07:00"]
+
+  - id: salitre-cabrera
+    long_name: Terminal Salitre - Cabrera
+    stops:
+      - CO002035   # Terminal Salitre
+      - CO002912   # Cabrera
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["06:30"]
+      - days: [sat]
+        departures: ["06:30"]
+      - days: [sun]
+        departures: ["06:30"]
+
+  - id: salitre-cabrera-2
+    long_name: Terminal Salitre - Venecia - Cabrera
+    stops:
+      - CO002035   # Terminal Salitre
+      - CO002913   # Venecia
+      - CO002912   # Cabrera
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["04:20", "11:00"]
+      - days: [sat]
+        departures: ["04:20", "11:00"]
+      - days: [sun]
+        departures: ["04:20", "11:00"]
+
+  - id: salitre-pandi
+    long_name: Terminal Salitre - Pandi
+    stops:
+      - CO002035   # Terminal Salitre
+      - CO002914   # Pandi
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["05:30", "14:00", "16:00"]
+      - days: [sat]
+        departures: ["05:30", "14:00", "16:00"]
+      - days: [sun]
+        departures: ["05:30", "14:00", "16:00"]
 
   - id: girardot-salitre
     long_name: Terminal de Girardot - Terminal Salitre
