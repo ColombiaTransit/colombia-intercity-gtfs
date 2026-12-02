@@ -18,19 +18,20 @@ notes: |
   Fares and average durations from Riosucio (site): Supía $8,000 30 min; Irra $17,000 51 min; Km 41 $19,000 1 h;
   Tres Puertas $25,000 1 h 20; La Manuela $25,000 1 h 30; Manizales $28,000 1 h 50; La Pintada $45,000 1 h 23;
   Jardín $45,000 3 h; Andes $45,000 3 h 25.
-  Stop order inferred from the durations. Km 41 and La Manuela are not in colombia-stops with coordinates yet
-  (docs/stops-todo.md). Andes is assumed to be served via Jardín (3 h vs 3 h 25).
+  Stop order inferred from the durations. Andes is assumed to be served via Jardín (3 h vs 3 h 25).
 
 routes:
   - id: riosucio-manizales
-    long_name: Riosucio - Supía - Irra - Tres Puertas - Manizales
+    long_name: Riosucio - Supía - Irra - Km 41 - Tres Puertas - La Manuela - Manizales
     stops:
       - CO002586   # Terminal Riosucio
       - CO000784   # Supía
       - CO000777   # Irra
+      - CO002915   # Km 41 (junction Ruta 29 / Ruta 50)
       - CO000805   # Tres Puertas
+      - CO000799   # La Manuela
       - CO001587   # Terminal de Manizales
-    # run_times (site averages): [0, 30, 51, 80, 110]
+    # run_times (site averages): [0, 30, 51, 60, 80, 90, 110]
 
   - id: riosucio-la-pintada
     long_name: Riosucio - Supía - La Pintada

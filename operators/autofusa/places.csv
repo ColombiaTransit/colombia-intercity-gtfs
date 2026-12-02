@@ -1,7 +1,7 @@
 autofusa_id,name,stop_id,note
 10,BOGOTA - Terminal Salitre,CO002035,
 15,ALPUJARRA,CO001374,
-35,CABRERA,,not in colombia-stops yet
+35,CABRERA,CO002912,
 40,DOLORES,CO002316,
 19,ESPINAL,CO002348,
 24,FUSA CENTRO,CO000901,town centre (city point)
@@ -15,12 +15,12 @@ autofusa_id,name,stop_id,note
 12,SOACHA,CO002306,
 70,VILLARRICA,CO002783,
 60,ARBELAEZ,CO001712,
-506,BANQUEO,,not in colombia-stops yet
+506,BANQUEO,,unknown place; no online departures
 42,LA ARADA,CO001305,
 55,NATAGAIMA,CO001792,
-30,PANDI,,not in colombia-stops yet
+30,PANDI,CO002914,
 75,PRADO,CO002407,
 76,PURIFICACION,CO002406,
 501,SALDAÑA,CO001777,
-32,VENECIA,,not in colombia-stops yet
+32,VENECIA,CO002913,
 97,Internet,,not a place

@@ -9,26 +9,19 @@ the fixes go into colombia-stops.
 | Operator | Stops |
 |---|---|
 | Surandina | Entrada Titiribí, La Siria, Puerto Escondido, La Sinifana, Remolinos (CO000103, no coordinate), La Habita, La Selva, La Selvita, La Comiá, La Barca de Los Pobres, Arbolitos, Sabaleticas, La Hondura, Purco, Moritos, Toritos, La Herradura, El Pedrero |
-| Yameya | Río Cerón (listed by the Medellín terminal, not on Yameya's own fare list) |
-| Coomotoristas del Cauca | Marmato (route "Marmato - Santiago" ends in Santiago) |
 
 ## Other doubts
 
 - Cootransnorte Herveo - Manizales: GraphHopper gives about 3.5 h, the Manizales terminal says 2 h.
 - Cootransnorte Fresno - Bogotá: GraphHopper gives 4 h 19 min, probably too short.
 
-## Autofusa (missing in colombia-stops, trips skipped)
-- Cabrera (Cundinamarca) – Bogotá 04:20, 06:30, 11:00
-- Venecia (Cundinamarca) – Bogotá 04:20, 06:30, 11:00 (same departures as Cabrera, probably one route)
-- Pandi (Cundinamarca) – Bogotá 05:30, 14:00, 16:00 (same departures as Icononzo)
-- Banqueo (Autofusa destination id 506) – no online departures found; unknown place
-Add the ids to operators/autofusa/places.csv and run scrape-autofusa with scrape=false.
-
-## Cootransrío (Riosucio)
-- Km 41 (Riosucio - Manizales, about 1 h from Riosucio) - not in colombia-stops
-- La Manuela (CO000799, Caldas) - city without coordinates
+## Not found / left out
+- Autofusa: Banqueo (destination id 506) - unknown place, no online departures
+- Yameya: Río Cerón - listed by the Medellín terminal between La Cabaña and Don Matías; probably at or
+  near Riogrande, left out (decided 2026-12-02)
 
 ## Position uncertain (village point, exact stop unknown)
 - CO002905 La Manta (Montería), CO002906 Caramelo (Tierralta), CO002907 Santa Fe de Ralito (Tierralta),
   CO002908 Villanueva (Valencia, Córdoba) - added in colombia-stops add/monteria-places
 - Valencia (Córdoba) itself is not in colombia-stops (parent of Villanueva)
+- CO002916 Marmato (San Sebastián, Cauca) - position from a Facebook page, not on the OSM map
