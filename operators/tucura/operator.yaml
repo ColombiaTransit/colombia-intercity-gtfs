@@ -21,7 +21,7 @@ notes: |
   Village routes with one or two departures (Arache/Chimá, Morindó, Nueva Lucía, La Manta, Caramelo,
   Santa Fe de Ralito, Villanueva, Las Palomas) only have outbound trips. El Carito, Mata de Caña and Palo de
   Agua (every 7 min at the terminal) are intermediate stops of the routes via Lorica.
-  Left out: La Apartada (Ayapel) and Cotorra (every 7 min at the terminal; route not worked out yet).
+  Left out: Cotorra (every 7 min at the terminal; route not worked out yet).
   Run times and shapes from the org GraphHopper server (bus).
 
 routes:
@@ -93,14 +93,15 @@ routes:
         departures: ["06:30", "11:00", "13:30", "15:30"]
 
   - id: monteria-ayapel
-    long_name: Montería - Planeta Rica - Ayapel
+    long_name: Montería - Planeta Rica - La Apartada - Ayapel
     stops:
       - CO002236   # Terminal de Montería
       - CO002334   # Terminal de Planeta Rica
+      - CO000311   # La Apartada
       - CO001580   # Terminal de Ayapel
-    run_times: [0, null, null]
+    run_times: [0, null, null, null]
     service:
-      # 3 fixed departures via Planeta Rica
+      # 3 fixed departures via Planeta Rica; the terminal lists "La Apartada (Ayapel)" with the same times
       - days: [mon, tue, wed, thu, fri, sat, sun]
         direction: outbound
         departures: ["07:20", "12:45", "16:15"]
