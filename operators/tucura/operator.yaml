@@ -21,7 +21,8 @@ notes: |
   Village routes with one or two departures (Arache/Chimá, Morindó, Nueva Lucía, La Manta, Caramelo,
   Santa Fe de Ralito, Villanueva, Las Palomas) only have outbound trips. San Pelayo, Carrillo, El Carito, Mata de Caña and
   Palo de Agua (Ruta 21; the last three every 7 min at the terminal) are intermediate stops of the routes via Lorica.
-  Cotorra: own route every 7 min, turning off Ruta 21 at El Carito.
+  Cotorra (every 7 min at the terminal, like Lorica, El Carito, Mata de Caña and Palo de Agua) is taken to be
+  the same Lorica bus stream; Cotorra is reached from the El Carito stop at the turn-off on Ruta 21.
   Run times and shapes from the org GraphHopper server (bus).
 
 routes:
@@ -353,19 +354,3 @@ routes:
       - days: [mon, tue, wed, thu, fri, sat, sun]
         direction: outbound
         departures: ["12:00"]
-
-  - id: monteria-cotorra
-    long_name: Montería - Cereté - San Pelayo - Carrillo - El Carito - Cotorra
-    stops:
-      - CO002236   # Terminal de Montería
-      - CO002104   # Terminal de Cereté
-      - CO000927   # San Pelayo
-      - CO002911   # Carrillo
-      - CO002899   # El Carito (Ruta 21, turn-off to Cotorra)
-      - CO000846   # Cotorra
-    run_times: [0, null, null, null, null, null]
-    service:
-      # Cotorra via Cereté every 7 min (terminal, 45 min)
-      - days: [mon, tue, wed, thu, fri, sat, sun]
-        direction: both
-        frequency: {start: "04:00", end: "20:30", headway_min: 7}
