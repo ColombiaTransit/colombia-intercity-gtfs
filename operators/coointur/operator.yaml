@@ -1,0 +1,96 @@
+# COOINTUR - Cooperativa Integral de Transportadores de Urabá (Apartadó)
+agency:
+  name: Coointur
+  url: https://www.coointur.com/
+  phone: "+57 311 389 8660"
+  email: coointur@coointur.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - Terminal de Montería /viajar (raw/departures/CO002236.csv in colombia-operators, scraped 2026-12-01) - departures from Montería with interval, via and duration
+  - https://www.coointur.com/taquillas (offices: Montería terminal taquillas 15A microbus / 19B minivans, Apartadó terminal locales 001/005, Chigorodó terminal local 154, Arboletes, Necoclí, Turbo, San Juan de Urabá, Valencia, Belén de Bajirá, ...), checked 2026-12-05
+
+notes: |
+  Site has no routes or times; times come from the Terminal de Montería and only cover departures from Montería.
+  As for Tucurá: interval routes are assumed to run the same window back; fixed departures only outbound.
+  Every day; holidays not modelled.
+  Terminal lines (Montería): Apartadó via Arboletes 03:00-18:00 every 25 min, 4 h; Turbo via Arboletes
+  04:00-18:00 every 30 min, 3 h; Necoclí via Arboletes 04:00-18:00 every 30 min, 2 h 30 -> one line
+  Montería - Arboletes - Necoclí - Turbo - Apartadó every 25 min (the Turbo and Necoclí lines taken as the same
+  buses); Chigorodó via Apartadó 06:00-15:00 every 50 min, 5 h; Belén de Bajirá via Apartadó 06:00, 08:00, 6 h;
+  San Juan de Urabá via Arboletes (microbus) 06:00-17:00 hourly, 2 h; via Valencia (van) 06:00-16:00 hourly, 3 h.
+  Run times to Necoclí, Turbo, Apartadó, Chigorodó, Bajirá and San Juan from the terminal durations; the rest
+  from GraphHopper.
+
+routes:
+  - id: monteria-apartado
+    long_name: Montería - Arboletes - Necoclí - Turbo - Apartadó
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO001441   # Terminal de Arboletes
+      - CO001439   # Terminal de Necoclí
+      - CO001415   # Terminal de Turbo
+      - CO001443   # Terminal de Apartadó
+    run_times: [0, null, 150, 180, 240]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "03:00", end: "18:00", headway_min: 25}
+
+  - id: monteria-chigorodo
+    long_name: Montería - Arboletes - Turbo - Apartadó - Chigorodó
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO001441   # Terminal de Arboletes
+      - CO001439   # Terminal de Necoclí
+      - CO001415   # Terminal de Turbo
+      - CO001443   # Terminal de Apartadó
+      - CO001423   # Terminal de Chigorodó
+    run_times: [0, null, 150, 180, 240, 300]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "06:00", end: "15:00", headway_min: 50}
+
+  - id: monteria-bajira
+    long_name: Montería - Apartadó - Chigorodó - Belén de Bajirá
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO001441   # Terminal de Arboletes
+      - CO001439   # Terminal de Necoclí
+      - CO001415   # Terminal de Turbo
+      - CO001443   # Terminal de Apartadó
+      - CO001423   # Terminal de Chigorodó
+      - CO002492   # Belén de Bajirá
+    run_times: [0, null, 150, 180, 240, null, 360]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "08:00"]
+
+  - id: monteria-san-juan-arboletes
+    long_name: Montería - Arboletes - San Juan de Urabá
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO001441   # Terminal de Arboletes
+      - CO001533   # Terminal de San Juan de Urabá
+    run_times: [0, null, 120]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "06:00", end: "17:00", headway_min: 60}
+
+  - id: monteria-san-juan-valencia
+    long_name: Montería - Valencia - San Juan de Urabá
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002934   # Valencia (Córdoba)
+      - CO001533   # Terminal de San Juan de Urabá
+    run_times: [0, null, 180]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "06:00", end: "16:00", headway_min: 60}
