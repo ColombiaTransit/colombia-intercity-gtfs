@@ -1,0 +1,48 @@
+# Expreso Los Comuneros S.A.S. - Bogotá (Terminal Satélite Norte) / Sabana Norte
+agency:
+  name: Expreso Los Comuneros
+  url: https://expresoloscomuneros.com/
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://expresoloscomuneros.com/ "Conoce nuestras rutas" (tabs Bogotá-Zipaquirá, Bogotá-Sopó, Bogotá-Cajicá, Bogotá-Villapinzón, Zipaquirá-Sopó, Bogotá otras rutas); screenshots from the user 2026-12-05 (site not reachable from here)
+
+notes: |
+  Modelled (both directions, every day; the site gives no day restrictions; holidays not modelled):
+    Bogotá (Terminal Norte) - Villapinzón: every 30 min 03:30-09:00, then hourly 09:01-17:00 (same both ways).
+    Zipaquirá - Sopó: every 10 min 05:10-17:30 both ways (headway-based, exact_times=0).
+  Not modelled (no headway or end time on the site):
+    Bogotá Norte - Zipaquirá: "despacho desde 05:30 am a 10:00 pm" both ways, no interval.
+    Bogotá Norte - Sopó and Bogotá Norte - Cajicá: "despacho desde 05:30 am" both ways, no end or interval.
+    Bogotá Norte - Sesquilé, - Pacho, - Tausa: listed without times.
+  Terminal de Bogotá data also lists La Playa (Norte de Santander) from Salitre; not on the site, left out.
+  Intermediate stops not known. Run times from GraphHopper.
+
+routes:
+  - id: bogota-villapinzon
+    long_name: Bogotá - Villapinzón
+    stops:
+      - CO002034   # Terminal Satélite Norte
+      - CO002265   # Terminal de Villapinzón
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency:
+          - {start: "03:30", end: "09:00", headway_min: 30}
+          - {start: "09:00", end: "17:00", headway_min: 60}
+
+  - id: zipaquira-sopo
+    long_name: Zipaquirá - Sopó
+    stops:
+      - CO002379   # Terminal de Zipaquirá
+      - CO002261   # Sopó (centro)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:10", end: "17:30", headway_min: 10}
