@@ -1,0 +1,209 @@
+# Transportes Lusitania - Bucaramanga (Santander)
+agency:
+  name: Transportes Lusitania
+  url: https://transporteslusitania.com/
+  phone: "+57 607 642 0077"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+holiday_as: sun   # Tona - Bucaramanga 15:00 runs "sábados, domingos y festivos"
+
+sources:
+  - https://transporteslusitania.com/index.php/about/ "Nuestras Rutas" - 36 images "Horario de salida pasajeros y remesas" (wp-content/uploads/2024/07/1..36), read 2026-12-05
+
+notes: |
+  Images dated 2024-07 (upload folder). Only Tona - Bucaramanga has day restrictions; everything else is assumed
+  to run every day. Interval routes are headway-based (frequencies.txt, exact_times=0).
+  Departure points: Bucaramanga "Avenida Quebradaseca Cra 18" / "#19-27" / "29-27" (one office, CO002962),
+  "Embajada Tona - Guarín" (CO002963), Terminal de Transportes de Bucaramanga módulo 4; Barranca "Plaza de
+  mercado central local 53" (CO002964). The three office positions are approximate (to check).
+  Image 7 (Bucaramanga - Sabana) prints "7:00 PM" in the morning column between 6:00 AM and 8:00 AM: read as 07:00.
+  Image 16 (Silos - Bucaramanga) gives "Salida: Embajada Tona - Guarín" (copy of the outbound card); Silos origin used.
+  Image 33 "Centro Bucaramanga - Puerto Wilches y San Pablo" 08:00 / 13:00: modelled as centro - Puerto Wilches only.
+  Image 36 (door-to-door from Sabana to Bucaramanga, Barranca, Puerto Wilches, Cimitarra, no times): not modelled.
+  Routes are origin - destination only; intermediate stops (Rionegro, El Playón on the way north) not known.
+  Run times from GraphHopper.
+
+routes:
+  # --- buses (microbus) from Avenida Quebradaseca ---
+  - id: bucaramanga-rionegro
+    long_name: Bucaramanga - Rionegro
+    stops: [CO002962, CO002666]   # Av. Quebradaseca, Rionegro (parque principal)
+    run_times: [0, null]
+    service:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], direction: outbound, exact_times: false,
+         frequency: {start: "05:25", end: "22:00", headway_min: 15}}
+      - {days: [mon, tue, wed, thu, fri, sat, sun], direction: return, exact_times: false,
+         frequency: {start: "04:20", end: "20:00", headway_min: 15}}
+
+  - id: bucaramanga-playon
+    long_name: Bucaramanga - El Playón
+    stops: [CO002962, CO002654]   # Av. Quebradaseca, El Playón (Restaurante Los Cocos)
+    run_times: [0, null]
+    service:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], direction: outbound, exact_times: false,
+         frequency: {start: "04:50", end: "19:00", headway_min: 24}}
+      - {days: [mon, tue, wed, thu, fri, sat, sun], direction: return, exact_times: false,
+         frequency: {start: "05:20", end: "18:20", headway_min: 24}}
+
+  # --- buses from Embajada Tona - Guarín ---
+  - id: bucaramanga-tona
+    long_name: Bucaramanga - Tona
+    stops: [CO002963, CO002959]   # Guarín, Tona (parque principal)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "11:30", "13:30", "17:00"]
+        return_departures: ["05:00", "06:00", "10:00"]
+      - days: [sat, sun]
+        direction: return
+        departures: ["15:00"]
+      - days: [mon, tue, wed, thu, fri]
+        direction: return
+        departures: ["17:00"]
+
+  - id: bucaramanga-berlin
+    long_name: Bucaramanga - Berlín
+    stops: [CO002963, CO002682]   # Guarín, Berlín (parque principal)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00", "06:00", "10:00", "12:30", "14:00", "15:00", "16:00"]
+        return_departures: ["05:00", "06:00", "07:00", "08:30", "12:30", "15:00", "16:00"]
+
+  - id: bucaramanga-silos
+    long_name: Bucaramanga - Silos
+    stops: [CO002963, CO000956]   # Guarín, Silos
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00", "14:00", "16:00"]
+        return_departures: ["04:00", "05:00", "11:15"]
+
+  - id: bucaramanga-mutiscua
+    long_name: Bucaramanga - Mutiscua
+    stops: [CO002963, CO000951]   # Guarín, Mutiscua (parque principal)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["15:00"]
+        return_departures: ["05:30"]
+
+  - id: bucaramanga-corcova
+    long_name: Bucaramanga - La Corcova
+    stops: [CO002963, CO002960]   # Guarín, La Corcova
+    run_times: [0, null]
+    service:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], direction: outbound, exact_times: false,
+         frequency: {start: "06:00", end: "20:00", headway_min: 30}}
+      - {days: [mon, tue, wed, thu, fri, sat, sun], direction: return, exact_times: false,
+         frequency: {start: "05:00", end: "17:00", headway_min: 30}}
+
+  # --- vans (Sprinter) ---
+  - id: bucaramanga-sabana
+    long_name: Bucaramanga (Terminal) - Sabana de Torres
+    stops: [CO001806, CO002648]   # Terminal de Bucaramanga módulo 4, Sabana de Torres (parque principal)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:15", "05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00",
+                     "13:00", "14:00", "15:00", "16:00", "16:30", "17:30", "18:40"]
+        return_departures: ["04:30", "05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00",
+                            "13:00", "14:00", "15:00", "16:00", "17:00", "17:40", "19:00"]
+
+  - id: bucaramanga-centro-sabana
+    long_name: Bucaramanga (Centro) - Sabana de Torres directo
+    stops: [CO002962, CO002648]   # Av. Quebradaseca, Sabana de Torres
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:00", "08:00", "09:00", "10:00", "12:00", "13:00", "15:30"]
+        return_departures: ["04:30", "05:00", "06:00", "07:00", "08:00", "12:00"]
+
+  - id: sabana-barranca
+    long_name: Sabana de Torres - Barrancabermeja
+    stops: [CO002648, CO002964]   # Sabana de Torres, Plaza de Mercado Central Barranca
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:30", "05:30", "06:30", "07:30", "08:30", "09:30", "10:30", "11:30", "12:30",
+                     "13:30", "14:30", "15:30", "16:30", "17:30"]
+        return_departures: ["05:30", "06:30", "07:30", "08:30", "09:30", "10:30", "11:30", "12:30",
+                            "13:30", "14:30", "15:30", "16:30", "17:30", "18:30"]
+
+  - id: sabana-puerto-wilches
+    long_name: Sabana de Torres - Puerto Wilches
+    stops: [CO002648, CO001153]   # Sabana de Torres, Puerto Wilches (parque principal)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:30", "13:30"]
+        return_departures: ["08:30", "15:30"]
+
+  - id: bucaramanga-barranca
+    long_name: Bucaramanga (Terminal) - Barrancabermeja
+    stops: [CO001806, CO002964]   # Terminal de Bucaramanga módulo 4, Plaza de Mercado Central Barranca
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:35", "08:35", "13:35"]
+        return_departures: ["11:00", "14:30", "16:00"]
+
+  - id: barranca-cimitarra
+    long_name: Barrancabermeja - Cimitarra
+    stops: [CO002964, CO001845]   # Plaza de Mercado Central Barranca, Cimitarra (parque principal)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["08:30"]
+        return_departures: ["13:30"]
+
+  - id: bucaramanga-puerto-wilches
+    long_name: Bucaramanga (Terminal) - Puerto Wilches
+    stops: [CO001806, CO001153]   # Terminal de Bucaramanga módulo 4, Puerto Wilches
+    run_times: [0, null]
+    return_stops: [CO001153, CO002962]   # back "directo centro" to Av. Quebradaseca
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["09:00", "14:30"]
+        return_departures: ["08:30", "13:30"]
+
+  - id: bucaramanga-centro-puerto-wilches
+    long_name: Bucaramanga (Centro) - Puerto Wilches
+    stops: [CO002962, CO001153]   # Av. Quebradaseca, Puerto Wilches
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["08:00", "13:00"]
+
+  - id: bucaramanga-san-pablo
+    long_name: Bucaramanga (Terminal) - San Pablo
+    stops: [CO001806, CO002720]   # Terminal de Bucaramanga módulo 4, San Pablo (Bolívar), muelle principal
+    run_times: [0, null]
+    return_stops: [CO002720, CO002962]   # back "directo centro" to Av. Quebradaseca
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["09:00", "14:30"]
+        return_departures: ["08:00", "13:00"]
+
+  - id: bucaramanga-el-carmen
+    long_name: Bucaramanga - El Carmen (Norte de Santander)
+    stops: [CO002962, CO002961]   # Av. Quebradaseca, El Carmen (parque principal)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "13:00"]
+        return_departures: ["04:00", "14:00"]
+
+  - id: bucaramanga-san-alberto
+    long_name: Bucaramanga - San Alberto
+    stops: [CO002962, CO002652]   # Av. Quebradaseca, San Alberto (Cra 2 #2-66 centro)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:50", "06:00", "08:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00",
+                     "16:00", "17:00", "18:00"]
+        return_departures: ["04:30", "05:30", "06:00", "07:00", "08:00", "08:50", "10:00", "13:30",
+                            "14:15", "16:00", "17:00", "18:00"]
