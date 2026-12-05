@@ -1,0 +1,88 @@
+# Cootransbel - Cooperativa de Transportadores de Belén de Umbría (Risaralda)
+agency:
+  name: Cootransbel
+  url: https://www.cootransbel.com/
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://www.cootransbel.com/wp-content/uploads/2026/01/horarios-2025.jpg ("Horarios para la prestación de servicio vigentes a partir de 2024"; linked as "Descarga el horario de todas las rutas" from https://www.cootransbel.com/tarifas-y-horarios-2/), read 2026-12-05
+  - https://www.cootransbel.com/tarifas-y-horarios-2/ (fares in images and TARIFAS-NOV.-2026-PDF.pdf; not yet modelled)
+
+notes: |
+  Bus table "a Pereira": departure time at the origin, time at Belén, and the road (vía Remolinos or vía La Isla).
+  Mistrató - Belén 45 min (first trip 50), Santa Ana - Belén 60, Guática - Belén 90 (from the table).
+  Bus table "de Pereira a": Pereira departure, destination and road; times beyond Pereira estimated.
+  Left out: San Antonio (06:00 to Pereira, Belén 08:30; Pereira 13:30 via La Isla) - place not located;
+  taxi service (Belén - Pereira 05:50 from Mistrató, 10:00; Pereira - Belén 15:00, 15:00 to Mistrató).
+  Microbús Belén - Pereira: road not given; "7:00 Mistrató" and "4:00 Mistrató" read as trips that start/end
+  in Mistrató - modelled as Belén - Pereira only (assumption).
+  No day restrictions in the table: every day; holidays not modelled. Run times beyond the table from GraphHopper.
+
+routes:
+  - id: mistrato-pereira
+    long_name: Mistrató - Belén de Umbría - Pereira (vía Remolinos)
+    stops: [CO002967, CO002966, CO002971, CO002098]   # Mistrató, Belén, Remolinos, Terminal de Pereira
+    run_times: [0, 45, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:10", "07:45", "08:45", "11:15", "12:15", "15:15", "17:15"]
+        return_departures: ["06:00", "07:00", "08:30", "12:15", "16:30", "17:30"]
+
+  - id: mistrato-pereira-la-isla
+    long_name: Mistrató - Belén de Umbría - Pereira (vía La Isla)
+    stops: [CO002967, CO002966, CO002970, CO002098]   # Mistrató, Belén, La Isla, Terminal de Pereira
+    run_times: [0, 45, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["13:45"]
+        return_departures: ["10:30"]
+
+  - id: belen-pereira
+    long_name: Belén de Umbría - Pereira (vía Remolinos)
+    stops: [CO002966, CO002971, CO002098]   # Belén, Remolinos, Terminal de Pereira
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00", "17:00"]
+        return_departures: ["07:30", "14:30", "19:30"]
+
+  - id: santa-ana-pereira
+    long_name: Santa Ana - Belén de Umbría - Pereira (vía Remolinos)
+    stops: [CO002969, CO002966, CO002971, CO002098]   # Santa Ana, Belén, Remolinos, Terminal de Pereira
+    run_times: [0, 60, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["14:30"]
+        return_departures: ["09:15"]
+
+  - id: santa-ana-pereira-la-isla
+    long_name: Santa Ana - Belén de Umbría - Pereira (vía La Isla)
+    stops: [CO002969, CO002966, CO002970, CO002098]   # Santa Ana, Belén, La Isla, Terminal de Pereira
+    run_times: [0, 60, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:00"]
+
+  - id: guatica-pereira
+    long_name: Guática - Belén de Umbría - Pereira (vía Remolinos)
+    stops: [CO002968, CO002966, CO002971, CO002098]   # Guática, Belén, Remolinos, Terminal de Pereira
+    run_times: [0, 90, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["09:00"]
+        return_departures: ["15:30"]
+
+  - id: belen-pereira-microbus
+    long_name: Belén de Umbría - Pereira (microbús)
+    stops: [CO002966, CO002098]   # Belén, Terminal de Pereira
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:30", "06:00", "06:30", "07:00", "07:30", "09:00", "11:15", "12:30", "14:00",
+                     "15:00", "16:30", "18:30", "19:30"]
+        return_departures: ["06:30", "08:00", "09:50", "11:00", "11:30", "12:50", "14:00", "16:00",
+                            "17:00", "18:00", "18:30", "19:00"]
