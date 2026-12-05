@@ -1,0 +1,117 @@
+# Rápido Medellín Rionegro - migrated from ColombiaTransit/gtfs-rapido-medellin-rionegro (2026-12-05)
+agency:
+  name: Rápido Medellín Rionegro
+  url: https://www.rapidomedellin.com/
+  phone: "+57 604 480 1640"
+  email: atencionalcliente@rapidomedellin.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+holiday_as: sun          # Colombian holidays run the weekend pattern
+
+sources:
+  - https://www.rapidomedellin.com/rutas/intermunicipales/21 (first/last departures and headways; page still mentions COVID, so old)
+  - https://www.rapidomedellin.com/servicios/rutas/52 (routes and vehicles)
+  - https://diarioriente.com/altiplano/sube-el-precio.html (fares 2026, in force since 2026-01-09)
+  - ColombiaTransit/gtfs-rapido-medellin-rionegro (previous separate feed; sources and open questions in the project doc rapido-medellin-rionegro-bronnen.md)
+
+notes: |
+  Headway-based (frequencies.txt, exact_times=0): the operator gives ranges ("every 6-15 minutes, depending on
+  demand"); the lower value is used in the weekday peaks 05:00-08:30 and 16:30-19:30 (assumption), the upper value
+  otherwise and on weekends/holidays.
+  Run times as in the previous feed (estimates): Rionegro - Terminal del Norte 60 min; Rionegro - aeropuerto 30,
+  - Terminal del Sur 90 (return: Sur - aeropuerto 60, - Rionegro 90); Llanogrande route Rionegro - aeropuerto 30 -
+  Norte 90 (Llanogrande in between estimated). The Llanogrande route is only given from Rionegro.
+  Shapes from the org GraphHopper server with via points that keep the routes on the autopista and Santa Elena
+  (taken from the previous feed's build_shapes.py).
+  Fares v2: networks bus (bus/microbus) and aerovan; areas per stop; cash. No fare known for Rionegro - aeropuerto.
+  Not yet modelled: routes via Túnel de Oriente and Cauchopé, municipal routes, intermediate stops on the autopista.
+
+via:
+  CO001362>CO001433: [[6.21084, -75.38347], [6.25993, -75.43706], [6.32360, -75.46878], [6.32815, -75.51326], [6.30357, -75.55803]]
+  CO001433>CO001362: [[6.29859, -75.55962], [6.32756, -75.51753], [6.32505, -75.47321], [6.26406, -75.43843], [6.21571, -75.38573]]
+  CO001362>CO002641: [[6.14948, -75.43451]]
+  CO002641>CO001362: [[6.14988, -75.43470]]
+  CO002641>CO001432: [[6.17083, -75.45252], [6.17073, -75.50031], [6.15307, -75.54487], [6.21412, -75.54686]]
+  CO001432>CO002641: [[6.21435, -75.54734], [6.15302, -75.54531], [6.17062, -75.49990], [6.17149, -75.45163]]
+  CO002641>CO001433: [[6.25993, -75.43706], [6.32360, -75.46878], [6.32815, -75.51326], [6.30357, -75.55803]]
+
+fares:
+  currency: COP
+  networks:
+    - {id: bus, name: Bus y microbús}
+    - {id: aerovan, name: Aerovan}
+  products:
+    - {id: bus-13000, name: Pasaje bus / microbús, amount: 13000}
+    - {id: bus-9500, name: Pasaje Terminal del Norte - Aeropuerto, amount: 9500}
+    - {id: aerovan-15000, name: Pasaje aerovan, amount: 15000}
+  legs:
+    - {network: bus, from: CO001362, to: CO001433, product: bus-13000}       # Rionegro - Terminal del Norte
+    - {network: bus, from: CO001362, to: CO001432, product: bus-13000}       # Rionegro - Terminal del Sur
+    - {network: bus, from: CO002641, to: CO001433, product: bus-9500}        # Aeropuerto - Terminal del Norte
+    - {network: bus, from: CO002641, to: CO001432, product: bus-13000}       # Aeropuerto - Terminal del Sur
+    - {network: aerovan, from: CO001362, to: CO001433, product: aerovan-15000}
+
+routes:
+  - id: rionegro-norte
+    long_name: Rionegro - Terminal del Norte
+    network: bus
+    stops: [CO001362, CO001433]   # Terminal de Rionegro, Terminal del Norte (vía autopista Medellín - Bogotá)
+    run_times: [0, 60]
+    service:
+      - days: [mon, tue, wed, thu, fri]          # microbus
+        exact_times: false
+        frequency:
+          - {start: "04:30", end: "05:00", headway_min: 15}
+          - {start: "05:00", end: "08:30", headway_min: 7}
+          - {start: "08:30", end: "16:30", headway_min: 15}
+          - {start: "16:30", end: "19:30", headway_min: 7}
+          - {start: "19:30", end: "22:00", headway_min: 15}
+      - days: [sat, sun]                         # microbus
+        exact_times: false
+        frequency: {start: "04:30", end: "22:00", headway_min: 15}
+      - days: [mon, tue, wed, thu, fri, sat, sun]   # bus / buseta
+        exact_times: false
+        frequency: {start: "05:00", end: "20:00", headway_min: 15}
+
+  - id: rionegro-norte-van
+    long_name: Rionegro - Terminal del Norte (aerovan)
+    network: aerovan
+    stops: [CO001362, CO001433]
+    run_times: [0, 60]
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        exact_times: false
+        frequency:
+          - {start: "04:30", end: "05:00", headway_min: 15}
+          - {start: "05:00", end: "08:30", headway_min: 6}
+          - {start: "08:30", end: "16:30", headway_min: 15}
+          - {start: "16:30", end: "19:30", headway_min: 6}
+          - {start: "19:30", end: "22:00", headway_min: 15}
+      - days: [sat, sun]
+        exact_times: false
+        frequency: {start: "04:30", end: "22:00", headway_min: 15}
+
+  - id: rionegro-sur
+    long_name: Rionegro - Terminal del Sur
+    network: bus
+    stops: [CO001362, CO002641, CO001432]   # Rionegro, Aeropuerto JMC (glorieta), Terminal del Sur (vía Santa Elena)
+    run_times: [0, 30, 90]
+    return_stops: [CO001432, CO002641, CO001362]
+    return_run_times: [0, 60, 90]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        exact_times: false
+        frequency: {start: "05:00", end: "20:00", headway_min: 30}
+
+  - id: rionegro-norte-llanogrande
+    long_name: Rionegro - Terminal del Norte por Llanogrande
+    network: bus
+    stops: [CO001362, CO002843, CO002641, CO001433]   # Rionegro, Llanogrande, Aeropuerto JMC, Terminal del Norte
+    run_times: [0, null, 30, 90]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        exact_times: false
+        frequency: {start: "06:00", end: "18:00", headway_min: 60}

@@ -50,15 +50,18 @@ class GraphHopper:
         self.base = base if base.endswith("/") else base + "/"
         self.working = None
 
-    def _variants(self, a, b):
-        pts = [("point", f"{a['lat']},{a['lon']}"), ("point", f"{b['lat']},{b['lon']}")]
+    def _variants(self, a, b, via=()):
+        pts = [("point", f"{a['lat']},{a['lon']}")] + [("point", f"{la},{lo}") for la, lo in via] + \
+              [("point", f"{b['lat']},{b['lon']}")]
+        extra = [[("pass_through", "true"), ("ch.disable", "true")], []] if via else [[]]
         for path in ("route", "api/1/route"):
-            for prof in (("profile", "bus"),):
-                q = urllib.parse.urlencode(pts + [prof, ("calc_points", "true"), ("points_encoded", "false"), ("instructions", "false")])
+            for ex in extra:   # via points: no U-turns at them (pass_through), fall back without it
+                q = urllib.parse.urlencode(pts + [("profile", "bus"), ("calc_points", "true"), ("points_encoded", "false"),
+                                                  ("instructions", "false")] + ex)
                 yield self.base + path + "?" + q
 
-    def route(self, a, b):
-        variants = list(self._variants(a, b))
+    def route(self, a, b, via=()):
+        variants = list(self._variants(a, b, via))
         if self.working is not None:
             variants = [variants[self.working]] + variants
         last = None
@@ -105,13 +108,15 @@ def main():
         for a, b in dict.fromkeys(pairs):
             if (a, b) in segs and segs[(a, b)].get("geometry"):
                 continue
+            via = (cfg.get("via") or {}).get(f"{a}>{b}", [])
             try:
-                dist, t, geom = gh.route(stops[a], stops[b])
+                dist, t, geom = gh.route(stops[a], stops[b], via)
             except RuntimeError as e:
                 print(f"✗ {slug}: {e}", file=sys.stderr)
                 failed = True
                 continue
-            segs[(a, b)] = {"from_stop": a, "to_stop": b, "distance_m": dist, "time_s": t, "source": "graphhopper",
+            segs[(a, b)] = {"from_stop": a, "to_stop": b, "distance_m": dist, "time_s": t,
+                            "source": "graphhopper+via" if via else "graphhopper",
                             "geometry": geom}
             print(f"{slug}: {a} -> {b}: {dist / 1000:.1f} km, {t / 60:.0f} min")
         keep = [segs[p] for p in dict.fromkeys(pairs) if p in segs]
