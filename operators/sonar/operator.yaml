@@ -1,0 +1,63 @@
+# Expreso Sonar (Línea Sonar) - Sonsón (Antioquia)
+agency:
+  name: Expreso Sonar
+  url: https://www.facebook.com/expreso.sonar/
+  phone: "+57 314 604 8328"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://www.facebook.com/expreso.sonar/photos - "Conoce nuestros horarios" cards Medellín - Sonsón, Medellín - Argelia, Abejorral (vía El Cairo), and the route logo Medellín - La Ceja - Sonsón - Argelia (screenshots from the user, 2026-12-05)
+
+notes: |
+  No website; agency url is the Facebook page. Ticket offices: Terminal del Norte taquilla 5 (314 604 8328),
+  Terminal del Sur (311 332 9211), Terminal de La Ceja (320 787 3271), Sonsón (869 15 71), Argelia (865 00 58).
+  All cards say Terminal del Norte; Terminal del Sur is not modelled.
+  Medellín - Sonsón - Argelia: cards give departures from Medellín only (no return times) -> outbound only.
+    Bus: 04:50, 13:25, 16:00 end at Sonsón; 09:45, 12:30, 15:00 continue to Argelia (they are on both cards).
+    Urvan: 04:30 05:50 06:45 07:45 08:45 10:30 11:25 14:25 - the Argelia card repeats the Sonsón card's urvan
+    list exactly; modelled as Medellín - Sonsón only (assumption).
+  Abejorral via El Cairo: Medellín 05:30, 12:40; Abejorral 04:30, 12:30 ("5:30 A.M - 12:40 P.M" read as two
+  departures). Intermediate stops not known.
+  Stop at La Ceja (Terminal de La Ceja) from the route logo. No day restrictions given: every day.
+  Run times from GraphHopper.
+
+routes:
+  - id: medellin-sonson
+    long_name: Medellín - La Ceja - Sonsón
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO001490   # Terminal de La Ceja
+      - CO000043   # Sonsón
+    run_times: [0, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:30", "04:50", "05:50", "06:45", "07:45", "08:45", "10:30", "11:25", "13:25",
+                     "14:25", "16:00"]
+
+  - id: medellin-argelia
+    long_name: Medellín - La Ceja - Sonsón - Argelia
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO001490   # Terminal de La Ceja
+      - CO000043   # Sonsón
+      - CO000063   # Argelia
+    run_times: [0, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["09:45", "12:30", "15:00"]
+
+  - id: medellin-abejorral
+    long_name: Medellín - Abejorral (vía El Cairo)
+    stops:
+      - CO001433   # Terminal del Norte
+      - CO000004   # Abejorral
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:30", "12:40"]
+        return_departures: ["04:30", "12:30"]
