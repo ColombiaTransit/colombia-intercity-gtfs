@@ -1,0 +1,34 @@
+# Transportes Cambia Ltda. - Manizales / Riosucio (Caldas)
+agency:
+  name: Transportes Cambia
+  url: https://www.facebook.com/people/Transportes-Cambia/100057401960218/
+  phone: "+57 311 379 0511"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - Facebook page Transportes Cambia (Riosucio) - flyer "Sigue prestando su servicio en jornada continua", screenshot from the user 2026-12-05 (undated)
+
+notes: |
+  No website; agency url is the Facebook page. Offices: Riosucio 317 434 6800 / 311 889 1215,
+  Manizales 878 6150 / 311 379 0511, Anserma 311 778 2619.
+  Riosucio - Manizales vía Irra: "jornada continua", no times -> not modelled (no timetable).
+  Riosucio - Anserma - Risaralda - Manizales: 06:20, 11:45, 15:30. The flyer does not say from which end;
+  assumed to be departures from Riosucio (outbound only).
+  No day restrictions given: every day. Run times from GraphHopper.
+
+routes:
+  - id: riosucio-anserma-manizales
+    long_name: Riosucio - Anserma - Risaralda - Manizales
+    stops:
+      - CO002586   # Terminal Riosucio
+      - CO002499   # Anserma
+      - CO000782   # Risaralda (Caldas)
+      - CO001587   # Terminal de Manizales
+    run_times: [0, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:20", "11:45", "15:30"]
