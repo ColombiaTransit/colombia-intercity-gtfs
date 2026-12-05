@@ -128,6 +128,8 @@ def validate(cfg, stops):
                 e.append(f"{sw}: direction must be both, outbound or return")
             if sv.get("direction") == "return" and not r.get("bidirectional", True):
                 e.append(f"{sw}: direction return on a one-way route")
+            if sv.get("exact_times") is False and (not sv.get("frequency") or sv.get("return_departures")):
+                e.append(f"{sw}: exact_times: false needs frequency (and no return_departures)")
             deps, freq = sv.get("departures"), sv.get("frequency")
             if bool(deps) == bool(freq):
                 e.append(f"{sw}: give exactly one of departures or frequency")
@@ -140,6 +142,25 @@ def validate(cfg, stops):
                         e.append(f"{sw}: frequency.{k} must be HH:MM")
                 if not isinstance(f.get("headway_min"), int) or f["headway_min"] <= 0:
                     e.append(f"{sw}: frequency.headway_min must be a positive integer")
+    f = cfg.get("fares")
+    if f:
+        nets = {n["id"] for n in f.get("networks", [])}
+        prods = {p["id"] for p in f.get("products", [])}
+        for i, r in enumerate(routes):
+            if r.get("network") and r["network"] not in nets:
+                e.append(f"routes[{i}]: network {r['network']} not in fares.networks")
+        for k, lg in enumerate(f.get("legs", [])):
+            for s in (lg.get("from"), lg.get("to")):
+                if s not in stops:
+                    e.append(f"fares.legs[{k}]: unknown stop_id {s}")
+            if lg.get("product") not in prods:
+                e.append(f"fares.legs[{k}]: unknown product {lg.get('product')}")
+            if lg.get("network") and lg["network"] not in nets:
+                e.append(f"fares.legs[{k}]: unknown network {lg['network']}")
+    for key in (cfg.get("via") or {}):
+        a, _, b = key.partition(">")
+        if a not in stops or b not in stops:
+            e.append(f"via: key {key!r} must be FROM_STOP>TO_STOP")
     return e
 
 

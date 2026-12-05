@@ -25,9 +25,18 @@ PREFIX = {  # file -> columns that get the "<slug>:" prefix
     "calendar.txt": ["service_id"],
     "calendar_dates.txt": ["service_id"],
     "shapes.txt": ["shape_id"],
+    "frequencies.txt": ["trip_id"],
+    "networks.txt": ["network_id"],
+    "route_networks.txt": ["network_id", "route_id"],
+    "areas.txt": ["area_id"],
+    "stop_areas.txt": ["area_id"],
+    "fare_media.txt": ["fare_media_id"],
+    "fare_products.txt": ["fare_product_id", "fare_media_id"],
+    "fare_leg_rules.txt": ["leg_group_id", "network_id", "from_area_id", "to_area_id", "fare_product_id"],
 }
-ORDER = ["agency.txt", "stops.txt", "routes.txt", "trips.txt", "stop_times.txt", "calendar.txt",
-         "calendar_dates.txt", "shapes.txt", "feed_info.txt"]
+ORDER = ["agency.txt", "stops.txt", "routes.txt", "trips.txt", "stop_times.txt", "frequencies.txt", "calendar.txt",
+         "calendar_dates.txt", "shapes.txt", "networks.txt", "route_networks.txt", "areas.txt", "stop_areas.txt",
+         "fare_media.txt", "fare_products.txt", "fare_leg_rules.txt", "feed_info.txt"]
 
 
 def read(z, name):

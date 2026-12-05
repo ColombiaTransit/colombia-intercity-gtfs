@@ -56,6 +56,30 @@ routes:
 
 Terminals without coordinates take the coordinates of their parent city.
 
+### Optional: headway-based service, fares, via points
+
+```yaml
+via:                                   # GraphHopper via points per stop pair (keep a leg on the right road)
+  CO001362>CO001433: [[6.21084, -75.38347], [6.25993, -75.43706]]
+fares:                                 # GTFS Fares v2 (networks, areas, fare_media, products, leg rules)
+  currency: COP
+  networks: [{id: bus, name: Bus y microbús}]
+  products: [{id: bus-13000, name: Pasaje, amount: 13000}]
+  legs:                                # priced on first and last stop of a leg; both directions unless both: false
+    - {network: bus, from: CO001362, to: CO001433, product: bus-13000}
+routes:
+  - id: rionegro-norte
+    network: bus                       # route_networks.txt
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        exact_times: false             # headway-based: frequencies.txt instead of individual departures
+        frequency:                     # windows are end-exclusive, except the last one
+          - {start: "05:00", end: "08:30", headway_min: 7}
+          - {start: "08:30", end: "22:00", headway_min: 15}
+```
+
+Each stop used in a fare leg becomes a fare area (`area_id` = stop_id); the default fare medium is cash.
+
 ### Holidays (festivos) and puentes
 
 Colombian holidays come from the Python `holidays` package (`holidays.Colombia`). Per route:

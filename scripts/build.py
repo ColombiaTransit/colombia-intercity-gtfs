@@ -90,12 +90,49 @@ def table(rows, fields):
     return buf.getvalue()
 
 
+def fare_tables(cfg, stops, route_networks):
+    """GTFS Fares v2 from the optional `fares` section: networks (routes: `network`), one area per stop used in a
+    leg, fare media (default cash), products and leg rules (by first and last stop of a leg, both directions
+    unless `both: false`)."""
+    f = cfg.get("fares")
+    if not f:
+        return {}
+    media = f.get("media") or [{"id": "efectivo", "name": "Efectivo", "type": 0}]
+    cur = f.get("currency", "COP")
+    areas, legs = {}, []
+    for lg in f["legs"]:
+        pairs = [(lg["from"], lg["to"])] + ([(lg["to"], lg["from"])] if lg.get("both", True) else [])
+        for a, b in pairs:
+            areas[a] = areas[b] = True
+            legs.append({"leg_group_id": f"{lg.get('network', 'all')}-{a}-{b}", "network_id": lg.get("network", ""),
+                         "from_area_id": a, "to_area_id": b, "fare_product_id": lg["product"]})
+    out = {
+        "networks.txt": table([{"network_id": n["id"], "network_name": n.get("name", "")} for n in f.get("networks", [])],
+                              ["network_id", "network_name"]),
+        "route_networks.txt": table(route_networks, ["network_id", "route_id"]),
+        "areas.txt": table([{"area_id": s, "area_name": stops[s]["name"]} for s in areas], ["area_id", "area_name"]),
+        "stop_areas.txt": table([{"area_id": s, "stop_id": s} for s in areas], ["area_id", "stop_id"]),
+        "fare_media.txt": table([{"fare_media_id": m["id"], "fare_media_name": m.get("name", ""),
+                                  "fare_media_type": m.get("type", 0)} for m in media],
+                                ["fare_media_id", "fare_media_name", "fare_media_type"]),
+        "fare_products.txt": table([{"fare_product_id": p["id"], "fare_product_name": p.get("name", ""),
+                                     "fare_media_id": p.get("media", media[0]["id"]),
+                                     "amount": f"{p['amount']:.2f}", "currency": p.get("currency", cur)}
+                                    for p in f["products"]],
+                                   ["fare_product_id", "fare_product_name", "fare_media_id", "amount", "currency"]),
+        "fare_leg_rules.txt": table(legs, ["leg_group_id", "network_id", "from_area_id", "to_area_id", "fare_product_id"]),
+    }
+    if not f.get("networks"):
+        del out["networks.txt"], out["route_networks.txt"]
+    return out
+
+
 def build(cfg, stops, out_dir):
     a = cfg["agency"]
     agency_id = cfg["slug"]
     start = str(cfg.get("valid_from") or dt.date.today().strftime("%Y%m%d")).replace("-", "")
     end = str(cfg.get("valid_until") or (dt.date.today() + dt.timedelta(days=365)).strftime("%Y%m%d")).replace("-", "")
-    t = {k: [] for k in ("routes", "trips", "stop_times", "calendar")}
+    t = {k: [] for k in ("routes", "trips", "stop_times", "calendar", "frequencies", "route_networks")}
     used, shapes, route_services = set(), {}, {}
     segments = read_segments(cfg["slug"])
     geoms = read_geometries(cfg["slug"])
@@ -107,6 +144,8 @@ def build(cfg, stops, out_dir):
             "route_long_name": r.get("long_name") or " - ".join(stops[s]["name"] for s in (r["stops"][0], r["stops"][-1])),
             "route_type": r.get("route_type", 3),
         })
+        if r.get("network"):
+            t["route_networks"].append({"network_id": r["network"], "route_id": r["id"]})
         used.update(r["stops"])
         rt, exact = fill_run_times(r["stops"], r["run_times"], stops, segments)
         directions = {0: (r["stops"], rt, exact)}
@@ -134,11 +173,23 @@ def build(cfg, stops, out_dir):
                                          "shape_pt_sequence": n + 1, "shape_dist_traveled": round(d)}
                                         for n, (la, lo, d) in enumerate(shapes[shape_id][0])]
                 shp = shapes[shape_id]
-                if direction == 1 and sv.get("return_departures"):
+                headway = sv.get("frequency") and sv.get("exact_times") is False
+                if headway:
+                    # headway-based service (frequencies.txt, exact_times=0): one template trip per direction
+                    wins = [sv["frequency"]] if isinstance(sv["frequency"], dict) else sv["frequency"]
+                    deps = [wins[0]["start"]]
+                elif direction == 1 and sv.get("return_departures"):
                     deps = sv["return_departures"]
                 else:
                     deps = expand_departures(sv)
                 for n, dep in enumerate(deps):
+                    if headway:
+                        tid = f"{r['id']}_{direction}_{j}_{n}"
+                        for k, w in enumerate(wins):
+                            w_end = to_minutes(w["end"]) + (1 if k == len(wins) - 1 else 0)   # last window: include its end
+                            t["frequencies"].append({"trip_id": tid, "start_time": hhmmss(to_minutes(w["start"])),
+                                                     "end_time": hhmmss(w_end), "headway_secs": w["headway_min"] * 60,
+                                                     "exact_times": 0})
                     trip_id = f"{r['id']}_{direction}_{j}_{n}"
                     t["trips"].append({"route_id": r["id"], "service_id": sid, "trip_id": trip_id,
                                        "trip_headsign": stops[seq[-1]]["name"], "direction_id": direction,
@@ -171,6 +222,9 @@ def build(cfg, stops, out_dir):
                                ["feed_publisher_name", "feed_publisher_url", "feed_lang", "feed_contact_url", "feed_start_date",
                                 "feed_end_date", "feed_version"]),
     }
+    if t["frequencies"]:
+        files["frequencies.txt"] = table(t["frequencies"], ["trip_id", "start_time", "end_time", "headway_secs", "exact_times"])
+    files.update(fare_tables(cfg, stops, t["route_networks"]))
     if t["calendar_dates"]:
         files["calendar_dates.txt"] = table(t["calendar_dates"], ["service_id", "date", "exception_type"])
     if t["shapes"]:
