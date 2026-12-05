@@ -1,0 +1,37 @@
+# Transportes Batero S.A.S. - Quinchía (Risaralda)
+agency:
+  name: Transportes Batero
+  url: https://www.facebook.com/transbatero/
+  phone: "+57 322 628 5921"
+  email: trans.batero@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://www.facebook.com/transbatero/photos - "Horarios" card (Quinchía - Pereira, Quinchía - Medellín), screenshot from the user 2026-12-05
+
+notes: |
+  No website; agency url is the Facebook page. No day restrictions on the card: every day; holidays not modelled.
+  Medellín terminal not named on the card; Terminal del Sur assumed (the road from Quinchía comes in from the
+  south-west). Intermediate stops not known. Run times from GraphHopper.
+
+routes:
+  - id: quinchia-pereira
+    long_name: Quinchía - Pereira
+    stops: [CO002965, CO002098]   # Quinchía, Terminal de Pereira
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:30", "07:00", "09:30", "10:30", "12:00", "13:30", "15:00", "17:00"]
+        return_departures: ["07:00", "08:15", "09:15", "12:00", "14:00", "15:45", "16:40", "17:40"]
+
+  - id: quinchia-medellin
+    long_name: Quinchía - Medellín
+    stops: [CO002965, CO001432]   # Quinchía, Terminal del Sur (Medellín)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:50"]
+        return_departures: ["15:30"]
