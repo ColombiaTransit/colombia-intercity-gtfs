@@ -1,0 +1,34 @@
+# Transportes Velosiba - Sibaté (Cundinamarca)
+agency:
+  name: Transportes Velosiba
+  url: https://www.transportesvelosiba.com/
+  phone: "+57 313 807 4045"
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: only operating windows on the site, no departure times or intervals (one exception) -> no feed.
+status: routes-only
+
+sources:
+  - https://www.transportesvelosiba.com/#rutas (six one-way trips with first/last departure and ticket office), checked 2026-12-05
+  - Terminal de Bogotá route search (colombia-operators raw/departures/BOGOTA.csv) - Sibaté from Salitre; Padilla (Cauca) from Sur (not on the site)
+
+notes: |
+  Site windows (site says times may change; confirm by WhatsApp 313 807 4045):
+    Sibaté -> Terminal Sur 04:00-13:00; Terminal Sur -> Sibaté 06:00-14:00 (Terminal Sur piso 2)
+    Sibaté -> Terminal Salitre 04:00-20:30; Terminal Salitre -> Sibaté 04:00-22:00 (Salitre módulo 4, puerta 3)
+    Terminal Salitre -> Mesitas - El Triunfo 06:00-13:00 Mon-Sat every 2 hours (módulo amarillo, entrada 1);
+    Mesitas - El Triunfo -> Terminal Salitre 05:00-14:00 (Terminal de Mesitas)
+  Only the Salitre -> Mesitas trip has an interval; the rest has none, so no timetable is built.
+  Sibaté departures from "Despacho Sibaté San José" (mapped to Sibaté, CO000899).
+
+routes:
+  - id: sibate-bogota-sur
+    long_name: Sibaté - Bogotá (Terminal Sur)
+    stops: [CO000899, CO002033]   # Sibaté, Terminal del Sur (Bogotá)
+  - id: sibate-bogota-salitre
+    long_name: Sibaté - Bogotá (Terminal Salitre)
+    stops: [CO000899, CO002035]   # Sibaté, Terminal Salitre
+  - id: bogota-mesitas-el-triunfo
+    long_name: Bogotá (Terminal Salitre) - Mesitas del Colegio - El Triunfo
+    stops: [CO002035, CO002096, CO002210]   # Salitre, Terminal de Mesitas, El Triunfo
