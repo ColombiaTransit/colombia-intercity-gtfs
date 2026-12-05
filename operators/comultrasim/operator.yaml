@@ -1,0 +1,37 @@
+# Comultrasim - Cooperativa de Transportadores de Simijaca (Cundinamarca)
+agency:
+  name: Comultrasim
+  url: https://comultrasim.github.io/Web/
+  phone: "+57 320 489 6514"
+  email: gerencia.comultrasim@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: routes and approximate travel times on the site, no departure times -> no feed is built.
+status: routes-only
+
+sources:
+  - https://comultrasim.github.io/Web/rutas.html ("Nuestros recorridos regionales": routes with approximate times, labels Frecuente/Diario; fares in an image), checked 2026-12-05
+
+notes: |
+  Site travel times: Chiquinquirá - Simijaca ~30 min (frecuente); Simijaca - Buenavista 45 min (diario, veredal);
+  Simijaca - San Miguel de Sema 45 min (diario, veredal); Chiquinquirá - Susa ~45 min (frecuente).
+  Office: Terminal de Transportes de Chiquinquirá. Also taxi urbano in Simijaca and expresos (not modelled).
+
+routes:
+  - id: chiquinquira-simijaca
+    long_name: Chiquinquirá - Simijaca
+    stops: [CO002159, CO002954]   # Terminal de Chiquinquirá, Simijaca
+    # run_times (site): [0, 30]
+  - id: chiquinquira-buenavista
+    long_name: Chiquinquirá - Simijaca - Buenavista
+    stops: [CO002159, CO002954, CO002956]   # Chiquinquirá, Simijaca, Buenavista (Boyacá)
+    # run_times (site): [0, 30, 75]
+  - id: chiquinquira-san-miguel-de-sema
+    long_name: Chiquinquirá - Simijaca - San Miguel de Sema
+    stops: [CO002159, CO002954, CO000590]   # Chiquinquirá, Simijaca, San Miguel de Sema
+    # run_times (site): [0, 30, 75]
+  - id: chiquinquira-susa
+    long_name: Chiquinquirá - Susa
+    stops: [CO002159, CO002972]   # Chiquinquirá, Susa
+    # run_times (site): [0, 45]
