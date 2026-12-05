@@ -1,0 +1,31 @@
+# Autolujo S.A. - Chinchiná (Caldas)
+agency:
+  name: Autolujo
+  url: https://www.autolujo.co/
+  phone: "+57 313 658 6273"
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: routes and fares on the site, no times -> no feed is built.
+status: routes-only
+
+sources:
+  - https://www.autolujo.co/services/ (main routes with fares 2026, rural "recorridos" with fares; no times), checked 2026-12-05
+  - Terminal de Manizales (colombia-operators raw/departures/CO001587*.csv) - destinations Irra, Supía, Palestina, Chinchiná (Autopista del Café), Chinchiná (Siria); Palestina via Siria $9,500, 50 min, "7:00 am hasta 10:15 pm, cada 2 horas" (generic terminal template, not used)
+
+notes: |
+  Fares (site): Chinchiná - Palestina $4,800; Chinchiná - Manizales $7,300; Manizales - Supía $27,000;
+  Colectivo urbano Chinchiná $2,500. Rural recorridos from Chinchiná (Curazao, La Insula, Borneo, ... 46 veredas)
+  not modelled.
+  Manizales - Supía via Irra (terminal lists Irra as a destination).
+
+routes:
+  - id: chinchina-palestina
+    long_name: Chinchiná - Palestina
+    stops: [CO002462, CO000762]   # Chinchiná, Palestina (Caldas)
+  - id: chinchina-manizales
+    long_name: Chinchiná - Manizales
+    stops: [CO002462, CO001587]   # Chinchiná, Terminal de Manizales
+  - id: manizales-supia
+    long_name: Manizales - Irra - Supía
+    stops: [CO001587, CO000777, CO000784]   # Terminal de Manizales, Irra, Supía
