@@ -1,0 +1,247 @@
+# Cotransricaurte - Cooperativa de Transportadores de Ricaurte (Barbosa, Santander)
+agency:
+  name: Cotransricaurte
+  url: https://cotransricaurte.co/
+  phone: "+57 310 696 9421"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://cotransricaurte.co/#rutas-horarios ("Rutas y horarios": images "Salidas desde" and "Regresos desde"), supplied 2026-12-03
+
+notes: |
+  Departures from Barbosa, Moniquirá, Gachantivá and Toca and the returns, as published; no days given, so
+  every day is assumed (holidays not modelled). Only origin and destination are known; run times and shapes
+  from the org GraphHopper server (bus).
+  Guavatá - Barbosa: the image shows "5:30 am" in the afternoon column, taken as 17:30.
+  Barbosa - San Ignacio "4:30 am - 10:00 am" read as two departures. "La Arugua" on the image is La Aragua
+  (Santa Helena del Opón).
+  Barbosa, Cimitarra, Moniquirá and the villages have no terminal; Tunja and Toca have a terminal.
+
+routes:
+  - id: barbosa-cimitarra
+    long_name: Barbosa - Cimitarra
+    stops: [CO001573, CO001845]   # Barbosa, Cimitarra
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["03:30", "05:30", "07:15", "08:15", "09:15", "11:00", "12:15", "13:15", "14:15", "15:15", "16:15", "17:15", "18:30"]
+        return_departures: ["03:15", "04:00", "05:00", "06:15", "08:00", "09:30", "10:30", "11:30", "13:00", "15:00", "16:15", "17:15", "18:30"]
+
+  - id: barbosa-san-ignacio
+    long_name: Barbosa - San Ignacio
+    stops: [CO001573, CO002948]   # Barbosa, San Ignacio
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:30", "10:00"]
+        return_departures: ["05:00", "12:00"]
+
+  - id: barbosa-la-aragua
+    long_name: Barbosa - La Aragua
+    stops: [CO001573, CO002952]   # Barbosa, La Aragua
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:30"]
+        return_departures: ["10:00"]
+
+  - id: barbosa-bolivar
+    long_name: Barbosa - Bolívar
+    stops: [CO001573, CO001805]   # Barbosa, Bolívar
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:30", "07:30", "10:00", "11:30", "13:00", "15:00", "17:00"]
+        return_departures: ["05:00", "08:00", "08:30", "10:00", "12:00", "13:30", "16:00"]
+
+  - id: barbosa-la-sabana
+    long_name: Barbosa - La Sabana
+    stops: [CO001573, CO002949]   # Barbosa, La Sabana
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["11:30", "12:30"]
+        return_departures: ["03:00", "05:00"]
+
+  - id: barbosa-san-martin
+    long_name: Barbosa - San Martín
+    stops: [CO001573, CO002947]   # Barbosa, San Martín
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "13:00"]
+        return_departures: ["04:30", "13:00"]
+
+  - id: barbosa-guavata
+    long_name: Barbosa - Guavatá
+    stops: [CO001573, CO002936]   # Barbosa, Guavatá
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "10:00", "14:30", "16:00"]
+        return_departures: ["06:00", "07:30", "11:30", "17:30"]
+
+  - id: barbosa-sucre
+    long_name: Barbosa - Sucre
+    stops: [CO001573, CO002937]   # Barbosa, Sucre
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:15", "08:00", "12:30", "15:00"]
+        return_departures: ["05:30", "07:00", "10:00", "15:00"]
+
+  - id: barbosa-la-aguada
+    long_name: Barbosa - La Aguada
+    stops: [CO001573, CO002950]   # Barbosa, La Aguada
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:00", "13:30", "15:30"]
+        return_departures: ["05:30", "07:00", "15:00"]
+
+  - id: barbosa-florian
+    long_name: Barbosa - Florián
+    stops: [CO001573, CO002940]   # Barbosa, Florián
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00", "07:30", "10:30", "13:00", "16:00"]
+        return_departures: ["04:00", "05:30", "08:00", "10:00", "14:00"]
+
+  - id: barbosa-la-belleza
+    long_name: Barbosa - La Belleza
+    stops: [CO001573, CO002939]   # Barbosa, La Belleza
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:30", "09:00", "11:00", "14:30", "16:30"]
+        return_departures: ["03:00", "05:00", "08:30", "09:30", "15:00"]
+
+  - id: barbosa-santa-helena-del-opon
+    long_name: Barbosa - Santa Helena del Opón
+    stops: [CO001573, CO002943]   # Barbosa, Santa Helena del Opón
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:30"]
+        return_departures: ["09:00"]
+
+  - id: barbosa-la-quitaz
+    long_name: Barbosa - La Quitaz
+    stops: [CO001573, CO002944]   # Barbosa, La Quitaz
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:30"]
+        return_departures: ["05:00"]
+
+  - id: barbosa-los-valles
+    long_name: Barbosa - Los Valles
+    stops: [CO001573, CO002945]   # Barbosa, Los Valles
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["09:00"]
+        return_departures: ["04:30"]
+
+  - id: barbosa-san-benito
+    long_name: Barbosa - San Benito
+    stops: [CO001573, CO002941]   # Barbosa, San Benito
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:00", "10:00", "13:30", "15:30"]
+        return_departures: ["06:30", "08:00", "12:30", "16:00"]
+
+  - id: barbosa-la-granja
+    long_name: Barbosa - La Granja
+    stops: [CO001573, CO002946]   # Barbosa, La Granja
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["12:30"]
+        return_departures: ["04:00"]
+
+  - id: barbosa-el-penon
+    long_name: Barbosa - El Peñón
+    stops: [CO001573, CO002938]   # Barbosa, El Peñón
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "08:00", "10:45", "14:30"]
+        return_departures: ["06:00", "08:00", "14:00", "15:00"]
+
+  - id: barbosa-guacamayo
+    long_name: Barbosa - Guacamayo
+    stops: [CO001573, CO002951]   # Barbosa, Guacamayo
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["13:30"]
+        return_departures: ["05:00"]
+
+  - id: moniquira-togui
+    long_name: Moniquirá - Togüí
+    stops: [CO002232, CO002942]   # Moniquirá, Togüí
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "06:30", "07:30", "08:30", "09:30", "10:30", "11:30", "12:30", "13:30", "14:30", "15:30", "16:30", "17:30", "18:30"]
+        return_departures: ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"]
+
+  - id: moniquira-chitaraque
+    long_name: Moniquirá - Chitaraque
+    stops: [CO002232, CO000467]   # Moniquirá, Chitaraque
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "12:30", "15:30"]
+        return_departures: ["05:00", "10:30", "15:00"]
+
+  - id: moniquira-santa-sofia
+    long_name: Moniquirá - Santa Sofía
+    stops: [CO002232, CO000557]   # Moniquirá, Santa Sofía
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00", "06:30", "07:30", "09:30", "11:30", "13:30", "15:00", "17:00"]
+        return_departures: ["06:00", "07:00", "08:00", "10:00", "12:00", "13:30", "15:30", "17:00"]
+
+  - id: barbosa-tunja
+    long_name: Barbosa - Tunja
+    stops: [CO001573, CO002297]   # Barbosa, Tunja
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:54", "08:24", "10:30", "12:36", "15:20"]
+        return_departures: ["09:36", "12:36", "13:24", "17:24", "18:00"]
+
+  - id: moniquira-tunja
+    long_name: Moniquirá - Tunja
+    stops: [CO002232, CO002297]   # Moniquirá, Tunja
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:50", "12:00"]
+        return_departures: ["10:48", "15:24"]
+
+  - id: gachantiva-tunja
+    long_name: Gachantivá - Tunja
+    stops: [CO000455, CO002297]   # Gachantivá, Tunja
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "07:00", "08:00", "10:00", "12:30", "14:00", "16:30"]
+        return_departures: ["06:15", "09:30", "11:30", "12:30", "15:30", "17:30"]
+
+  - id: toca-tunja
+    long_name: Toca - Tunja
+    stops: [CO002935, CO002297]   # Toca, Tunja
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:45", "07:35", "11:30", "13:55", "17:00"]
+        return_departures: ["09:00", "11:30", "14:30", "17:30"]
