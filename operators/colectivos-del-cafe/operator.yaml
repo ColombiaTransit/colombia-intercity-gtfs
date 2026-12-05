@@ -1,0 +1,83 @@
+# Colectivos del Café (Cooperativa de Transporte Colectivos del Café, COOTRACOL) - Pereira
+agency:
+  name: Colectivos del Café
+  url: https://colectivosdelcafe.com.co/
+  phone: "+57 301 658 7786"
+  email: secretaria@colectivosdelcafe.com.co
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+holiday_as: sun   # the calculator gives one frequency for "sábados, domingos y festivos"
+
+sources:
+  - https://colectivosdelcafe.com.co/ trip calculator ("Calcula el valor de tu viaje": fare and frequency per origin-destination), read 2026-12-05
+  - https://colectivosdelcafe.com.co/ home page boxes - intermunicipal Mon-Sat, Cartago first 05:00 last 19:00, Pereira first 05:30 last 20:00
+  - Terminal de Manizales (colombia-operators raw/departures/CO001587.csv) - Cartago via Cerritos $23,000 2 h 10, Chinchiná $5,500 35 min, 10:00-17:00 every 30 min (not used: contradicts the operator's own calculator)
+
+notes: |
+  Calculator results (all "Ruta directa"):
+    Pereira - Cartago $8,500: Mon-Fri every 15 min; Sat, Sun and holidays every 30 min (both directions)
+    Pereira - Manizales $16,000, Pereira - Chinchiná $12,000, Manizales - Chinchiná $6,000,
+    Manizales - Santa Rosa $11,000: every hour 08:00-16:00
+  Manizales - Pereira modelled as one line Manizales - Chinchiná - Santa Rosa de Cabal - Pereira, hourly 08:00-16:00
+  both ways, every day (the calculator gives no day restriction).
+  Pereira - Cartago: the home-page first/last departures are assumed to be per departure city (from Cartago
+  05:00-19:00, from Pereira 05:30-20:00); the box says Mon-Sat, the same window is used on Sundays/holidays.
+  Headway-based (frequencies.txt, exact_times=0). Run times from GraphHopper.
+  Stops: Pereira = Terminal de Pereira (taquilla 128), Manizales = Terminal de Manizales (taquilla 7);
+  Cartago = office Calle 10 #8-55, mapped to "Cartago Centro" for now (position to check).
+
+fares:
+  currency: COP
+  products:
+    - {id: p6000, name: Pasaje Manizales - Chinchiná, amount: 6000}
+    - {id: p8500, name: Pasaje Pereira - Cartago, amount: 8500}
+    - {id: p11000, name: Pasaje Manizales - Santa Rosa, amount: 11000}
+    - {id: p12000, name: Pasaje Pereira - Chinchiná, amount: 12000}
+    - {id: p16000, name: Pasaje Pereira - Manizales, amount: 16000}
+  legs:
+    - {from: CO002098, to: CO002548, product: p8500}    # Pereira - Cartago
+    - {from: CO002098, to: CO001587, product: p16000}   # Pereira - Manizales
+    - {from: CO002098, to: CO002462, product: p12000}   # Pereira - Chinchiná
+    - {from: CO001587, to: CO002462, product: p6000}    # Manizales - Chinchiná
+    - {from: CO001587, to: CO000814, product: p11000}   # Manizales - Santa Rosa de Cabal
+
+routes:
+  - id: manizales-pereira
+    long_name: Manizales - Chinchiná - Santa Rosa de Cabal - Pereira
+    stops:
+      - CO001587   # Terminal de Manizales
+      - CO002462   # Chinchiná
+      - CO000814   # Santa Rosa de Cabal
+      - CO002098   # Terminal de Pereira
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "08:00", end: "16:00", headway_min: 60}
+
+  - id: pereira-cartago
+    long_name: Pereira - Cartago
+    stops:
+      - CO002098   # Terminal de Pereira
+      - CO002548   # Cartago Centro (office Calle 10 #8-55)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        direction: outbound
+        exact_times: false
+        frequency: {start: "05:30", end: "20:00", headway_min: 15}
+      - days: [sat, sun]
+        direction: outbound
+        exact_times: false
+        frequency: {start: "05:30", end: "20:00", headway_min: 30}
+      - days: [mon, tue, wed, thu, fri]
+        direction: return
+        exact_times: false
+        frequency: {start: "05:00", end: "19:00", headway_min: 15}
+      - days: [sat, sun]
+        direction: return
+        exact_times: false
+        frequency: {start: "05:00", end: "19:00", headway_min: 30}
