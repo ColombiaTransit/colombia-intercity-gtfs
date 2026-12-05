@@ -51,6 +51,7 @@ routes:
       - CO002462   # Chinchiná
       - CO000814   # Santa Rosa de Cabal
       - CO002098   # Terminal de Pereira
+    run_times: [0, null, null, null]
     service:
       - days: [mon, tue, wed, thu, fri, sat, sun]
         direction: both
@@ -62,6 +63,7 @@ routes:
     stops:
       - CO002098   # Terminal de Pereira
       - CO002548   # Cartago Centro (office Calle 10 #8-55)
+    run_times: [0, null]
     service:
       - days: [mon, tue, wed, thu, fri]
         direction: outbound

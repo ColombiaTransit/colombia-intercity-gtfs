@@ -20,3 +20,5 @@ the fixes go into colombia-stops.
   "Bogotá - Otanche La Punta", beyond Otanche) - not in OSM or colombia-stops; routes end at Muzo / Otanche
 - Nueva Flota Boyacá: new places from OSM not yet checked by hand - Puente Nacional (CO002953),
   Simijaca (CO002954), Tununguá (CO002955), Buenavista Boyacá (CO002956)
+- Colectivos del Café: Cartago office (Calle 10 #8-55) mapped to CO002548 "CARTAGO CENTRO" (photon POI); check
+  the position. Chinchiná (CO002462) and Santa Rosa de Cabal (CO000814) are unchecked OSM points.
