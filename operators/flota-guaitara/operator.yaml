@@ -1,0 +1,43 @@
+# Flota Guaitara - Pasto (Nariño)
+agency:
+  name: Flota Guaitara
+  url: https://flotaguaitara.co/
+  phone: "+57 313 708 3992"
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: routes known, no timetable on the site -> no feed is built.
+status: routes-only
+
+sources:
+  - https://flotaguaitara.co/inicio/rutas/ (7 routes, no times, fares or intermediate stops), checked 2026-12-05
+  - Terminal de Cali información al viajero (raw/departures/CO001591.csv in colombia-operators) - times per vehicle type, not used
+
+notes: |
+  Cali terminal (not used, terminal data): Pasto via Panamericana taxi/KIA 04:00-18:00 hourly ($85,000 / $75,000),
+  micro 20:30 ($55,000), 7 h; Ipiales via Popayán taxi/KIA 04:00-12:00 hourly ($103,000 / $90,000), micro 20:30
+  ($65,000), 9 h; Tumaco KIA 04:00-18:00 hourly ($120,000), micro 20:30 ($95,000), taxi when full ($135,000), 12 h.
+  Only the places named in the route names are listed; intermediate stops not known.
+
+routes:
+  - id: pasto-cali
+    long_name: Pasto - Cali
+    stops: [CO001571, CO001591]   # Terminal de Pasto, Terminal de Cali
+  - id: pasto-tumaco
+    long_name: Pasto - Tumaco
+    stops: [CO001571, CO001767]   # Pasto, Terminal de Tumaco
+  - id: pasto-ipiales
+    long_name: Pasto - Ipiales
+    stops: [CO001571, CO001839]   # Pasto, Terminal de Ipiales
+  - id: pasto-tuquerres
+    long_name: Pasto - Túquerres
+    stops: [CO001571, CO001884]   # Pasto, Túquerres
+  - id: pasto-la-cruz
+    long_name: Pasto - La Cruz
+    stops: [CO001571, CO001535]   # Pasto, La Cruz (parque principal)
+  - id: pasto-el-tambo
+    long_name: Pasto - El Tambo
+    stops: [CO001571, CO001657]   # Pasto, El Tambo (Nariño, agencia parque principal)
+  - id: ipiales-tumaco
+    long_name: Ipiales - Tumaco
+    stops: [CO001839, CO001767]   # Terminal de Ipiales, Terminal de Tumaco
