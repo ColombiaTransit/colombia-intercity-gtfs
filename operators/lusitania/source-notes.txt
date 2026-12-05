@@ -1,0 +1,36 @@
+01 Rionegro-Bucaramanga 04:20 cada 15 hasta 20:00 (Parque principal Rionegro) bus
+02 Bucaramanga-Rionegro 05:25 cada 15 hasta 22:00 (Av Quebradaseca Cra 18) bus
+03 Playón-Bucaramanga 05:20 cada 24 hasta 18:20 (Restaurante Los Cocos) bus
+04 Bucaramanga-Playón 04:50 cada 24 hasta 19:00 (Av Quebradaseca Cra 18) bus
+05 Bucaramanga-Tona 06:00 11:30 13:30 17:00 (Embajada Tona - Guarín) bus
+06 Tona-Bucaramanga 05:00 06:00 10:00 daily; 15:00 sat/sun/hol; 17:00 mon-fri (Parque principal Tona)
+07 Bucaramanga-Sabana 04:15 05:00 06:00 07:00(printed 7:00 PM, in AM column) 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 16:30 17:30 18:40 (Terminal Bucaramanga módulo 4) van
+08 Sabana-Bucaramanga 04:30 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 17:00 17:40 19:00 (Parque principal Sabana) van
+09 Sabana-Barranca 04:30 05:30 06:30 07:30 08:30 09:30 10:30 11:30 12:30 13:30 14:30 15:30 16:30 17:30 (Parque principal Sabana) van
+10 Barranca-Sabana 05:30 06:30 07:30 08:30 09:30 10:30 11:30 12:30 13:30 14:30 15:30 16:30 17:30 18:30 (Plaza de mercado central) van
+11 Barranca-Cimitarra 08:30 (Plaza de mercado central) van
+12 Cimitarra-Barranca 13:30 (Parque principal Cimitarra) van
+13 Bucaramanga-Mutiscua 15:00 (salida Embajada Tona - Guarín)
+14 Mutiscua-Bucaramanga 05:30 (Parque principal Mutiscua)
+15 Bucaramanga-Silos 05:00 14:00 16:00 (Embajada Tona - Guarín)
+16 Silos-Bucaramanga 04:00 05:00 11:15 (salida says Embajada Tona - Guarín ?)
+17 Bucaramanga-Corcova 06:00-20:00 cada 30 (Guarín)
+18 Corcova-Bucaramanga 05:00-17:00 cada 30 (La Corcova)
+19 Sabana-Puerto Wilches 05:30 13:30 (Parque principal Sabana) van
+20 Puerto Wilches-Sabana 08:30 15:30 (Parque principal Pto Wilches) van
+21 Bucaramanga-El Carmen (NS) 06:00 13:00 (Av Quebradaseca #19-27) van
+22 El Carmen (NS)-Bucaramanga 04:00 14:00 (Parque principal El Carmen) van
+23 Bucaramanga-Berlín 05:00 06:00 10:00 12:30 14:00 15:00 16:00 (Embajada Tona - Guarín)
+24 Berlín-Bucaramanga 05:00 06:00 07:00 08:30 12:30 15:00 16:00 (Parque principal Berlín)
+25 San Alberto-Bucaramanga 04:30 05:30 06:00 07:00 08:00 08:50 10:00 13:30 14:15 16:00 17:00 18:00 (Cra 2 #2-66 centro)
+26 Bucaramanga-San Alberto 04:50 06:00 08:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 17:00 18:00 (Av Quebradaseca 29-27)
+27 Bucaramanga centro-Sabana 07:00 08:00 09:00 10:00 12:00 13:00 15:30 (Av Quebradaseca 29#27) van
+28 Sabana-Bucaramanga DIRECTO CENTRO 04:30 05:00 06:00 07:00 08:00 12:00 (Parque principal Sabana) van
+29 Puerto Wilches-Bucaramanga DIRECTO CENTRO 08:30 13:30 (Parque principal Pto Wilches) van
+30 Bucaramanga-Puerto Wilches 09:00 14:30 (Terminal de Transportes Bucaramanga módulo 4) van
+31 San Pablo (Sur de Bolívar)-Bucaramanga DIRECTO CENTRO 08:00 13:00 (Muelle principal San Pablo) van
+32 Bucaramanga-San Pablo Sur de Bolívar 09:00 14:30 (Terminal Bucaramanga módulo 4) van
+33 Centro Bucaramanga - Puerto Wilches y San Pablo 08:00 13:00 (Av Quebradaseca 29#27) van
+34 Barranca-Bucaramanga 11:00 14:30 16:00 (Plaza de mercado central local 53) van
+35 Bucaramanga-Barranca 06:35 08:35 13:35 (Terminal Bucaramanga módulo 4) van
+36 Desde Sabana puerta a puerta hacia Bucaramanga, Barranca, Puerto Wilches, Cimitarra (no times)
