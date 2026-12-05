@@ -1,0 +1,65 @@
+# Coomutran - Cooperativa Multiactiva de Transporte de Antioquia (Amagá)
+agency:
+  name: Coomutran
+  url: https://www.facebook.com/Coomutran1/
+  phone: "+57 310 374 2151"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+holiday_as: sun   # cards are "Domingos y festivos"
+
+sources:
+  - https://www.facebook.com/Coomutran1/photos - "Horarios ruta" cards (Amagá - Medellín, Amagá - Caldas, weekday / sábados / domingos y festivos; Amagá - Minas días festivos; Ruta Amagá - Albania from 2025-04-25; La Delgadita jeep), screenshots from the user 2026-12-05
+
+notes: |
+  No website; agency url is the Facebook page. Taquillas: Amagá 310 374 2151, Medellín 312 883 3187,
+  Caldas 313 650 4712, despacho Minas 310 373 9087.
+  Amagá - Medellín: unlabelled card taken as Monday-Saturday (there is no separate Saturday card), plus a
+  Sunday/holiday card. Printed "12:15 AM" and "1:15 AM" in the Amagá column read as 12:15 and 13:15.
+  Medellín terminal not named; Terminal del Sur assumed (Amagá is on the road to the south-west).
+  Amagá - Caldas: unlabelled card = Monday-Friday, plus Saturday and Sunday/holiday cards.
+  Not modelled (local routes inside Amagá): Amagá - Minas (holidays, every 25 min 06:00-20:00, one direction),
+  Ruta Amagá - Albania (vereda; one list of times without direction), La Delgadita (jeep, holidays).
+  Run times from GraphHopper.
+
+routes:
+  - id: amaga-medellin
+    long_name: Amagá - Medellín
+    stops: [CO001288, CO001432]   # Amagá, Terminal del Sur
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        departures: ["04:15", "04:30", "05:10", "05:20", "05:30", "06:10", "06:20", "06:30", "07:15", "07:30",
+                     "08:15", "08:30", "09:15", "09:30", "10:15", "10:30", "11:15", "11:30", "12:15", "13:15",
+                     "13:30", "14:15", "14:30", "15:15", "15:30", "16:15", "16:30", "17:15", "17:30"]
+        return_departures: ["05:45", "06:30", "06:45", "07:30", "07:45", "08:30", "08:45", "09:30", "09:45",
+                            "10:30", "10:45", "11:30", "11:45", "12:30", "12:45", "13:30", "13:45", "14:30",
+                            "14:45", "15:30", "15:45", "16:25", "16:35", "16:45", "17:25", "17:35", "17:45",
+                            "18:30", "18:45", "19:45"]
+      - days: [sun]
+        departures: ["05:30", "06:30", "07:30", "08:30", "09:30", "10:30", "11:30", "12:30", "13:30", "14:30",
+                     "15:30", "16:30", "17:30"]
+        return_departures: ["06:45", "07:45", "08:45", "09:45", "10:45", "11:45", "12:45", "13:45", "14:45",
+                            "15:45", "16:45", "17:45", "18:45"]
+
+  - id: amaga-caldas
+    long_name: Amagá - Caldas
+    stops: [CO001288, CO000067]   # Amagá, Caldas (Antioquia)
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri]
+        departures: ["05:20", "06:20", "07:20", "08:15", "09:05", "09:55", "10:45", "11:35", "12:25", "13:15",
+                     "14:05", "14:55", "15:45", "16:10", "17:00", "17:50", "18:40", "19:30"]
+        return_departures: ["06:30", "07:30", "08:30", "09:20", "10:10", "11:00", "11:50", "12:40", "13:30",
+                            "14:20", "15:10", "16:00", "16:50", "17:40", "18:30", "19:20", "20:10", "20:45"]
+      - days: [sat]
+        departures: ["06:00", "07:00", "08:00", "08:55", "09:45", "10:35", "11:25", "12:15", "13:05", "13:55",
+                     "14:45", "15:35", "16:25", "17:15", "18:05", "18:45", "19:35"]
+        return_departures: ["07:00", "08:00", "09:00", "09:50", "10:15", "11:05", "11:55", "12:45", "13:10",
+                            "14:00", "14:50", "15:40", "16:30", "17:20", "18:10", "19:00", "19:50", "20:30"]
+      - days: [sun]
+        departures: ["06:30", "07:30", "08:30", "09:25", "10:15", "11:05", "11:55", "12:45", "13:35", "14:25",
+                     "15:15", "16:05", "16:55", "17:45", "18:35", "19:25"]
+        return_departures: ["07:30", "08:30", "09:30", "10:20", "11:10", "12:00", "12:50", "13:40", "14:30",
+                            "15:20", "16:10", "17:00", "17:50", "18:40", "19:30", "20:20"]
