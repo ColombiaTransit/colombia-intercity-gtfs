@@ -22,3 +22,13 @@ the fixes go into colombia-stops.
   Simijaca (CO002954), Tununguá (CO002955), Buenavista Boyacá (CO002956)
 - Colectivos del Café: Cartago office (Calle 10 #8-55) mapped to CO002548 "CARTAGO CENTRO" (photon POI); check
   the position. Chinchiná (CO002462) and Santa Rosa de Cabal (CO000814) are unchecked OSM points.
+
+## New stops from OSM / estimates, added 2026-12-05, positions not yet checked
+- Cootransmar: Marsella CO002957, Terminal de Marsella CO002958 (OSM bus_station)
+- Lusitania: Tona CO002959, La Corcova CO002960, El Carmen (Norte de Santander) CO002961 (OSM places);
+  offices Av. Quebradaseca CO002962 (approximate: Metrolínea station), Embajada Tona - Guarín CO002963 (GUESS),
+  Plaza de Mercado Central Barrancabermeja CO002964 (GUESS)
+- Batero: Quinchía CO002965
+- Cootransbel: Belén de Umbría CO002966, Mistrató CO002967, Guática CO002968, Santa Ana (Guática) CO002969,
+  La Isla CO002970, Remolinos (Viterbo) CO002971
+- Cootransbel: San Antonio (origin of 2 trips via Belén) not located - left out
