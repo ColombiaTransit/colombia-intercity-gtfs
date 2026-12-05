@@ -1,0 +1,106 @@
+# Nueva Flota Boyacá S.A. - Chiquinquirá (Boyacá) / Bogotá
+agency:
+  name: Nueva Flota Boyacá
+  url: https://nuevaflotaboyaca.com.co/
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: routes known, no timetable -> no feed is built.
+status: routes-only
+
+sources:
+  - https://nuevaflotaboyaca.com.co/nuestras-rutas ("Listado de Destinos", 19 routes; no times, no fares; JavaScript page, read from a screenshot by the user), checked 2026-12-05
+  - Terminal de Bogotá Salitre and Satélite Norte route search (colombia-operators raw/departures) - destinations only, no times
+  - Terminal de Chiquinquirá - only "Bogotá - Chiquinquirá", no times
+
+notes: |
+  Only the places named in the route names are listed as stops; intermediate stops are not known.
+  Destinations sold at the Bogotá terminals: Salitre - Barbosa, Boavita, Chiquinquirá, Garavito, Muzo, Pauna,
+  Paunita, Puente Nacional, Saboyá, Susa, Tinjacá; Satélite Norte - Barbosa, Buenavista, Chiquinquirá, Los Alpes,
+  Otanche, Pauna, Puente Nacional, Saboyá, Simijaca, Susa, Vélez.
+  Site pairs merged: "Bogotá - Chiquinquirá" / "Chiquinquirá - Bogotá" (bidirectional), "Bogotá - El Mango" /
+  "Bogotá - Muzo El Mango", "Bogotá - La Punta" / "Bogotá - Otanche La Punta".
+  NOT RESOLVED: El Mango (beyond Muzo) and La Punta (beyond Otanche) are not in OSM or colombia-stops; those
+  routes end at Muzo / Otanche for now (see docs/stops-todo.md).
+  Bogotá is assumed to be Terminal Salitre, with a stop at Terminal Satélite Norte (sold at both).
+
+routes:
+  - id: bogota-barbosa
+    long_name: Bogotá - Puente Nacional - Barbosa
+    bidirectional: true
+    stops: [CO002035, CO002034, CO002953, CO001573]   # Salitre, Satélite Norte, Puente Nacional, Barbosa
+
+  - id: bogota-velez
+    long_name: Bogotá - Vélez
+    bidirectional: true
+    stops: [CO002035, CO002034, CO001790]   # Salitre, Satélite Norte, Terminal de Vélez
+
+  - id: bogota-otanche-la-punta
+    long_name: Bogotá - Otanche - La Punta
+    bidirectional: true
+    stops: [CO002035, CO002034, CO000405]   # Salitre, Satélite Norte, Otanche (+ La Punta, unresolved)
+
+  - id: bogota-muzo-el-mango
+    long_name: Bogotá - Muzo - El Mango
+    bidirectional: true
+    stops: [CO002035, CO002034, CO000402]   # Salitre, Satélite Norte, Muzo (+ El Mango, unresolved)
+
+  - id: bogota-muzo
+    long_name: Bogotá - Muzo
+    bidirectional: true
+    stops: [CO002035, CO002034, CO000402]   # Salitre, Satélite Norte, Muzo
+
+  - id: bogota-otanche
+    long_name: Bogotá - Otanche
+    bidirectional: true
+    stops: [CO002035, CO002034, CO000405]   # Salitre, Satélite Norte, Otanche
+
+  - id: bogota-chiquinquira
+    long_name: Bogotá - Chiquinquirá
+    bidirectional: true
+    stops: [CO002035, CO002034, CO002159]   # Salitre, Satélite Norte, Terminal de Chiquinquirá
+
+  - id: chiquinquira-simijaca-bogota
+    long_name: Chiquinquirá - Simijaca - Bogotá
+    bidirectional: true
+    stops: [CO002159, CO002954, CO002034, CO002035]   # Chiquinquirá, Simijaca, Satélite Norte, Salitre
+
+  - id: simijaca-bogota
+    long_name: Simijaca - Bogotá
+    bidirectional: true
+    stops: [CO002954, CO002034, CO002035]   # Simijaca, Satélite Norte, Salitre
+
+  - id: bogota-chiquinquira-tunja
+    long_name: Bogotá - Chiquinquirá - Tunja
+    bidirectional: true
+    stops: [CO002035, CO002034, CO002159, CO002297]   # Salitre, Satélite Norte, Chiquinquirá, Terminal de Tunja
+
+  - id: chiquinquira-tunja
+    long_name: Chiquinquirá - Tunja
+    bidirectional: true
+    stops: [CO002159, CO002297]   # Chiquinquirá, Tunja
+
+  - id: chiquinquira-albania
+    long_name: Chiquinquirá - Albania
+    bidirectional: true
+    stops: [CO002159, CO000114]   # Chiquinquirá, Albania (Santander)
+
+  - id: chiquinquira-otanche
+    long_name: Chiquinquirá - Otanche
+    bidirectional: true
+    stops: [CO002159, CO000405]   # Chiquinquirá, Otanche
+
+  - id: chiquinquira-muzo
+    long_name: Chiquinquirá - Muzo
+    bidirectional: true
+    stops: [CO002159, CO000402]   # Chiquinquirá, Muzo
+
+  - id: chiquinquira-tunungua
+    long_name: Chiquinquirá - Tununguá
+    bidirectional: true
+    stops: [CO002159, CO002955]   # Chiquinquirá, Tununguá
+
+  - id: chiquinquira-buenavista-briceno
+    long_name: Chiquinquirá - Simijaca - Buenavista - Briceño
+    bidirectional: true
+    stops: [CO002159, CO002954, CO002956, CO000383]   # Chiquinquirá, Simijaca, Buenavista (Boyacá), Briceño (Boyacá)
