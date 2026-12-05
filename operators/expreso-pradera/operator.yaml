@@ -1,0 +1,60 @@
+# Expreso Pradera - Pradera (Valle del Cauca)
+agency:
+  name: Expreso Pradera
+  url: https://expresopradera.com/
+  phone: "+57 318 294 1922"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://expresopradera.com/servicios/ (routes with first and last departure per direction), checked 2026-12-05
+  - Terminal de Cali información al viajero (raw/departures/CO001591.csv in colombia-operators) - Pradera via Recta Palmira every 7 min 04:08-22:00, $5,000, 1 h 20; Palmira every 5 min 05:30-22:00, $3,200, 40 min
+
+notes: |
+  Same approach as Sultana del Valle: operating window from the site, interval from the Cali terminal table.
+  Pradera - Cali via Palmira (Versalles): from Pradera 04:00-20:30, from Cali 05:30-22:00, every 7 min (terminal).
+  The terminal's Palmira line (every 5 min) is taken to be the same buses and not modelled separately.
+  Palmira - Florida via Pradera: 05:00-20:30 both ways; no interval anywhere, every 30 min assumed.
+  Every day; holidays not modelled. Run times from GraphHopper.
+  Fares (terminal): Cali - Pradera $5,000, Cali - Palmira $3,200.
+
+fares:
+  currency: COP
+  products:
+    - {id: p3200, name: Pasaje Cali - Palmira, amount: 3200}
+    - {id: p5000, name: Pasaje Cali - Pradera, amount: 5000}
+  legs:
+    - {from: CO001591, to: CO001272, product: p3200}   # Cali - Palmira
+    - {from: CO001591, to: CO001212, product: p5000}   # Cali - Pradera
+
+routes:
+  - id: cali-pradera
+    long_name: Cali - Palmira - Pradera
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001272   # Palmira
+      - CO001212   # Pradera
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        exact_times: false
+        frequency: {start: "05:30", end: "22:00", headway_min: 7}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        exact_times: false
+        frequency: {start: "04:00", end: "20:30", headway_min: 7}
+
+  - id: palmira-florida
+    long_name: Palmira - Pradera - Florida
+    stops:
+      - CO001272   # Palmira
+      - CO001212   # Pradera
+      - CO002888   # Florida
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "05:00", end: "20:30", headway_min: 30}
