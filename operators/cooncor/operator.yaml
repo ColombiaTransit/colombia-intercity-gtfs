@@ -1,0 +1,22 @@
+# Cooncor - vans Medellín - Concordia (Antioquia)
+agency:
+  name: Cooncor
+  url: https://www.facebook.com/hashtag/cooncor   # no website; hashtag from the flyer
+  phone: "+57 320 727 8418"
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: no departure times -> no feed is built.
+status: routes-only
+
+sources:
+  - Flyer "En Concordia - Cooncor ágil y seguro" (screenshot from the user, 2026-12-05): route Medellín - Concordia, offices Medellín Terminal del Sur taquilla 40 and Concordia parque principal, "horarios de atención" every day 05:00-18:00
+
+notes: |
+  Vans (Nissan Urvan). The flyer gives office hours (every day 05:00-18:00), not departure times.
+  Phones: Concordia 320 727 8417, Medellín 320 727 8418 / 604 362 9407.
+
+routes:
+  - id: medellin-concordia
+    long_name: Medellín - Concordia
+    stops: [CO001432, CO002505]   # Terminal del Sur (taquilla 40), Concordia (parque principal)
