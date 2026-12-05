@@ -16,3 +16,7 @@ the fixes go into colombia-stops.
 - Autofusa: Banqueo (destination id 506) - unknown place, no online departures
 - Yameya: Río Cerón - listed by the Medellín terminal between La Cabaña and Don Matías; probably at or
   near Riogrande, left out (decided 2026-12-02)
+- Nueva Flota Boyacá: El Mango (route "Bogotá - Muzo El Mango", beyond Muzo) and La Punta (route
+  "Bogotá - Otanche La Punta", beyond Otanche) - not in OSM or colombia-stops; routes end at Muzo / Otanche
+- Nueva Flota Boyacá: new places from OSM not yet checked by hand - Puente Nacional (CO002953),
+  Simijaca (CO002954), Tununguá (CO002955), Buenavista Boyacá (CO002956)
