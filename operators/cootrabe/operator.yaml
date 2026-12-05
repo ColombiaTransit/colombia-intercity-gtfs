@@ -1,0 +1,29 @@
+# Cootrabe - Cooperativa de Transportadores de Abejorral (Antioquia)
+agency:
+  name: Cootrabe
+  url: https://terminalesmedellin.com/rutas-de-transportes/cootrabe/
+  phone: "+57 320 634 5910"
+  email: cootrabe1509@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - Flyer "Horarios de salidas Cootrabe" (posted August 2026 on the Abejorral municipal Facebook page; screenshot from the user 2026-12-05)
+  - https://terminalesmedellin.com/rutas-de-transportes/cootrabe/ (Terminal del Sur, taquilla 14; Abejorral 05:30 and 15:30 - older, not used), checked 2026-12-05
+
+notes: |
+  No website of its own; agency url is the Terminales Medellín page. Times from the August 2026 flyer:
+  Abejorral - Medellín 07:30, 09:30; Medellín - Abejorral 13:00, 14:30. The terminal page still lists 05:30
+  and 15:30. No day restrictions on the flyer: every day. Intermediate stops not known. Run times from GraphHopper.
+
+routes:
+  - id: abejorral-medellin
+    long_name: Abejorral - Medellín
+    stops: [CO000004, CO001432]   # Abejorral, Terminal del Sur
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:30", "09:30"]
+        return_departures: ["13:00", "14:30"]
