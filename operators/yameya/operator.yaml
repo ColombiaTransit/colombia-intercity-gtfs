@@ -26,7 +26,7 @@ notes: |
   (colombia-stops CO002823-CO002833, CO000094), not exact stopping places.
 
 # Fares in COP incl. taxes, as published (not exported to GTFS yet).
-fares:
+fares_info:   # informational (not exported); exported fares use the `fares` section (Fares v2)
   yarumal_to:  {Medellín: 32000, Hatillo: 28000, Matazano: 27000, Don Matías: 25000, Riogrande: 23000,
                 La Cabaña: 21000, Hoyo Rico: 19000, Santa Rosa de Osos: 17000, Roble: 16000,
                 Vallecitos: 15000, Chaquiro: 14000, Piedra: 13000, Llanos: 10000, Teresita: 6000, Manicomio: 6000}

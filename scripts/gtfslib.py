@@ -143,6 +143,8 @@ def validate(cfg, stops):
                 if not isinstance(f.get("headway_min"), int) or f["headway_min"] <= 0:
                     e.append(f"{sw}: frequency.headway_min must be a positive integer")
     f = cfg.get("fares")
+    if f and not f.get("legs"):
+        e.append("fares: needs legs (Fares v2); informational fare tables go under fares_info")
     if f:
         nets = {n["id"] for n in f.get("networks", [])}
         prods = {p["id"] for p in f.get("products", [])}

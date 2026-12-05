@@ -95,7 +95,7 @@ def fare_tables(cfg, stops, route_networks):
     leg, fare media (default cash), products and leg rules (by first and last stop of a leg, both directions
     unless `both: false`)."""
     f = cfg.get("fares")
-    if not f:
+    if not f or not f.get("legs"):
         return {}
     media = f.get("media") or [{"id": "efectivo", "name": "Efectivo", "type": 0}]
     cur = f.get("currency", "COP")
