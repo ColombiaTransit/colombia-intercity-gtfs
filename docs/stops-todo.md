@@ -57,3 +57,6 @@ Routes-only:
 - Autolujo: Palestina CO000762, Irra CO000777, Supía CO000784 (osm)
 - Comultrasim: Terminal de Chiquinquirá CO002159 (legacy), San Miguel de Sema CO000590 (osm), Susa CO002972 (osm, new)
 - Cooncor: Concordia CO002505 (osm; parque principal)
+- Cootralíbano (new from OSM): Villahermosa CO002973, Convenio CO002974, Padilla CO002975, La Sierra CO002976;
+  existing unchecked: Líbano CO001013 (osm; office Calle 8 No 8-85), Lérida CO001178 (osm), Venadillo CO001177 (osm);
+  not located: Cruce Armero, Palobayo

@@ -1,0 +1,61 @@
+# Cootralíbano Ltda. - Líbano (Tolima)
+agency:
+  name: Cootralíbano
+  url: https://www.facebook.com/cootralibano.ltda
+  phone: "+57 324 906 8526"
+  email: cootralibano8@yahoo.es
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://www.facebook.com/cootralibano.ltda - "Horarios de salida Líbano - Ibagué / Ibagué - Líbano" (card for Monday 18 August 2025), "Líbano - Villahermosa" card, fare list from 25 December 2022 (screenshots from the user 2026-12-05)
+
+notes: |
+  No website; agency url is the Facebook page. Office: Calle 8 No 8-85 Barrio Los Pinos, Líbano.
+  Líbano - Ibagué: from Líbano 05:00-10:00 every 30 min, 10:00-18:00 every 20 min; from Ibagué 04:30-14:00
+  every 30 min, 14:00-19:40 every 20 min ("según disponibilidad de vehículos"). The card is for Monday
+  18 August 2025, which was a public holiday (Asunción); used for every day as the only source.
+  Stops from the fare list (2022): Convenio, Cruce Armero, Lérida, La Sierra, Venadillo, Palobayo, Alvarado;
+  Padilla only on the Ibagué - Líbano list. Cruce Armero and Palobayo not modelled (not located).
+  Fares (December 2022, outdated) not modelled; other fares from Líbano: Murillo, Guayabal, San Felipe,
+  Mariquita, Honda (no times).
+  Líbano - Villahermosa: 06:00 09:00 11:00 13:00 16:00 17:00 18:00; assumed to be departures from Líbano.
+  Headway-based (frequencies.txt) for Líbano - Ibagué. Run times from GraphHopper.
+
+routes:
+  - id: libano-ibague
+    long_name: Líbano - Lérida - Venadillo - Alvarado - Ibagué
+    stops:
+      - CO001013   # Líbano
+      - CO002974   # Convenio
+      - CO002975   # Padilla
+      - CO001178   # Lérida
+      - CO002976   # La Sierra
+      - CO001177   # Venadillo
+      - CO001365   # Terminal de Alvarado
+      - CO002028   # Terminal de Ibagué
+    run_times: [0, null, null, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        exact_times: false
+        frequency:
+          - {start: "05:00", end: "10:00", headway_min: 30}
+          - {start: "10:00", end: "18:00", headway_min: 20}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        exact_times: false
+        frequency:
+          - {start: "04:30", end: "14:00", headway_min: 30}
+          - {start: "14:00", end: "19:40", headway_min: 20}
+
+  - id: libano-villahermosa
+    long_name: Líbano - Villahermosa
+    stops: [CO001013, CO002973]   # Líbano, Villahermosa
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "09:00", "11:00", "13:00", "16:00", "17:00", "18:00"]
