@@ -1,0 +1,49 @@
+# Cootransmar - Cooperativa de Transportadores de Marsella (Risaralda)
+agency:
+  name: Cootransmar
+  url: https://www.facebook.com/hashtag/cootransmar
+  phone: "+57 314 885 3051"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - Facebook page "Marsella Se Lo Merece", post of 2025-10-21 "Horarios de las rutas de Cootransmar" (screenshot from the user, 2026-12-05)
+  - Terminal de Manizales and Terminal de Pereira list Cootransmarsella with destination Marsella (no times)
+
+notes: |
+  No website of its own; agency url is the #Cootransmar hashtag on Facebook (the source post).
+  The post gives no day restrictions: all departures are assumed to run every day; holidays not modelled.
+  Marsella - Pereira: every 15 minutes, from Marsella 04:00-19:00, from Pereira 05:30-20:45 (headway-based,
+  frequencies.txt, exact_times=0).
+  Marsella - Manizales: fixed departures. Intermediate stops not known. Run times from GraphHopper.
+  Marsella = Terminal de Marsella (OSM bus_station; position not yet checked).
+
+routes:
+  - id: marsella-manizales
+    long_name: Marsella - Manizales
+    stops:
+      - CO002958   # Terminal de Marsella
+      - CO001587   # Terminal de Manizales
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "08:30", "12:00", "15:00"]
+        return_departures: ["08:00", "10:30", "14:00", "17:00"]
+
+  - id: marsella-pereira
+    long_name: Marsella - Pereira
+    stops:
+      - CO002958   # Terminal de Marsella
+      - CO002098   # Terminal de Pereira
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        exact_times: false
+        frequency: {start: "04:00", end: "19:00", headway_min: 15}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        exact_times: false
+        frequency: {start: "05:30", end: "20:45", headway_min: 15}
