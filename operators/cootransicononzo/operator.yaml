@@ -1,0 +1,22 @@
+# Cootransicononzo - Cooperativa de Transportadores de Icononzo (Tolima)
+agency:
+  name: Cootransicononzo
+  url: https://www.facebook.com/search/top?q=cootransicononzo
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: the only timetable is a 2020 COVID reopening notice -> too old, no feed built.
+status: routes-only
+
+sources:
+  - Comunicado "Reapertura del servicio intermunicipal Icononzo - Melgar - Icononzo" from Saturday 5 September 2020 (screenshot from the user 2026-12-07)
+
+notes: |
+  No website; agency url is a Facebook search. 2020 notice (COVID, 50% capacity): first departure Icononzo 05:00,
+  Melgar 06:30; last Icononzo 19:00, Melgar 20:30; in between at most every 40 minutes depending on demand;
+  fare Icononzo - Melgar $12,000 during the emergency. Not used for a timetable because it is from 2020.
+
+routes:
+  - id: icononzo-melgar
+    long_name: Icononzo - Melgar
+    stops: [CO002781, CO002095]   # Icononzo, Terminal de Melgar
