@@ -1,0 +1,42 @@
+# Cootransvilla Ltda. - La Mesa / Soacha (Cundinamarca) and Chiquinquirá
+agency:
+  name: Cootransvilla
+  url: https://cootransvilla.com/
+  phone: "+57 310 767 2540"
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: places named on the site, one operating window for everything, no departures -> no feed.
+status: routes-only
+
+sources:
+  - https://cootransvilla.com/ (route list, destinations, "todos los días 4:20 a.m. - 8:00 p.m."), checked 2026-12-07
+
+notes: |
+  Site route line: La Mesa - Soacha Portal San Mateo - El Colegio - Apulo - Naranjalito - Anapoima - Anolaima -
+  Tena - San Antonio - San Javier - San Joaquín - Quípile. Destinations: Portal San Mateo Soacha and Terminal La Mesa
+  with stops in Anapoima, Apulo, Mesitas, Quípile and Anolaima; Simijaca, Chiquinquirá, Susa and San Miguel de Sema.
+  Hours: every day 04:20-20:00 (no per-route times). Despachos La Mesa (310 767 2540) and Soacha Portal San Mateo
+  (322 253 7464).
+  Routes below are an interpretation (star from La Mesa, Chiquinquirá lines); Tena, San Antonio, San Javier,
+  San Joaquín, Quípile and Naranjalito not modelled (not in colombia-stops).
+
+routes:
+  - id: soacha-la-mesa
+    long_name: Soacha (Portal San Mateo) - La Mesa
+    stops: [CO002306, CO001968]   # Soacha, Terminal de La Mesa
+  - id: la-mesa-mesitas
+    long_name: La Mesa - Mesitas del Colegio
+    stops: [CO001968, CO002096]   # La Mesa, Terminal de Mesitas
+  - id: la-mesa-apulo
+    long_name: La Mesa - Anapoima - Apulo
+    stops: [CO001968, CO001292, CO001744]   # La Mesa, Anapoima, Apulo
+  - id: la-mesa-anolaima
+    long_name: La Mesa - Anolaima
+    stops: [CO001968, CO001370]   # La Mesa, Anolaima
+  - id: chiquinquira-simijaca
+    long_name: Chiquinquirá - Simijaca - Susa
+    stops: [CO002159, CO002954, CO002972]   # Chiquinquirá, Simijaca, Susa
+  - id: chiquinquira-san-miguel-de-sema
+    long_name: Chiquinquirá - San Miguel de Sema
+    stops: [CO002159, CO000590]   # Chiquinquirá, San Miguel de Sema
