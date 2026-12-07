@@ -66,3 +66,7 @@ Routes-only:
 - Cootransandina: Terminal de Andes CO001302 (legacy)
 - Cootransariari: Terminal de Granada CO002090 (legacy), Lejanías CO002041 (legacy), Mesetas CO002053 (legacy),
   Vista Hermosa CO002046 (redbus), Acacías CO001293 (legacy), Puerto Lleras CO002129 (photon)
+- Coovictoria (new from OSM): La Victoria (Valle) CO002980, Coovictoria La Victoria CO002981, Coovictoria Cartago CO002982
+- Cootranszipa / Cootransvilla (routes-only): Gachancipá CO000864, Cogua CO000844, Tocancipá CO000857 (osm; terminal
+  records without coordinates), Soacha CO002306 (legacy), La Mesa CO001968 (legacy), Anapoima CO001292, Anolaima CO001370,
+  Apulo CO001744 (legacy); Capellanía (Cajicá) not in colombia-stops
