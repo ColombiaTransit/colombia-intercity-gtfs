@@ -1,0 +1,57 @@
+# Cootranscaguán Ltda. - San Vicente del Caguán (Caquetá)
+agency:
+  name: Cootranscaguán
+  url: https://www.facebook.com/people/Cootranscagu%C3%A1n-Ltda/
+  phone: "+57 320 445 2666"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - Facebook Cootranscaguán Ltda - cards "Horarios de salida ruta San Vicente del Caguán - Neiva", "... - La Macarena, Meta", "¡Nueva ruta! San Vicente del Caguán - La Macarena - Puerto Cachicamo", "Nueva ruta veredal San Vicente del Caguán - El Rubí (a partir del 26 de agosto de 2026)" (screenshots from the user 2026-12-07)
+
+notes: |
+  No website; agency url is the Facebook page. Taquilla San Vicente del Caguán: Tv 4 #6-41, Barrio Puerto Redondo.
+  Camionetas (pick-ups).
+  San Vicente - Neiva: "salidas diarias" 04:00 05:30 07:30 09:30 11:30 13:00 from San Vicente (return not given).
+  San Vicente - La Macarena: 07:00 08:00 09:30 12:30 from San Vicente (days not given: every day).
+  La Macarena - Puerto Cachicamo: Sun/Tue/Thu leaves La Macarena 14:00 (after the 07:00 from San Vicente);
+  Mon/Wed/Fri leaves Puerto Cachicamo 07:00, La Macarena 12:00 to San Vicente.
+  Not modelled: ruta veredal San Vicente - El Rubí (from 2026-08-26; 14:00 out, 06:00 back via Puerto Lozada,
+  Marimbas 1 and 2, La Victoria, Rubictoria) - veredas not located.
+  Run times from GraphHopper (dirt roads: likely too short).
+
+routes:
+  - id: san-vicente-neiva
+    long_name: San Vicente del Caguán - Neiva
+    stops: [CO002979, CO002097]   # taquilla San Vicente, Terminal de Neiva
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:00", "05:30", "07:30", "09:30", "11:30", "13:00"]
+
+  - id: san-vicente-la-macarena
+    long_name: San Vicente del Caguán - La Macarena
+    stops: [CO002979, CO002977]   # taquilla San Vicente, La Macarena
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["07:00", "08:00", "09:30", "12:30"]
+      - days: [mon, wed, fri]
+        direction: return
+        departures: ["12:00"]
+
+  - id: la-macarena-puerto-cachicamo
+    long_name: La Macarena - Puerto Cachicamo
+    stops: [CO002977, CO002978]   # La Macarena, Puerto Cachicamo
+    run_times: [0, null]
+    service:
+      - days: [sun, tue, thu]
+        direction: outbound
+        departures: ["14:00"]
+      - days: [mon, wed, fri]
+        direction: return
+        departures: ["07:00"]
