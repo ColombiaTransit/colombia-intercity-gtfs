@@ -60,3 +60,9 @@ Routes-only:
 - Cootralíbano (new from OSM): Villahermosa CO002973, Convenio CO002974, Padilla CO002975, La Sierra CO002976;
   existing unchecked: Líbano CO001013 (osm; office Calle 8 No 8-85), Lérida CO001178 (osm), Venadillo CO001177 (osm);
   not located: Cruce Armero, Palobayo
+- Cootranscaguán: taquilla San Vicente del Caguán CO002979 (APPROXIMATE: town OSM node; real address Tv 4 #6-41,
+  Barrio Puerto Redondo), La Macarena CO002977 (osm), Puerto Cachicamo CO002978 (osm), Terminal de Neiva CO002097 (legacy);
+  not located: El Rubí ruta veredal (Puerto Lozada, Marimbas 1/2, La Victoria, Rubictoria, El Rubí)
+- Cootransandina: Terminal de Andes CO001302 (legacy)
+- Cootransariari: Terminal de Granada CO002090 (legacy), Lejanías CO002041 (legacy), Mesetas CO002053 (legacy),
+  Vista Hermosa CO002046 (redbus), Acacías CO001293 (legacy), Puerto Lleras CO002129 (photon)
