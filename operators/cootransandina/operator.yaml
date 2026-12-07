@@ -10,10 +10,14 @@ status: timetable
 
 sources:
   - Timetable image "Cootransandina - Andes - Medellín / Medellín - Andes" (camionetas), from a business-directory gallery (file name …/comercios/transportes-cootransandina/galeria/1791469499059-….webp = uploaded 2026-10-08); screenshot from the user 2026-12-07
+  - Older card "Horario de transporte" (2025, Suroeste a la mano), screenshot from the user 2026-12-07: only the
+    direct trips "vía Barroso"; line 604 444 4872
 
 notes: |
   No website; agency url is a Facebook search (no page known). Phone 847 0000 from the logo.
   Image is undated; the upload timestamp in the file name is 2026-10-08.
+  2025 card (direct vía Barroso): Andes 04:10 05:30 06:20 17:30 18:30; Medellín 05:30 06:45 07:20 16:45 17:40
+  18:30 - matches the newer list except Medellín 05:30 (newer: 05:20). The newer (2026) list is used.
   All departures are camionetas. No day restrictions given: every day; holidays not modelled.
   Medellín terminal not named; Terminal del Sur (Andes is in the south-west; terminal data lists Cootransandina
   at Terminal del Sur). Andes = Terminal de Andes record. Run times from GraphHopper.
