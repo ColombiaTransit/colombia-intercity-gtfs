@@ -1,0 +1,32 @@
+# Cootranszipa - Zipaquirá (Cundinamarca)
+agency:
+  name: Cootranszipa
+  url: https://www.instagram.com/cootranszipa/
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: route list without times -> no feed is built.
+status: routes-only
+
+sources:
+  - https://www.instagram.com/cootranszipa/ - posts "Rutas intermunicipales" and "Rutas urbanas Zipaquirá" (screenshots from the user 2026-12-07)
+
+notes: |
+  Intermunicipal routes, all "viceversa": Gachancipá - Bogotá, Cogua - Zipaquirá, Zipaquirá - Sopó,
+  Zipaquirá - Nemocón, Zipaquirá - Cajicá, Zipaquirá - Gachancipá, Capellanía Cajicá - Bogotá,
+  Tocancipá - Bogotá, Soacha - Bogotá. No times.
+  Bogotá end assumed Terminal Satélite Norte for the northern routes (terminal data lists Cootranszipa there),
+  Terminal del Sur for Soacha. Capellanía (vereda of Cajicá) mapped to Cajicá.
+  Urban routes in Zipaquirá (San Rafael, San Carlos, Santa Isabel, Barandillas, Circular, Catedral de Sal) and
+  taxis not modelled.
+
+routes:
+  - {id: gachancipa-bogota, long_name: Gachancipá - Bogotá, stops: [CO000864, CO002034]}
+  - {id: cogua-zipaquira, long_name: Cogua - Zipaquirá, stops: [CO000844, CO002379]}
+  - {id: zipaquira-sopo, long_name: Zipaquirá - Sopó, stops: [CO002379, CO002261]}
+  - {id: zipaquira-nemocon, long_name: Zipaquirá - Nemocón, stops: [CO002379, CO002111]}
+  - {id: zipaquira-cajica, long_name: Zipaquirá - Cajicá, stops: [CO002379, CO001714]}
+  - {id: zipaquira-gachancipa, long_name: Zipaquirá - Gachancipá, stops: [CO002379, CO000864]}
+  - {id: capellania-bogota, long_name: Capellanía (Cajicá) - Bogotá, stops: [CO000733, CO002034]}
+  - {id: tocancipa-bogota, long_name: Tocancipá - Bogotá, stops: [CO000857, CO002034]}
+  - {id: soacha-bogota, long_name: Soacha - Bogotá, stops: [CO002306, CO002033]}
