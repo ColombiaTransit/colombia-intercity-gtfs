@@ -1,0 +1,92 @@
+# Cootransariari - Cooperativa de Transportadores del Ariari (Granada, Meta)
+agency:
+  name: Cootransariari
+  url: https://edisons4.wixsite.com/cootransariari
+  phone: "+57 608 658 1045"
+  email: cooperativa.cootransariari@gmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://edisons4.wixsite.com/cootransariari/servicios (route table with schedule or interval; site ©2020, may be outdated), checked 2026-12-07
+  - Terminal de Villavicencio "Tarifas generales 2024" image (colombia-operators raw) - fares from Villavicencio
+
+notes: |
+  Site table (service "Corriente"): Granada - Lejanías and Granada - Mesetas 04:30-19:00 every 30 min;
+  Granada - Vista Hermosa 05:00-19:00 every 30 min; Granada - Piñalito 06:00-18:00 hourly;
+  Granada - Trocha 9 06:00 12:00 16:00; Granada - Trocha 11 07:00 11:00 15:00;
+  Villavicencio - Puerto Lleras 06:00-18:00 every 2 hours; Villavicencio - Vista Hermosa 06:00 09:00 12:00 15:00.
+  Times are taken as departures from the first-named town. Interval routes are assumed to run the same window
+  back (as for Tucurá); fixed departures outbound only. Every day; holidays not modelled.
+  Not modelled: Piñalito, Trocha 9 and Trocha 11 (rural, not located).
+  Villavicencio routes via Acacías, Guamal, San Martín, Granada (fare list). Taquillas: Granada (Calle 17 #15-17),
+  Villavicencio terminal. Run times from GraphHopper.
+
+fares:
+  currency: COP
+  products:
+    - {id: p12000, name: Villavicencio - Acacías, amount: 12000}
+    - {id: p18000, name: Villavicencio - Guamal, amount: 18000}
+    - {id: p22000, name: Villavicencio - San Martín, amount: 22000}
+    - {id: p24000, name: Villavicencio - Granada, amount: 24000}
+    - {id: p37000, name: Villavicencio - Puerto Lleras, amount: 37000}
+    - {id: p39000, name: Villavicencio - Vista Hermosa, amount: 39000}
+  legs:
+    - {from: CO002091, to: CO001293, product: p12000}
+    - {from: CO002091, to: CO002084, product: p18000}
+    - {from: CO002091, to: CO001631, product: p22000}
+    - {from: CO002091, to: CO002090, product: p24000}
+    - {from: CO002091, to: CO002129, product: p37000}
+    - {from: CO002091, to: CO002046, product: p39000}
+
+routes:
+  - id: granada-lejanias
+    long_name: Granada - Lejanías
+    stops: [CO002090, CO002041]   # Terminal de Granada, Terminal de Lejanías
+    run_times: [0, null]
+    service:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], direction: both, frequency: {start: "04:30", end: "19:00", headway_min: 30}}
+
+  - id: granada-mesetas
+    long_name: Granada - Mesetas
+    stops: [CO002090, CO002053]   # Terminal de Granada, Terminal de Mesetas
+    run_times: [0, null]
+    service:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], direction: both, frequency: {start: "04:30", end: "19:00", headway_min: 30}}
+
+  - id: granada-vista-hermosa
+    long_name: Granada - Vista Hermosa
+    stops: [CO002090, CO002046]   # Terminal de Granada, Terminal de Vista Hermosa
+    run_times: [0, null]
+    service:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], direction: both, frequency: {start: "05:00", end: "19:00", headway_min: 30}}
+
+  - id: villavicencio-puerto-lleras
+    long_name: Villavicencio - Granada - Puerto Lleras
+    stops:
+      - CO002091   # Terminal de Villavicencio
+      - CO001293   # Terminal de Acacías
+      - CO002084   # Terminal de Guamal
+      - CO001631   # Terminal de San Martín
+      - CO002090   # Terminal de Granada
+      - CO002129   # Terminal de Puerto Lleras
+    run_times: [0, null, null, null, null, null]
+    service:
+      - {days: [mon, tue, wed, thu, fri, sat, sun], direction: both, frequency: {start: "06:00", end: "18:00", headway_min: 120}}
+
+  - id: villavicencio-vista-hermosa
+    long_name: Villavicencio - Granada - Vista Hermosa
+    stops:
+      - CO002091   # Terminal de Villavicencio
+      - CO001293   # Terminal de Acacías
+      - CO002084   # Terminal de Guamal
+      - CO001631   # Terminal de San Martín
+      - CO002090   # Terminal de Granada
+      - CO002046   # Terminal de Vista Hermosa
+    run_times: [0, null, null, null, null, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "09:00", "12:00", "15:00"]
