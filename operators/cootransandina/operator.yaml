@@ -1,0 +1,29 @@
+# Cootransandina - Cooperativa de Transportes de Andes (Antioquia)
+agency:
+  name: Cootransandina
+  url: https://www.facebook.com/search/top?q=cootransandina
+  phone: "+57 604 847 0000"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - Timetable image "Cootransandina - Andes - Medellín / Medellín - Andes" (camionetas), from a business-directory gallery (file name …/comercios/transportes-cootransandina/galeria/1791469499059-….webp = uploaded 2026-10-08); screenshot from the user 2026-12-07
+
+notes: |
+  No website; agency url is a Facebook search (no page known). Phone 847 0000 from the logo.
+  Image is undated; the upload timestamp in the file name is 2026-10-08.
+  All departures are camionetas. No day restrictions given: every day; holidays not modelled.
+  Medellín terminal not named; Terminal del Sur (Andes is in the south-west; terminal data lists Cootransandina
+  at Terminal del Sur). Andes = Terminal de Andes record. Run times from GraphHopper.
+
+routes:
+  - id: andes-medellin
+    long_name: Andes - Medellín
+    stops: [CO001302, CO001432]   # Terminal de Andes, Terminal del Sur
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:10", "05:30", "06:20", "09:20", "10:30", "12:30", "13:30", "14:30", "17:30", "18:30"]
+        return_departures: ["05:20", "06:45", "07:20", "09:05", "10:20", "13:20", "14:20", "16:45", "17:40", "18:30"]
