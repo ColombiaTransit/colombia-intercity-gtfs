@@ -70,3 +70,8 @@ Routes-only:
 - Cootranszipa / Cootransvilla (routes-only): Gachancipá CO000864, Cogua CO000844, Tocancipá CO000857 (osm; terminal
   records without coordinates), Soacha CO002306 (legacy), La Mesa CO001968 (legacy), Anapoima CO001292, Anolaima CO001370,
   Apulo CO001744 (legacy); Capellanía (Cajicá) not in colombia-stops
+- Atransec members (new from OSM): Pueblo Rico CO002983, Viterbo CO002984, Asia CO002985, La Marina CO002986,
+  Playa Rica CO002987; not located: Puerto Royal, Acapulco (Pereira - Viterbo road)
+- CHECK: Santa Cecilia CO002738 / CO002644 (verified) has the same coordinates as Pueblo Rico town (OSM node/6597947027,
+  5.22158,-76.03022); Santa Cecilia is a corregimiento further west - position probably wrong
+- Santuario CO001144 (osm), Terminal de Santuario CO001810 and Terminal de Cerritos CO002109 have no coordinates
