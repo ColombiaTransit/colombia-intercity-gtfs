@@ -1,0 +1,23 @@
+# Transportes Zapata - Viterbo (Caldas) / Pereira
+agency:
+  name: Transportes Zapata
+  url: https://atransec.com/transportes-zapata
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: fares per stop, no departures -> no feed is built.
+status: routes-only
+
+sources:
+  - https://atransec.com/transportes-zapata (fares per stop, no times), checked 2026-12-07
+
+notes: |
+  Fares from Pereira: Cerritos $4,000, La Virginia $4,000, Puerto Royal $9,000, Acapulco $11,000, Asia $13,000,
+  Viterbo $17,000; from Viterbo: Acapulco $7,000, La Virginia $12,000, Cerritos $14,000, Pereira $17,000.
+  Transportes Viterbo and Transportes Zapata publish the identical fare table.
+  Puerto Royal and Acapulco not located (left out). Despachos Viterbo and Terminal Pereira.
+
+routes:
+  - id: pereira-viterbo
+    long_name: Pereira - Cerritos - La Virginia - Asia - Viterbo
+    stops: [CO002098, CO002110, CO002011, CO002985, CO002984]

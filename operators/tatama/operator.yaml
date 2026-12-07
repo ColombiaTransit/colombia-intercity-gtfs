@@ -1,0 +1,46 @@
+# Transportes Tatamá S.A. - Santuario (Risaralda)
+agency:
+  name: Transportes Tatamá
+  url: https://atransec.com/transportes-tatama
+  phone: "+57 311 720 0643"
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: fare table with travel times, no departures -> no feed is built.
+status: routes-only
+
+sources:
+  - https://atransec.com/wp-content/uploads/2026/11/tarifas-precios-rutas-trasnporte-tatama-nov-2026.webp ("Relación de rutas y tarifas intermunicipal", from 20 November 2026), checked 2026-12-07
+
+notes: |
+  All routes "o viceversa". Fares and approximate travel times (Nov 2026):
+  La Virginia - Santuario $15,000 50 min; Pereira - Santuario $18,000 1 h 45; Cerritos - Santuario $16,000 1 h 15;
+  Pereira - Playa Rica $12,000 1 h 10; Pereira - Pueblo Rico $28,000 2 h 29; La Virginia - Pueblo Rico $24,000 1 h 35;
+  Cerritos - Pueblo Rico $25,000 1 h 58; Pueblo Rico - Apía $12,000 45 min; Pueblo Rico - La Marina $15,000 1 h;
+  Santuario - Pueblo Rico $20,000 1 h 05; La Virginia - Santa Cecilia $36,000 2 h 42; Pereira - Santa Cecilia
+  $41,000 3 h 22; Cerritos - Santa Cecilia $37,000 3 h.
+  Modelled as lines from Pereira via Cerritos and La Virginia. Offices: Santuario, La Virginia, Pereira,
+  Pueblo Rico, Santa Cecilia.
+
+routes:
+  - id: pereira-santuario
+    long_name: Pereira - Cerritos - La Virginia - Santuario
+    stops: [CO002098, CO002110, CO002011, CO001144]
+  - id: pereira-pueblo-rico
+    long_name: Pereira - Cerritos - La Virginia - Pueblo Rico
+    stops: [CO002098, CO002110, CO002011, CO002983]
+  - id: pereira-santa-cecilia
+    long_name: Pereira - Cerritos - La Virginia - Pueblo Rico - Santa Cecilia
+    stops: [CO002098, CO002110, CO002011, CO002983, CO002644]
+  - id: pereira-playa-rica
+    long_name: Pereira - Playa Rica
+    stops: [CO002098, CO002987]
+  - id: santuario-pueblo-rico
+    long_name: Santuario - Pueblo Rico
+    stops: [CO001144, CO002983]
+  - id: pueblo-rico-apia
+    long_name: Pueblo Rico - Apía
+    stops: [CO002983, CO001874]
+  - id: pueblo-rico-la-marina
+    long_name: Pueblo Rico - La Marina
+    stops: [CO002983, CO002986]
