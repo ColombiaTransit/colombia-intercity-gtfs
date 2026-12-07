@@ -1,0 +1,53 @@
+# Coovictoria - Cooperativa de Transportadores La Victoria (Valle del Cauca)
+agency:
+  name: Coovictoria
+  url: https://atransec.com/la-victoria-horarios/
+  phone: "+57 313 605 9937"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://atransec.com/la-victoria-horarios/ (departures from La Victoria to Cali, Tuluá, Cartago; page last modified 2025-09-11), checked 2026-12-07
+  - Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv) - Cali - La Victoria via Panorama hourly 06:30-18:30, $19,000, 2 h 30
+
+notes: |
+  Site page is hosted by Atransec (association); no own website. Times are departures from La Victoria
+  (Coovictoria office, OSM bus_station); returns to La Victoria only known from Cali (terminal data, hourly
+  06:30-18:30). Tuluá and Cartago routes are one-way. No day types: every day; holidays not modelled.
+  Cali terminal also lists Coovictoria to Versalles, La Unión, Obando, Toro (via Panorama / Recta Palmira),
+  not modelled. Run times from GraphHopper.
+
+routes:
+  - id: la-victoria-cali
+    long_name: La Victoria - Cali (vía Panorama)
+    stops: [CO002981, CO001591]   # Coovictoria La Victoria, Terminal de Cali
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00", "06:00", "07:00", "09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:30"]
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        frequency: {start: "06:30", end: "18:30", headway_min: 60}
+
+  - id: la-victoria-tulua
+    long_name: La Victoria - Tuluá
+    stops: [CO002981, CO001841]   # Coovictoria La Victoria, Terminal de Tuluá
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:40", "06:20", "07:00", "07:40", "08:20", "09:00", "09:40", "10:20", "11:00", "11:40",
+                     "12:20", "13:00", "13:40", "14:20", "15:00", "15:40", "16:30"]
+
+  - id: la-victoria-cartago
+    long_name: La Victoria - Cartago
+    stops: [CO002981, CO002982]   # Coovictoria La Victoria, Coovictoria Cartago
+    run_times: [0, null]
+    bidirectional: false
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:25", "06:25", "06:55", "07:25", "07:55", "08:25", "08:55", "09:25", "09:55", "10:25",
+                     "10:55", "11:25", "11:55", "12:25", "12:55", "13:25", "13:55", "14:25", "14:55", "15:25",
+                     "15:55", "16:25", "16:55", "17:25", "17:55", "18:30"]
