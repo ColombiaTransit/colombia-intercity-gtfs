@@ -1,0 +1,267 @@
+# Coodetrans Palmira (Palmira, Valle del Cauca)
+agency:
+  name: Coodetrans Palmira
+  url: https://www.coodetranspalmira.com/
+  phone: "+57 314 877 7958"
+  email: info@coodetranspalmira.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://www.coodetranspalmira.com/rutas.html (images per route with places and fares valid from 2026-01-01), checked 2026-12-24
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+
+notes: |
+  Times come from the table of the Cali terminal of 2024; it lists departures from Cali only. The same hours and interval
+  are assumed in the other direction. Destinations that lie on a longer line with the same interval are
+  taken to be the same buses. Headway-based (frequencies.txt): the interval is an estimate, not a timetable.
+  No day types in the source: every day, holidays not modelled. Run times from GraphHopper.
+  The routes and places come from the operator's fare sheets, the intervals from the terminal:
+  Cartago via Palmira every 15 min, Buga every 10 min until 16:45, Costa Rica every 10 min, El Cerrito via Rozo
+  every 15 min, Candelaria every 10 min (sheet: Cali - Candelaria - Palmira).
+  Terminal lines taken as part of these: Palmira, Amaime, Ginebra, Guacarí, Sonso, Zarzal, Rozo, Villagorgona, Cavasa,
+  Guanabanal, Bolo / Lauro, Tuluá.
+  Not modelled, no interval known: Cali - Palmira - Pradera, Cali - Palmira - Santa Elena, Palmira - Pradera - Florida,
+  Palmira - Rozo, and the rural routes Potrerillo, Tenerife and La Herradura.
+  La Uribe, Guanabanal and Bolo are on the fare sheets but have no stop yet.
+
+fares:
+  currency: COP
+  networks:
+    - {id: corredor, name: Corredor Cali - Palmira - Buga - Cartago}
+    - {id: candelaria, name: Cali - Candelaria - Palmira}
+    - {id: rozo, name: Cali - Rozo - El Cerrito}
+  products:
+    - {id: p3000, name: Pasaje, amount: 3000}
+    - {id: p4000, name: Pasaje, amount: 4000}
+    - {id: p4200, name: Pasaje, amount: 4200}
+    - {id: p4500, name: Pasaje, amount: 4500}
+    - {id: p4800, name: Pasaje, amount: 4800}
+    - {id: p5000, name: Pasaje, amount: 5000}
+    - {id: p5200, name: Pasaje, amount: 5200}
+    - {id: p5600, name: Pasaje, amount: 5600}
+    - {id: p5800, name: Pasaje, amount: 5800}
+    - {id: p6000, name: Pasaje, amount: 6000}
+    - {id: p6500, name: Pasaje, amount: 6500}
+    - {id: p6600, name: Pasaje, amount: 6600}
+    - {id: p7000, name: Pasaje, amount: 7000}
+    - {id: p7200, name: Pasaje, amount: 7200}
+    - {id: p7500, name: Pasaje, amount: 7500}
+    - {id: p7800, name: Pasaje, amount: 7800}
+    - {id: p8800, name: Pasaje, amount: 8800}
+    - {id: p9000, name: Pasaje, amount: 9000}
+    - {id: p9500, name: Pasaje, amount: 9500}
+    - {id: p9800, name: Pasaje, amount: 9800}
+    - {id: p10300, name: Pasaje, amount: 10300}
+    - {id: p10600, name: Pasaje, amount: 10600}
+    - {id: p10800, name: Pasaje, amount: 10800}
+    - {id: p11800, name: Pasaje, amount: 11800}
+    - {id: p12000, name: Pasaje, amount: 12000}
+    - {id: p13000, name: Pasaje, amount: 13000}
+    - {id: p14000, name: Pasaje, amount: 14000}
+    - {id: p14200, name: Pasaje, amount: 14200}
+    - {id: p15400, name: Pasaje, amount: 15400}
+    - {id: p15500, name: Pasaje, amount: 15500}
+    - {id: p16000, name: Pasaje, amount: 16000}
+    - {id: p17000, name: Pasaje, amount: 17000}
+    - {id: p18000, name: Pasaje, amount: 18000}
+    - {id: p18200, name: Pasaje, amount: 18200}
+    - {id: p18600, name: Pasaje, amount: 18600}
+    - {id: p20500, name: Pasaje, amount: 20500}
+    - {id: p20800, name: Pasaje, amount: 20800}
+    - {id: p21000, name: Pasaje, amount: 21000}
+    - {id: p21500, name: Pasaje, amount: 21500}
+    - {id: p21600, name: Pasaje, amount: 21600}
+    - {id: p22000, name: Pasaje, amount: 22000}
+    - {id: p23000, name: Pasaje, amount: 23000}
+    - {id: p24000, name: Pasaje, amount: 24000}
+    - {id: p25800, name: Pasaje, amount: 25800}
+    - {id: p26000, name: Pasaje, amount: 26000}
+    - {id: p27000, name: Pasaje, amount: 27000}
+    - {id: p28000, name: Pasaje, amount: 28000}
+    - {id: p29000, name: Pasaje, amount: 29000}
+    - {id: p30000, name: Pasaje, amount: 30000}
+    - {id: p30500, name: Pasaje, amount: 30500}
+    - {id: p33000, name: Pasaje, amount: 33000}
+    - {id: p34000, name: Pasaje, amount: 34000}
+    - {id: p36500, name: Pasaje, amount: 36500}
+    - {id: p36800, name: Pasaje, amount: 36800}
+    - {id: p37000, name: Pasaje, amount: 37000}
+    - {id: p39000, name: Pasaje, amount: 39000}
+    - {id: p41000, name: Pasaje, amount: 41000}
+    - {id: p43000, name: Pasaje, amount: 43000}
+    - {id: p46000, name: Pasaje, amount: 46000}
+  legs:
+    - {network: corredor, from: CO001591, to: CO001272, product: p7000}   # Terminal de Cali - Palmira
+    - {network: corredor, from: CO001591, to: CO002993, product: p9500}   # Terminal de Cali - Amaime
+    - {network: corredor, from: CO001591, to: CO002887, product: p10600}   # Terminal de Cali - El Cerrito
+    - {network: corredor, from: CO001591, to: CO002992, product: p14000, both: false}   # Terminal de Cali - Guacarí
+    - {network: corredor, from: CO001591, to: CO001794, product: p18600}   # Terminal de Cali - Terminal de Buga
+    - {network: corredor, from: CO001591, to: CO001841, product: p21600}   # Terminal de Cali - Terminal de Tuluá
+    - {network: corredor, from: CO001591, to: CO002994, product: p25800, both: false}   # Terminal de Cali - Andalucía
+    - {network: corredor, from: CO001591, to: CO000495, product: p27000, both: false}   # Terminal de Cali - Bugalagrande
+    - {network: corredor, from: CO001591, to: CO001244, product: p34000, both: false}   # Terminal de Cali - La Paila
+    - {network: corredor, from: CO001591, to: CO001277, product: p37000, both: false}   # Terminal de Cali - Zarzal
+    - {network: corredor, from: CO001591, to: CO002980, product: p39000, both: false}   # Terminal de Cali - La Victoria
+    - {network: corredor, from: CO001591, to: CO000523, product: p43000, both: false}   # Terminal de Cali - Obando
+    - {network: corredor, from: CO001591, to: CO001592, product: p46000}   # Terminal de Cali - Terminal de Cartago
+    - {network: corredor, from: CO001272, to: CO002993, product: p4000}   # Palmira - Amaime
+    - {network: corredor, from: CO001272, to: CO002887, product: p6000}   # Palmira - El Cerrito
+    - {network: corredor, from: CO001272, to: CO002992, product: p9000, both: false}   # Palmira - Guacarí
+    - {network: corredor, from: CO001272, to: CO001794, product: p12000}   # Palmira - Terminal de Buga
+    - {network: corredor, from: CO001272, to: CO001841, product: p17000, both: false}   # Palmira - Terminal de Tuluá
+    - {network: corredor, from: CO001272, to: CO002994, product: p20500, both: false}   # Palmira - Andalucía
+    - {network: corredor, from: CO001272, to: CO000495, product: p22000, both: false}   # Palmira - Bugalagrande
+    - {network: corredor, from: CO001272, to: CO001244, product: p28000, both: false}   # Palmira - La Paila
+    - {network: corredor, from: CO001272, to: CO001277, product: p30500, both: false}   # Palmira - Zarzal
+    - {network: corredor, from: CO001272, to: CO002980, product: p33000, both: false}   # Palmira - La Victoria
+    - {network: corredor, from: CO001272, to: CO000523, product: p36800, both: false}   # Palmira - Obando
+    - {network: corredor, from: CO001272, to: CO001592, product: p41000}   # Palmira - Terminal de Cartago
+    - {network: corredor, from: CO001794, to: CO001841, product: p6500, both: false}   # Terminal de Buga - Terminal de Tuluá
+    - {network: corredor, from: CO001794, to: CO002994, product: p9800, both: false}   # Terminal de Buga - Andalucía
+    - {network: corredor, from: CO001794, to: CO000495, product: p10800, both: false}   # Terminal de Buga - Bugalagrande
+    - {network: corredor, from: CO001794, to: CO001244, product: p18200, both: false}   # Terminal de Buga - La Paila
+    - {network: corredor, from: CO001794, to: CO001277, product: p20800, both: false}   # Terminal de Buga - Zarzal
+    - {network: corredor, from: CO001794, to: CO002980, product: p21500, both: false}   # Terminal de Buga - La Victoria
+    - {network: corredor, from: CO001794, to: CO000523, product: p24000, both: false}   # Terminal de Buga - Obando
+    - {network: corredor, from: CO001794, to: CO001592, product: p29000, both: false}   # Terminal de Buga - Terminal de Cartago
+    - {network: corredor, from: CO001841, to: CO002994, product: p4200, both: false}   # Terminal de Tuluá - Andalucía
+    - {network: corredor, from: CO001841, to: CO000495, product: p4800, both: false}   # Terminal de Tuluá - Bugalagrande
+    - {network: corredor, from: CO001841, to: CO001244, product: p10800, both: false}   # Terminal de Tuluá - La Paila
+    - {network: corredor, from: CO001841, to: CO001277, product: p12000, both: false}   # Terminal de Tuluá - Zarzal
+    - {network: corredor, from: CO001841, to: CO002980, product: p15500, both: false}   # Terminal de Tuluá - La Victoria
+    - {network: corredor, from: CO001841, to: CO000523, product: p21000, both: false}   # Terminal de Tuluá - Obando
+    - {network: corredor, from: CO001841, to: CO001592, product: p26000}   # Terminal de Tuluá - Terminal de Cartago
+    - {network: corredor, from: CO001592, to: CO000523, product: p6600, both: false}   # Terminal de Cartago - Obando
+    - {network: corredor, from: CO001592, to: CO002980, product: p10800, both: false}   # Terminal de Cartago - La Victoria
+    - {network: corredor, from: CO001592, to: CO001277, product: p15400, both: false}   # Terminal de Cartago - Zarzal
+    - {network: corredor, from: CO001592, to: CO001244, product: p18000, both: false}   # Terminal de Cartago - La Paila
+    - {network: corredor, from: CO001592, to: CO000495, product: p21600, both: false}   # Terminal de Cartago - Bugalagrande
+    - {network: corredor, from: CO001592, to: CO002994, product: p23000, both: false}   # Terminal de Cartago - Andalucía
+    - {network: corredor, from: CO001592, to: CO001794, product: p30000, both: false}   # Terminal de Cartago - Terminal de Buga
+    - {network: corredor, from: CO001592, to: CO002992, product: p34000, both: false}   # Terminal de Cartago - Guacarí
+    - {network: corredor, from: CO001592, to: CO002887, product: p36500, both: false}   # Terminal de Cartago - El Cerrito
+    - {network: corredor, from: CO001592, to: CO002993, product: p39000, both: false}   # Terminal de Cartago - Amaime
+    - {network: corredor, from: CO001841, to: CO001794, product: p7000, both: false}   # Terminal de Tuluá - Terminal de Buga
+    - {network: corredor, from: CO001841, to: CO002992, product: p10800, both: false}   # Terminal de Tuluá - Guacarí
+    - {network: corredor, from: CO001841, to: CO002887, product: p11800, both: false}   # Terminal de Tuluá - El Cerrito
+    - {network: corredor, from: CO001841, to: CO002993, product: p14200, both: false}   # Terminal de Tuluá - Amaime
+    - {network: corredor, from: CO001841, to: CO001272, product: p16000, both: false}   # Terminal de Tuluá - Palmira
+    - {network: corredor, from: CO001794, to: CO002992, product: p5600, both: false}   # Terminal de Buga - Guacarí
+    - {network: corredor, from: CO001794, to: CO002887, product: p9000, both: false}   # Terminal de Buga - El Cerrito
+    - {network: corredor, from: CO001794, to: CO002993, product: p10800, both: false}   # Terminal de Buga - Amaime
+    - {network: corredor, from: CO002887, to: CO002992, product: p5200, both: false}   # El Cerrito - Guacarí
+    - {network: corredor, from: CO001591, to: CO002990, product: p13000}   # Terminal de Cali - Ginebra
+    - {network: corredor, from: CO001591, to: CO002991, product: p14200}   # Terminal de Cali - Costa Rica
+    - {network: corredor, from: CO001272, to: CO002990, product: p9000}   # Palmira - Ginebra
+    - {network: corredor, from: CO001272, to: CO002991, product: p10300}   # Palmira - Costa Rica
+    - {network: corredor, from: CO002993, to: CO002887, product: p4000}   # Amaime - El Cerrito
+    - {network: corredor, from: CO002993, to: CO002990, product: p7200}   # Amaime - Ginebra
+    - {network: corredor, from: CO002993, to: CO002991, product: p8800}   # Amaime - Costa Rica
+    - {network: corredor, from: CO002887, to: CO002990, product: p5800}   # El Cerrito - Ginebra
+    - {network: corredor, from: CO002887, to: CO002991, product: p7200}   # El Cerrito - Costa Rica
+    - {network: corredor, from: CO002990, to: CO002991, product: p3000}   # Ginebra - Costa Rica
+    - {network: candelaria, from: CO001591, to: CO002996, product: p5000}   # Terminal de Cali - Villagorgona
+    - {network: candelaria, from: CO001591, to: CO002886, product: p7500}   # Terminal de Cali - Candelaria
+    - {network: candelaria, from: CO001591, to: CO002997, product: p7800}   # Terminal de Cali - El Lauro
+    - {network: candelaria, from: CO001591, to: CO001272, product: p9000}   # Terminal de Cali - Palmira
+    - {network: candelaria, from: CO001272, to: CO002997, product: p4000}   # Palmira - El Lauro
+    - {network: candelaria, from: CO001272, to: CO002886, product: p6500}   # Palmira - Candelaria
+    - {network: candelaria, from: CO001272, to: CO002996, product: p7000}   # Palmira - Villagorgona
+    - {network: candelaria, from: CO002996, to: CO002886, product: p3000}   # Villagorgona - Candelaria
+    - {network: candelaria, from: CO002996, to: CO002997, product: p4500}   # Villagorgona - El Lauro
+    - {network: rozo, from: CO001591, to: CO002890, product: p9000}   # Terminal de Cali - Rozo
+    - {network: rozo, from: CO001591, to: CO002887, product: p10800}   # Terminal de Cali - El Cerrito
+    - {network: rozo, from: CO002887, to: CO002890, product: p7000}   # El Cerrito - Rozo
+
+routes:
+  - id: cali-cartago
+    long_name: Cali - Palmira - Buga - Tuluá - Cartago
+    network: corredor
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001272   # Palmira
+      - CO002993   # Amaime
+      - CO002887   # El Cerrito
+      - CO002992   # Guacarí
+      - CO001794   # Terminal de Buga
+      - CO001841   # Terminal de Tuluá
+      - CO002994   # Andalucía
+      - CO000495   # Bugalagrande
+      - CO001244   # La Paila
+      - CO001277   # Zarzal
+      - CO002980   # La Victoria
+      - CO000523   # Obando
+      - CO001592   # Terminal de Cartago
+    run_times: [0, null, null, null, null, null, null, null, null, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "19:00", headway_min: 15}
+
+  - id: cali-buga
+    long_name: Cali - Palmira - Buga
+    network: corredor
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001272   # Palmira
+      - CO002993   # Amaime
+      - CO002887   # El Cerrito
+      - CO002992   # Guacarí
+      - CO001794   # Terminal de Buga
+    run_times: [0, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:20", end: "16:45", headway_min: 10}
+
+  - id: cali-costa-rica
+    long_name: Cali - Palmira - Ginebra - Costa Rica
+    network: corredor
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001272   # Palmira
+      - CO002993   # Amaime
+      - CO002887   # El Cerrito
+      - CO002990   # Ginebra
+      - CO002991   # Costa Rica
+    run_times: [0, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:50", end: "21:00", headway_min: 10}
+
+  - id: cali-candelaria-palmira
+    long_name: Cali - Candelaria - Palmira
+    network: candelaria
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002996   # Villagorgona
+      - CO002886   # Candelaria
+      - CO002997   # El Lauro
+      - CO001272   # Palmira
+    run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:30", end: "21:30", headway_min: 10}
+
+  - id: cali-rozo-cerrito
+    long_name: Cali - Rozo - El Cerrito
+    network: rozo
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002890   # Rozo
+      - CO002887   # El Cerrito
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:20", end: "21:00", headway_min: 15}

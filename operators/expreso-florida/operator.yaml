@@ -1,0 +1,66 @@
+# Compañía de Transportes Expreso Florida (Florida, Valle del Cauca)
+agency:
+  name: Expreso Florida
+  url: https://terminalcali.com/informacion-al-viajero/
+  phone: "+57 602 668 8820"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+
+notes: |
+  Times come from the table of the Cali terminal of 2024; it lists departures from Cali only. The same hours and interval
+  are assumed in the other direction. Destinations that lie on a longer line with the same interval are
+  taken to be the same buses. Headway-based (frequencies.txt): the interval is an estimate, not a timetable.
+  No day types in the source: every day, holidays not modelled. Run times from GraphHopper.
+  No website; the link goes to the Cali terminal.
+  Corinto every 5 min (via Cavasa), Caloto every 20 min, Florida every 20 min. Terminal lines taken as part of these:
+  Cavasa, Gorgona, Candelaria, Miranda (every 5 min, same hours as Corinto) and Corinto every 20 min (same hours as Caloto).
+  Not modelled: San Antonio (every 30 min, place not known), El Llanito (every 20 min, 03:10-17:00).
+  Fares of the terminal are from 2024 and left out.
+
+routes:
+  - id: cali-corinto
+    long_name: Cali - Candelaria - Miranda - Corinto
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002886   # Candelaria
+      - CO002858   # Miranda
+      - CO002857   # Corinto
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "03:20", end: "21:50", headway_min: 5}
+
+  - id: cali-caloto
+    long_name: Cali - Candelaria - Miranda - Corinto - Caloto
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002886   # Candelaria
+      - CO002858   # Miranda
+      - CO002857   # Corinto
+      - CO002861   # Caloto
+    run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:00", end: "20:00", headway_min: 20}
+
+  - id: cali-florida
+    long_name: Cali - Candelaria - Florida
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002886   # Candelaria
+      - CO002888   # Florida
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:10", end: "22:30", headway_min: 20}

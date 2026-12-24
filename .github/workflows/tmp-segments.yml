@@ -6,16 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  places:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - env:
-          OVERPASS_URL: ${{ vars.OVERPASS_URL }}
-        run: |
-          python scripts/overpass_lookup.py --bbox 2.85,-76.95,4.95,-75.85 --names "ansermanuevo|ginebra|guacar|^dagua|queremal|amaime|costa rica|gorgona|robles|timba|sonso|andaluc|saladito|danubio|buchitolo|guanabanal|el bolo|lauro|llanito|cavasa|aguaclara|paila|la uribe|santa elena|borrero|kilometro|km ?18|jamundi|terminal"
-          python scripts/overpass_lookup.py --bbox 7.78,-72.52,7.92,-72.42 --names "parada|san antonio|terminal|villa del rosario|simon bolivar|simón bolívar"
-  corta:
+  seg:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -24,5 +15,7 @@ jobs:
       - run: pip install -r requirements.txt
       - env:
           GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
-          STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/main/data/stops.csv
-        run: python scripts/segments.py corta-distancia; sed 's/^/SEG:/' operators/corta-distancia/segments.csv
+          STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/add/valle-stops/data/stops.csv
+        run: |
+          python scripts/segments.py corta-distancia coodetrans-palmira de-occidente expreso-florida transur
+          tar cJ operators/{corta-distancia,coodetrans-palmira,de-occidente,expreso-florida,transur}/segments.csv | base64 -w 4000 | sed 's/^/SEG:/'
