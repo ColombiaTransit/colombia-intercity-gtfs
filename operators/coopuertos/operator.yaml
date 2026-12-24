@@ -1,0 +1,40 @@
+# Coopuertos - Cooperativa Los Puertos (La Dorada, Caldas)
+agency:
+  name: Coopuertos
+  url: https://coopuertos.com/
+  phone: "+57 316 877 4601"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Manizales buscador de rutas (raw/departures/CO001587.csv in colombia-operators, read 2026-12-01): Petaqueros via Fresno, every hour 06:00-19:00, 2 h; also listed without hours: Padua, Fresno, Mariquita, Honda, La Dorada"
+  - https://coopuertos.com/ (routes from La Dorada to Bogotá, Honda, Manizales, Puerto Boyacá, Norcasia, Victoria and Marquetalia; ticket office in Manizales open 04:00-20:00), checked 2026-12-24
+
+notes: |
+  Only departures from Manizales are known; the same hours are assumed for the way back. Hourly texts of this terminal are partly
+  standard phrases, so the service is headway-based (frequencies.txt), not a timetable. No day types: every day.
+  The hours are given for Petaqueros only. The buses are assumed to go on to La Dorada, the home of the company; the other places
+  on that road are on the list of the terminal too. Run time to Petaqueros from the terminal, the rest from GraphHopper.
+  The other routes of the site have no times: not modelled. The online shop (coopuertos.teletiquete.com) listed no cities on 2026-12-24.
+
+routes:
+  - id: manizales-la-dorada
+    long_name: Manizales - Fresno - Mariquita - Honda - La Dorada
+    stops:
+      - CO001587   # Terminal de Manizales
+      - CO001189   # Padua
+      - CO001181   # Petaqueros
+      - CO000941   # Fresno
+      - CO001816   # Terminal de Mariquita
+      - CO002312   # Terminal de Honda
+      - CO001638   # Terminal de La Dorada
+    run_times: [0, null, 120, null, null, null, 228]
+    return_stops: [CO001638, CO002312, CO001816, CO000941, CO001181, CO001189, CO001587]
+    return_run_times: [0, null, null, null, 108, null, 228]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "19:00", headway_min: 60}
