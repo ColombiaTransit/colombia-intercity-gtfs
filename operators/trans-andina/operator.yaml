@@ -1,0 +1,41 @@
+# Cooperativa Trans Andina (Cali)
+agency:
+  name: Trans Andina
+  url: https://transandina.com.co/
+  phone: "+57 602 667 5640"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+  - https://transandina.com.co/ (no routes or times)
+
+notes: |
+  Times come from the table of the Cali terminal of 2024; it lists departures from Cali only. The same hours and interval
+  are assumed in the other direction. Destinations that lie on a longer line with the same interval are
+  taken to be the same buses. Headway-based (frequencies.txt): the interval is an estimate, not a timetable.
+  No day types in the source: every day, holidays not modelled. The total run time is that of the terminal;
+  the times in between are spread with GraphHopper.
+  One line via Panorama, every hour. Terminal lines taken as part of it: Huasanó (Guasano), Robledo, Ricaurte, Bolívar.
+  The terminal gives 3 h to Bolívar, which lies before Roldanillo (2 h 30); the time to Roldanillo is used.
+  Fares of the terminal are from 2024 and left out.
+
+routes:
+  - id: cali-roldanillo
+    long_name: Cali - Huasanó - Bolívar - Roldanillo
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO003006   # Huasanó
+      - CO003005   # Ricaurte
+      - CO003004   # Bolívar (Valle)
+      - CO002636   # Roldanillo
+    run_times: [0, null, null, null, 150]
+    return_stops: [CO002636, CO003004, CO003005, CO003006, CO001591]
+    return_run_times: [0, null, null, null, 150]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "19:00", headway_min: 60}
