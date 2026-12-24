@@ -1,0 +1,101 @@
+# Transur (Cali)
+agency:
+  name: Transur
+  url: https://terminalcali.com/informacion-al-viajero/
+  phone: "+57 317 427 9738"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+
+notes: |
+  Times come from the table of the Cali terminal of 2024; it lists departures from Cali only. The same hours and interval
+  are assumed in the other direction. Destinations that lie on a longer line with the same interval are
+  taken to be the same buses. Headway-based (frequencies.txt): the interval is an estimate, not a timetable.
+  No day types in the source: every day, holidays not modelled. The total run time is that of the terminal;
+  the times in between are spread with GraphHopper.
+  No website found; the link goes to the Cali terminal.
+  Dagua every 15 min, El Queremal every 45 min, Suárez and Robles every 30 min. Buenos Aires has three fixed departures from
+  Cali; no return times are known, so it is one-way. Terminal lines taken as part of these: El Saladito, km 18, 26, 30, 34.
+  Not modelled: Jamundí (Bonanza, Terranova, every 5 min): part of the integration with the MIO at Simón Bolívar, changed
+  since the table was made. El Danubio (05:45 and 10:45, more on Saturdays): road not known. Buenaventura every 45 min in
+  1 h 10: looks like an error in the table.
+  Fares of the terminal are from 2024 and left out.
+
+routes:
+  - id: cali-dagua
+    long_name: Cali - El Saladito - Borrero Ayerbe - Dagua
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO003001   # El Saladito
+      - CO002999   # Borrero Ayerbe
+      - CO002998   # Dagua
+    run_times: [0, null, null, 105]
+    return_stops: [CO002998, CO002999, CO003001, CO001591]
+    return_run_times: [0, null, null, 105]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:30", end: "20:00", headway_min: 15}
+
+  - id: cali-queremal
+    long_name: Cali - El Saladito - El Queremal
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO003001   # El Saladito
+      - CO003000   # El Queremal
+    run_times: [0, null, 120]
+    return_stops: [CO003000, CO003001, CO001591]
+    return_run_times: [0, null, 120]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:45", end: "18:30", headway_min: 45}
+
+  - id: cali-suarez
+    long_name: Cali - Jamundí - Timba - Suárez
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001118   # Jamundí
+      - CO003003   # Timba
+      - CO002853   # Suárez
+    run_times: [0, null, null, 150]
+    return_stops: [CO002853, CO003003, CO001118, CO001591]
+    return_run_times: [0, null, null, 150]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:00", end: "17:30", headway_min: 30}
+
+  - id: cali-robles
+    long_name: Cali - Jamundí - Robles
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001118   # Jamundí
+      - CO003002   # Robles
+    run_times: [0, null, 120]
+    return_stops: [CO003002, CO001118, CO001591]
+    return_run_times: [0, null, 120]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:00", end: "18:20", headway_min: 30}
+
+  - id: cali-buenos-aires
+    long_name: Cali - Jamundí - Buenos Aires (Cauca)
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001118   # Jamundí
+      - CO002862   # Buenos Aires
+    bidirectional: false
+    run_times: [0, null, 180]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:00", "09:30", "15:00"]
