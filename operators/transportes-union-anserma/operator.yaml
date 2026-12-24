@@ -1,0 +1,32 @@
+# Transportes Unión Anserma (Anserma, Caldas)
+agency:
+  name: Transportes Unión Anserma
+  url: https://transportesunionanserma.com/
+  phone: "+57 320 564 0839"
+  email: info@transportesunionanserma.com
+  timezone: America/Bogota
+  lang: es
+
+status: routes-only
+
+sources:
+  - "Terminal de Manizales buscador de rutas (raw/departures/CO001587.csv and CO001587_routes.csv in colombia-operators, read 2026-12-01)"
+  - https://transportesunionanserma.com/ (could not be opened on 2026-12-24)
+
+notes: |
+  Routes only. The terminal gives "10:00 am hasta las 6:00 pm cada hora" for Anserma, Cambía, Crucero and La Manuela. That is the
+  same kind of standard text as for Colectivos del Café, where it contradicts the operator. Rome2Rio, which refers to
+  the site of the operator, gives a bus every three hours. Look at the site again for real times.
+  Terminal times for Trinidad and Rochela (via Santágueda): 10:00, 11:30, 12:30, 1:30, 2:30, 3:30, 4:00, 4:30, 4:45, 5:30, 6:30; no stops yet.
+  Run times of the terminal: La Manuela 40 min, Anserma 2 h 10. Fare to Anserma $21,000. Arauca and Cambía have no coordinates yet.
+
+routes:
+  - id: manizales-anserma
+    long_name: Manizales - Santágueda - Risaralda - Anserma
+    stops:
+      - CO001587   # Terminal de Manizales
+      - CO000799   # La Manuela
+      - CO000805   # Tres Puertas
+      - CO000783   # Santágueda
+      - CO000782   # Risaralda
+      - CO002499   # Anserma
