@@ -1,0 +1,39 @@
+# Empresa Corta Distancia S.A. - Cúcuta (Norte de Santander)
+agency:
+  name: Corta Distancia
+  url: https://cortadistancia.com.co/
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://cortadistancia.com.co/?page_id=674 ("Nuestras rutas": first turn, interval, last turn per route; route maps dated 2024-08), checked 2026-12-07
+
+notes: |
+  Only the binational line "Uniendo fronteras" is modelled (decision 2026-12-07); the metropolitan routes from
+  La Palmita (Los Patios) and La Parada (Villa del Rosario) to Cúcuta neighbourhoods are left out.
+  San Antonio - Cúcuta: 05:05-17:50 every 5-10 min; Cúcuta - San Antonio: 05:10-18:50 every 5-10 min
+  (modelled at 10 min). Route map: Terminal de Cúcuta - San Mateo - Villa del Rosario - La Parada - bridge -
+  San Antonio del Táchira (Venezuela, ends near the San Antonio bus terminal).
+  Boconó - San Antonio (06:05-17:10 every 20-30 min, via Boconó and Villa del Rosario centre) not modelled.
+  Every day assumed (no day types on the site). Headway-based (frequencies.txt). Run times from GraphHopper
+  (border crossing time not included).
+
+routes:
+  - id: cucuta-san-antonio
+    long_name: Cúcuta - Villa del Rosario - San Antonio del Táchira
+    stops:
+      - CO001976   # Terminal de Cúcuta
+      - CO002988   # La Parada (Villa del Rosario)
+      - CO002989   # San Antonio del Táchira (Venezuela)
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        exact_times: false
+        frequency: {start: "05:10", end: "18:50", headway_min: 10}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        exact_times: false
+        frequency: {start: "05:05", end: "17:50", headway_min: 10}
