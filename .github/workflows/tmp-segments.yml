@@ -18,4 +18,5 @@ jobs:
           OVERPASS_URL: ${{ vars.OVERPASS_URL }}
           STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/main/data/stops.csv
         run: |
-          curl -sS -A "colombia-intercity-gtfs" "${OVERPASS_URL%/api/interpreter}/api/interpreter" --data-urlencode 'data=[out:json];(node[place][name~"Albania|Damasco|Fabiana|L.bano|Tr.nsito|Bel.n|El Salto|Carolina del Pr|Santa Isabel",i](5.4,-76.1,7.2,-74.6););out;' -o o.json; head -c 300 o.json; cat o.json | python -c "import json,sys;[print('OSM:',e['id'],e['lat'],e['lon'],e['tags'].get('name'),e['tags'].get('place')) for e in json.load(sys.stdin)['elements']]"
+          python scripts/overpass_lookup.py --bbox 5.4,-76.1,7.2,-74.6 --names "^(La |El )?(Albania|Damasco|Fabiana|L[ií]bano|Tr[aá]nsito|Bel[eé]n|Salto)|Carolina|Santa Isabel" --out o.csv
+          sed 's/^/OSM: /' o.csv
