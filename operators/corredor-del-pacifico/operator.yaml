@@ -1,0 +1,44 @@
+# Corredor del Pacífico S.A.S. (Cali - Buenaventura)
+agency:
+  name: Corredor del Pacífico
+  url: https://corredordelpacifico.com/
+  phone: "+57 322 250 7511"
+  email: info@corredordelpacifico.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://corredordelpacifico.com/servicios (first departure 04:08, last 19:52, every 8 minutes, 2 h 45, $42,000), checked 2026-12-24
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+
+notes: |
+  Joint operation of six companies: Expreso Palmira, Trejos Premium, Flota Magdalena, Coomoepal, Transur and Transmar.
+  Tickets are not sold on redBus or Pinbus, according to the operator.
+  The hours are published without a direction; they are used for both. Headway-based (frequencies.txt).
+  The terminal of 2024 has the same interval, and short trips to Cisneros and Loboguerrero, which are not modelled.
+  The electronic booking costs $6,000 extra; the fare here is that of the ticket office. No day types: every day.
+
+fares:
+  currency: COP
+  products:
+    - {id: p42000, name: Pasaje Cali - Buenaventura, amount: 42000}
+  legs:
+    - {from: CO001591, to: CO001766, product: p42000}   # Cali - Buenaventura
+
+routes:
+  - id: cali-buenaventura
+    long_name: Cali - Loboguerrero - Buenaventura
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001195   # Loboguerrero
+      - CO001766   # Terminal de Buenaventura
+    run_times: [0, null, 165]
+    return_stops: [CO001766, CO001195, CO001591]
+    return_run_times: [0, null, 165]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:08", end: "19:52", headway_min: 8}
