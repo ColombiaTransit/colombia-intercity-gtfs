@@ -12,7 +12,8 @@ sources:
   - "Terminal de Transporte de Bogotá consulta de destinos (raw/departures/BOGOTA.csv in colombia-operators), destinations without times"
 
 notes: |
-  Destinations from Bogotá Salitre and Bogotá Sur. Intermediate places are not known.
+  Destinations from Bogotá Salitre and Bogotá Sur. The order of the places on one line is an assumption.
+  Cunday (from Salitre) is not included: it is not in colombia-stops yet.
   No website with times found (2026-12-24).
 
 routes:

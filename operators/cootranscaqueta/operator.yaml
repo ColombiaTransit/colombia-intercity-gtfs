@@ -12,6 +12,7 @@ sources:
   - "https://cootranscaqueta.co/rutas (32 authorised routes, no times or fares), checked 2026-12-23"
 
 notes: |
+  The Bogotá terminal is not given; Salitre is an assumption.
   Only the routes whose end points are in colombia-stops. Not included: Belén de los Andaquíes, Milán, Albania, San José del Fragua,
   La Unión Peneya, Río Negro, La Palma, Puerto Torres, San Antonio de Getuchá, Puerto Nuevo, Salamina, Sincelejo, Bolivia, Valdivia,
   Puerto Tejada, Santa Rosa del Caguán, Granario, Florida, Remolino de Aricunti and Belén - Pitalito.
