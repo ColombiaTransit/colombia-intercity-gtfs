@@ -1,0 +1,32 @@
+# Transportes San Jorge (Córdoba)
+agency:
+  name: Transportes San Jorge
+  url: https://www.terminaldemonteria.com/viajar
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Montería /viajar (raw/departures/CO002236.csv in colombia-operators, scraped 2026-12-01): Montelíbano via Planeta Rica, van, every hour 08:00-16:00, 2 h"
+
+notes: |
+  No website found; the link goes to the terminal of Montería. The terminal only lists departures from Montería;
+  the same hours are assumed for the way back, as in the feed of Tucurá. No day types: every day, holidays not modelled.
+  The total run time is that of the terminal; the time at Planeta Rica is spread with GraphHopper
+  (segments copied from Tucurá, same stops).
+
+routes:
+  - id: monteria-montelibano
+    long_name: Montería - Planeta Rica - Montelíbano
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002334   # Terminal de Planeta Rica
+      - CO000897   # Montelíbano
+    run_times: [0, null, 120]
+    return_stops: [CO000897, CO002334, CO002236]
+    return_run_times: [0, null, 120]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        frequency: {start: "08:00", end: "16:00", headway_min: 60}
