@@ -6,12 +6,16 @@ on:
 permissions:
   contents: read
 jobs:
-  places:
+  seg:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
       - env:
-          OVERPASS_URL: ${{ vars.OVERPASS_URL }}
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/add/valle-stops-2/data/stops.csv
         run: |
-          python scripts/overpass_lookup.py --bbox 3.85,-76.45,4.50,-76.05 --names "bol[ií]var|ricaurte|huasan|guasan|robledo|mediacanoa|yotoco|riofr"
-          python scripts/overpass_lookup.py --bbox 2.35,-76.95,2.60,-76.70 --names "tambo"
+          python scripts/segments.py trans-andina rapido-tambo corredor-del-pacifico
+          tar cJ operators/{trans-andina,rapido-tambo,corredor-del-pacifico}/segments.csv | base64 -w 4000 | sed 's/^/SEG:/'

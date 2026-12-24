@@ -1,0 +1,70 @@
+# Cooperativa Integral de Transportes Rápido Tambo (Popayán)
+agency:
+  name: Rápido Tambo
+  url: https://rapidotambo.com.co/
+  phone: "+57 311 719 7249"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+  - https://rapidotambo.com.co/intermunicipal/ (no routes or times), checked 2026-12-24
+
+notes: |
+  Times come from the table of the Cali terminal of 2024; it lists departures from Cali only. No return times are known,
+  so all routes are one-way. La Cruz has the same five departures as Popayán: taken to be the same buses.
+  All buses are assumed to call at the terminal of Popayán (3 h, terminal). El Tambo: "5:30 6:30 cada hora hasta las 18:00", so
+  the last one is taken as 17:30. Total run times are those of the terminal. The road after Popayán is a guess (GraphHopper).
+  No day types in the source: every day, holidays not modelled.
+  Fares of the terminal are from 2024 and left out. Popayán - El Tambo and other regional routes are not in the source.
+
+routes:
+  - id: cali-el-tambo
+    long_name: Cali - Popayán - El Tambo
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001840   # Terminal de Popayán
+      - CO003007   # El Tambo (Cauca)
+    bidirectional: false
+    run_times: [0, 180, 240]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:30", "06:30", "07:30", "08:30", "09:30", "10:30", "11:30", "12:30", "13:30", "14:30", "15:30", "16:30", "17:30"]
+
+  - id: cali-la-cruz
+    long_name: Cali - Popayán - La Cruz (Nariño)
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001840   # Terminal de Popayán
+      - CO002605   # Terminal La Cruz
+    bidirectional: false
+    run_times: [0, 180, 540]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:20", "06:00", "08:00", "10:20", "14:00"]
+
+  - id: cali-la-union
+    long_name: Cali - Popayán - La Unión (Nariño)
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001840   # Terminal de Popayán
+      - CO001961   # Terminal de La Unión
+    bidirectional: false
+    run_times: [0, 180, 420]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:30", "10:30"]
+
+  - id: cali-bolivar
+    long_name: Cali - Popayán - Bolívar (Cauca)
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001840   # Terminal de Popayán
+      - CO001901   # Parque Principal de Bolívar
+    bidirectional: false
+    run_times: [0, 180, 420]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "10:00"]
