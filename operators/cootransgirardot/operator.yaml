@@ -1,0 +1,27 @@
+# Cootransgirardot (Girardot, Cundinamarca)
+agency:
+  name: Cootransgirardot
+  url: https://www.facebook.com/cootransgirardot
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: no timetable known -> no feed is built.
+status: routes-only
+
+sources:
+  - "Terminal de Transporte de Bogotá consulta de destinos (raw/departures/BOGOTA.csv in colombia-operators), destinations without times"
+
+notes: |
+  Destinations from Bogotá Salitre and Bogotá Sur. Intermediate places are not known.
+  No website with times found (2026-12-24).
+
+routes:
+  - id: bogota-girardot
+    long_name: Bogotá (Sur) - Fusagasugá - Chinauta - Girardot
+    stops: [CO002033, CO002354, CO000598, CO002184]
+  - id: bogota-villarrica
+    long_name: Bogotá (Salitre) - Melgar - Villarrica
+    stops: [CO002035, CO002095, CO002783]
+  - id: bogota-campoalegre
+    long_name: Bogotá (Salitre) - Campoalegre
+    stops: [CO002035, CO001849]
