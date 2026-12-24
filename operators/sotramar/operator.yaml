@@ -1,0 +1,39 @@
+# Sotramar (Medellín - Marinilla)
+agency:
+  name: Sotramar
+  url: https://www.sotramar.com.co/
+  phone: "+57 304 129 7632"
+  email: rutas.sotramar@gmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/sotramar/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Every day, 04:00 - 22:20, every 10 minutes. Only the window and the interval from Medellín are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  Guarne ($8,000) and Crucero - Belén ($8,500) are on the way along the autopista; not modelled because the stopping places are not known.
+  Marinilla costs $11,500 on Sundays and holiday Mondays.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p11000, name: Pasaje, amount: 11000}
+  legs:
+    - {from: CO001433, to: CO001388, product: p11000}
+
+routes:
+  - id: medellin-marinilla
+    long_name: Medellín - Marinilla
+    stops: [CO001433, CO001388]
+    run_times: [0, null]
+    return_stops: [CO001388, CO001433]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:00", end: "22:20", headway_min: 10}

@@ -7,15 +7,20 @@ agency:
   timezone: America/Bogota
   lang: es
 
-# No timetable published: routes only, no feed is built.
-status: routes-only
+status: timetable
+holiday_as: sun   # holidays (festivos) run the Sunday timetable
 
 sources:
   - https://transchachafruto.com/rutas-y-tarifas/transporte-intermunicipal (4 routes, each with an embedded Google My Maps road-safety map with the route line), checked 2026-12-01
   - https://transchachafruto.com/rutas-y-tarifas/tarifas (fares and intermediate places)
   - https://transchachafruto.com/rutas-y-tarifas/colectivo-municipal (10 urban/veredal routes in Rionegro, names only; not included)
+  - "https://terminalesmedellin.com/rutas-de-transportes/trans-chachafruto/ (Terminales Medellín), checked 2026-12-24: windows, intervals, fares"
 
 notes: |
+  Only the window and the interval from Medellín are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  Run times are GraphHopper road times.
+  Medellín (Sur) - Túnel de Oriente - Rionegro is on the operator's site but has no times, so it is not modelled.
+  The terminal lists the places of the Llanogrande and Santa Elena lines without Rionegro; that they run on to Rionegro is from the operator's site.
   Offices: Terminal del Norte oficina 105; Terminal del Sur taquilla 30; base in Rionegro
   (Calle 46/47, next to the Rionegro terminal).
   Fares 2026: Norte - Belén - Rionegro $13,000 (Rionegro - Norte $11,500); Sur - Santa Elena - Rionegro $14,000;
@@ -26,16 +31,62 @@ notes: |
   Intermediate places not yet in colombia-stops: Alto de la Sierra, Guarne/Hipódromo, Chaparral,
   Crucero, Batallón, Belén (Rionegro), Santa Elena, La Catalana, Las Delicias, La Cascada, Cauchope.
 
+fares:
+  currency: COP
+  products:
+    - {id: p7000, name: Pasaje, amount: 7000}
+    - {id: p13000, name: Pasaje, amount: 13000}
+    - {id: p14000, name: Pasaje, amount: 14000}
+  legs:
+    - {from: CO001433, to: CO001362, product: p13000}
+    - {from: CO001433, to: CO002641, product: p13000}
+    - {from: CO001433, to: CO002843, product: p13000}
+    - {from: CO001432, to: CO002885, product: p7000}
+    - {from: CO001432, to: CO001362, product: p14000}
+
 routes:
   - id: medellin-norte-autopista-belen-rionegro
     long_name: Medellín (Terminal del Norte) - Autopista - Belén - Rionegro
     stops: [CO001433, CO001362]
+    run_times: [0, null]
+    return_stops: [CO001362, CO001433]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:30", end: "20:30", headway_min: 30}
+      - days: [sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "20:30", headway_min: 30}
+  - id: medellin-norte-cauchope-llanogrande-rionegro
+    long_name: Medellín (Terminal del Norte) - Aeropuerto JMC - Llanogrande - Rionegro
+    stops: [CO001433, CO002641, CO002843, CO001362]
+    run_times: [0, null, null, null]
+    return_stops: [CO001362, CO002843, CO002641, CO001433]
+    return_run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:30", end: "18:30", headway_min: 30}
+      - days: [sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "18:30", headway_min: 30}
   - id: medellin-sur-santa-elena-rionegro
     long_name: Medellín (Terminal del Sur) - Santa Elena - Rionegro
-    stops: [CO001432, CO001362]
-  - id: medellin-sur-tunel-rionegro
-    long_name: Medellín (Terminal del Sur) - Exposiciones - Túnel de Oriente - Rionegro
-    stops: [CO001432, CO001436, CO001362]
-  - id: medellin-norte-cauchope-llanogrande-rionegro
-    long_name: Medellín (Terminal del Norte) - Autopista - Cauchope - Llanogrande - Rionegro
-    stops: [CO001433, CO002843, CO001362]
+    stops: [CO001432, CO002885, CO001362]
+    run_times: [0, null, null]
+    return_stops: [CO001362, CO002885, CO001432]
+    return_run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:30", end: "18:30", headway_min: 30}
+      - days: [sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "18:30", headway_min: 30}
