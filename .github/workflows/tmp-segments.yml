@@ -1,0 +1,17 @@
+name: Temporary segments
+on:
+  push:
+    branches: [work/cali-3]
+    paths: ['.github/workflows/tmp-segments.yml']
+permissions:
+  contents: read
+jobs:
+  places:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          OVERPASS_URL: ${{ vars.OVERPASS_URL }}
+        run: |
+          python scripts/overpass_lookup.py --bbox 3.45,-76.60,3.95,-76.30 --names "yumbo|vijes|mulal|yotoco|mediacanoa"
+          python scripts/overpass_lookup.py --bbox 2.95,-76.60,3.30,-76.35 --names "quilichao|villa ?rica"
