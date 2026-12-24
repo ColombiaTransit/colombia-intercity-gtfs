@@ -1,0 +1,89 @@
+# Expreso Alcalá (Pereira - Alcalá - Quimbaya / Cartago / Filandia / Santa Rosa de Cabal)
+agency:
+  name: Expreso Alcalá
+  url: https://www.terminalpereira.com/ttp/
+  phone: "+57 606 340 1743"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Pereira, Empresas y horarios (https://www.terminalpereira.com/ttp/c_destino.php?letra=%25), checked 2026-12-24; rows saved in raw/departures/CO002098.csv in colombia-operators"
+
+notes: |
+  Only the window and the interval from Pereira are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  No day types are given: every day. Run times are GraphHopper road times.
+  No website of its own; the agency url is that of the terminal.
+  Buses to Quimbaya are assumed to call at Alcalá. Salento (06:30 - 18:30, $14,000) has no interval: not modelled.
+
+fares:
+  currency: COP
+  products:
+    - {id: p3800, name: Pasaje, amount: 3800}
+    - {id: p6200, name: Pasaje, amount: 6200}
+    - {id: p10200, name: Pasaje, amount: 10200}
+    - {id: p12400, name: Pasaje, amount: 12400}
+  legs:
+    - {from: CO002098, to: CO003025, product: p10200}
+    - {from: CO002098, to: CO003026, product: p12400}
+    - {from: CO002098, to: CO001592, product: p6200}
+    - {from: CO002098, to: CO003027, product: p12400}
+    - {from: CO002098, to: CO000814, product: p3800}
+
+routes:
+  - id: pereira-alcala
+    long_name: Pereira - Alcalá
+    stops: [CO002098, CO003025]
+    run_times: [0, null]
+    return_stops: [CO003025, CO002098]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:00", end: "19:30", headway_min: 15}
+  - id: pereira-quimbaya
+    long_name: Pereira - Alcalá - Quimbaya
+    stops: [CO002098, CO003025, CO003026]
+    run_times: [0, null, null]
+    return_stops: [CO003026, CO003025, CO002098]
+    return_run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:00", end: "19:30", headway_min: 20}
+  - id: pereira-cartago
+    long_name: Pereira - Cartago
+    stops: [CO002098, CO001592]
+    run_times: [0, null]
+    return_stops: [CO001592, CO002098]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:00", end: "16:00", headway_min: 15}
+  - id: pereira-filandia
+    long_name: Pereira - Filandia
+    stops: [CO002098, CO003027]
+    run_times: [0, null]
+    return_stops: [CO003027, CO002098]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "19:30", headway_min: 60}
+  - id: pereira-santa-rosa
+    long_name: Pereira - Santa Rosa de Cabal
+    stops: [CO002098, CO000814]
+    run_times: [0, null]
+    return_stops: [CO000814, CO002098]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:00", end: "22:00", headway_min: 5}

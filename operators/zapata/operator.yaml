@@ -2,22 +2,48 @@
 agency:
   name: Transportes Zapata
   url: https://atransec.com/transportes-zapata
+  phone: "+57 320 696 2728"
+  email: transzapata@hotmail.com
   timezone: America/Bogota
   lang: es
 
-# routes-only: fares per stop, no departures -> no feed is built.
-status: routes-only
+status: timetable
 
 sources:
+  - "Terminal de Pereira, Empresas y horarios (https://www.terminalpereira.com/ttp/c_destino.php?letra=%25), checked 2026-12-24; rows saved in raw/departures/CO002098.csv in colombia-operators"
   - https://atransec.com/transportes-zapata (fares per stop, no times), checked 2026-12-07
 
 notes: |
-  Fares from Pereira: Cerritos $4,000, La Virginia $4,000, Puerto Royal $9,000, Acapulco $11,000, Asia $13,000,
-  Viterbo $17,000; from Viterbo: Acapulco $7,000, La Virginia $12,000, Cerritos $14,000, Pereira $17,000.
-  Transportes Viterbo and Transportes Zapata publish the identical fare table.
-  Puerto Royal and Acapulco not located (left out). Despachos Viterbo and Terminal Pereira.
+  Only the window and the interval from Pereira are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  No day types are given: every day. Run times are GraphHopper road times.
+  Transportes Viterbo and Transportes Zapata publish the same fares and nearly the same hours; the terminal lists them separately.
+  Fares not modelled: Puerto Royal $9,000, Acapulco $11,000 (places not located).
+
+fares:
+  currency: COP
+  products:
+    - {id: p4000, name: Pasaje, amount: 4000}
+    - {id: p12000, name: Pasaje, amount: 12000}
+    - {id: p13000, name: Pasaje, amount: 13000}
+    - {id: p14000, name: Pasaje, amount: 14000}
+    - {id: p17000, name: Pasaje, amount: 17000}
+  legs:
+    - {from: CO002098, to: CO002110, product: p4000}
+    - {from: CO002098, to: CO002011, product: p4000}
+    - {from: CO002098, to: CO002985, product: p13000}
+    - {from: CO002098, to: CO002984, product: p17000}
+    - {from: CO002984, to: CO002011, product: p12000}
+    - {from: CO002984, to: CO002110, product: p14000}
 
 routes:
   - id: pereira-viterbo
     long_name: Pereira - Cerritos - La Virginia - Asia - Viterbo
     stops: [CO002098, CO002110, CO002011, CO002985, CO002984]
+    run_times: [0, null, null, null, null]
+    return_stops: [CO002984, CO002985, CO002011, CO002110, CO002098]
+    return_run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "21:00", headway_min: 30}
