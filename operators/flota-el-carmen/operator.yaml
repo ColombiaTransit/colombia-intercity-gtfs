@@ -1,0 +1,40 @@
+# Flota El Carmen (Medellín - Rionegro - El Carmen de Viboral)
+agency:
+  name: Flota El Carmen
+  url: https://terminalesmedellin.com/rutas-de-transportes/flota-el-carmen/
+  phone: "+57 317 366 0141"
+  email: aflotaelcarmen@gmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/flota-el-carmen/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Monday to Sunday, about every 30 minutes. Only the window and the interval from Medellín are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  Belén ($10,000) and Tránsito ($13,500) have the same hours: intermediate places, not modelled because their stopping places are not known.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p13800, name: Pasaje, amount: 13800}
+    - {id: p15500, name: Pasaje, amount: 15500}
+  legs:
+    - {from: CO001433, to: CO001362, product: p13800}
+    - {from: CO001433, to: CO000250, product: p15500}
+
+routes:
+  - id: medellin-el-carmen-de-viboral
+    long_name: Medellín - Rionegro - El Carmen de Viboral
+    stops: [CO001433, CO001362, CO000250]
+    run_times: [0, null, null]
+    return_stops: [CO000250, CO001362, CO001433]
+    return_run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:20", end: "21:30", headway_min: 30}

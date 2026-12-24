@@ -1,0 +1,56 @@
+# Transuran (Medellín - Hispania - Andes)
+agency:
+  name: Transuran
+  url: https://terminalesmedellin.com/rutas-de-transportes/transuran-s-a/
+  phone: "+57 301 370 7013"
+  email: Trasuran@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/transuran-s-a/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Fixed departures from Medellín only; no return times are published.
+  Buses to Andes are assumed to call at Bolombolo and Hispania.
+  No day types are given: every day.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p20000, name: Pasaje, amount: 20000}
+    - {id: p27000, name: Pasaje, amount: 27000}
+    - {id: p30000, name: Pasaje, amount: 30000}
+  legs:
+    - {from: CO001432, to: CO001408, product: p20000}
+    - {from: CO001432, to: CO001401, product: p27000}
+    - {from: CO001432, to: CO001302, product: p30000}
+
+routes:
+  - id: medellin-bolombolo
+    long_name: Medellín - Bolombolo
+    stops: [CO001432, CO001408]
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["06:30"]
+  - id: medellin-hispania
+    long_name: Medellín - Hispania
+    stops: [CO001432, CO001408, CO001401]
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["08:30"]
+  - id: medellin-andes
+    long_name: Medellín - Hispania - Andes
+    stops: [CO001432, CO001408, CO001401, CO001302]
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["11:30", "14:30", "16:00", "19:00"]

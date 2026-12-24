@@ -1,0 +1,46 @@
+# Sotrayar (Medellín - Yarumal)
+agency:
+  name: Sotrayar
+  url: https://terminalesmedellin.com/rutas-de-transportes/sotrayar-s-a/
+  phone: "+57 312 866 5085"
+  email: transportessotrayar@gmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/sotrayar-s-a/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Only the window and the interval from Medellín are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  The page also lists one early departure each for Don Matías 04:30, Santa Rosa de Osos 05:30 and Llanos de Cuivá 06:30. Not modelled:
+  it is not clear whether these are separate trips.
+  No day types are given: every day.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p12000, name: Pasaje, amount: 12000}
+    - {id: p16000, name: Pasaje, amount: 16000}
+    - {id: p24000, name: Pasaje, amount: 24000}
+    - {id: p30000, name: Pasaje, amount: 30000}
+  legs:
+    - {from: CO001433, to: CO001495, product: p12000}
+    - {from: CO001433, to: CO001531, product: p16000}
+    - {from: CO001433, to: CO002831, product: p24000}
+    - {from: CO001433, to: CO001394, product: p30000}
+
+routes:
+  - id: medellin-yarumal
+    long_name: Medellín - Santa Rosa de Osos - Yarumal
+    stops: [CO001433, CO001495, CO001531, CO002831, CO001394]
+    run_times: [0, null, null, null, null]
+    return_stops: [CO001394, CO002831, CO001531, CO001495, CO001433]
+    return_run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "07:30", end: "19:30", headway_min: 60}

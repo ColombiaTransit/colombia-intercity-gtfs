@@ -1,0 +1,37 @@
+# Veloriente (Medellín - La Ceja - La Unión)
+agency:
+  name: Veloriente
+  url: https://terminalesmedellin.com/rutas-de-transportes/veloriente-s-c-a/
+  email: veloriente@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/veloriente-s-c-a/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Fixed departures from Medellín only; no return times are published. Monday to Sunday.
+  La Ceja and La Unión share one list of times: every trip is assumed to run to La Unión.
+  Fares are those of the buseta; van $17,000 / $18,000 and taxi $18,000 / $19,000.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p13000, name: Pasaje, amount: 13000}
+    - {id: p15000, name: Pasaje, amount: 15000}
+  legs:
+    - {from: CO001432, to: CO001490, product: p13000}
+    - {from: CO001432, to: CO001469, product: p15000}
+
+routes:
+  - id: medellin-la-union
+    long_name: Medellín - La Ceja - La Unión
+    stops: [CO001432, CO001490, CO001469]
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["07:00", "08:00", "09:30", "10:30", "11:30", "12:15", "12:40", "13:30", "15:30", "17:00", "17:20"]

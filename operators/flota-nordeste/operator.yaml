@@ -1,0 +1,26 @@
+# Flota Nordeste (Medellín - Nordeste antioqueño)
+agency:
+  name: Flota Nordeste
+  url: https://terminalesmedellin.com/rutas-de-transportes/flota-nordeste/
+  phone: "+57 312 810 9675"
+  email: flotanordeste@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: no usable timetable -> no feed is built.
+status: routes-only
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/flota-nordeste/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  The page gives one line for the whole company: every hour, 04:00 - 22:00. It does not say which bus goes how far, so no timetable is built.
+  Fares: Yolombó $26,000, Yalí $32,000, Vegachí $34,000, Santa Isabel $44,000, Remedios $50,000, Segovia $50,000, Zaragoza $68,000, El Bagre $78,000.
+
+routes:
+  - id: medellin-el-bagre
+    long_name: Medellín - Yolombó - Vegachí - Remedios - Segovia - El Bagre
+    stops: [CO001433, CO001317, CO000028, CO000040, CO000042, CO000183]
+  - id: medellin-yali
+    long_name: Medellín - Yolombó - Yalí
+    stops: [CO001433, CO001317, CO000030]
