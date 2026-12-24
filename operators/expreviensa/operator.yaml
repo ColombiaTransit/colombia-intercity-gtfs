@@ -1,0 +1,26 @@
+# Expreviensa - Expreso del Viento S.A. (San Bernardo del Viento, Córdoba)
+agency:
+  name: Expreviensa
+  url: https://www.terminaldemonteria.com/viajar
+  phone: "+57 604 782 2413"
+  timezone: America/Bogota
+  lang: es
+
+status: routes-only
+
+sources:
+  - "Terminal de Montería /viajar (raw/departures/CO002236.csv in colombia-operators, scraped 2026-12-01): San Bernardo del Viento via Lorica, every hour 04:15-17:30, 2 h 30"
+
+notes: |
+  Routes only. The terminal gives exactly the same hours for Expreviensa, Sotracor and Tucurá, so this looks like one shared
+  service. It is already in the feed of Tucurá; a second copy would show buses that may not exist.
+  No website found. Full name taken from the company register (San Bernardo del Viento); the link with the name Expreviensa is assumed.
+
+routes:
+  - id: monteria-san-bernardo-del-viento
+    long_name: Montería - Lorica - San Bernardo del Viento
+    stops:
+      - CO002236   # Terminal de Montería
+      - CO002104   # Terminal de Cereté
+      - CO002238   # Terminal de Lorica
+      - CO002896   # San Bernardo del Viento
