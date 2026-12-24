@@ -1,0 +1,46 @@
+# Transportes Quilichao / Vallecaucana (Santander de Quilichao)
+agency:
+  name: Transportes Quilichao
+  url: https://transquilichao.jimdofree.com/
+  phone: "+57 318 350 2410"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://transquilichao.jimdofree.com/ (fares from 2026-01-08), checked 2026-12-24
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+
+notes: |
+  Times come from the table of the Cali terminal of 2024; it lists departures from Cali only. The same hours and interval
+  are assumed in the other direction. Destinations that lie on a longer line with the same interval are
+  taken to be the same buses. Headway-based (frequencies.txt): the interval is an estimate, not a timetable.
+  No day types in the source: every day, holidays not modelled. The total run time is that of the terminal;
+  the times in between are spread with GraphHopper.
+  The terminal lists Vallecaucana with the same hours and says that both are one company: modelled once.
+  Fare Cali - Santander de Quilichao $10,800 (site, 2026). The site also has fares for Buga - Palmira - Candelaria - Puerto Tejada -
+  Santander, but no times: not modelled. Puerto Tejada from Cali has no hours in the table.
+
+fares:
+  currency: COP
+  products:
+    - {id: p10800, name: Pasaje, amount: 10800}
+  legs:
+    - {from: CO001591, to: CO001666, product: p10800}   # Terminal de Cali - Terminal de Santander de Quilichao
+
+routes:
+  - id: cali-santander
+    long_name: Cali - Jamundí - Santander de Quilichao
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001118   # Jamundí
+      - CO001666   # Terminal de Santander de Quilichao
+    run_times: [0, null, 120]
+    return_stops: [CO001666, CO001118, CO001591]
+    return_run_times: [0, null, 120]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:30", end: "22:00", headway_min: 10}
