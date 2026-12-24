@@ -19,7 +19,8 @@ notes: |
   No return is published for San Pedro. The return from Caparrapí runs via La Vega and the return from La Peña directly via Tobía.
   Buses via La Vega and San Francisco also stop at Av. Boyacá / Calle 80 in Bogotá; not modelled, the exact place is not given.
   Not modelled: Villeta - Honda and Villeta - La Dorada (only fares).
-  Fares are published from Bogotá; for the return only those on the timetable page. Run times are GraphHopper road times.
+  Fares are published from Bogotá and apply to both directions.
+  San Pedro is the OSM hamlet; the road network used for the shape ends 1 km before it. Run times are GraphHopper road times.
 
 fares:
   currency: COP
@@ -57,15 +58,6 @@ fares:
     - {from: CO002035, to: CO002364, product: p28000}
     - {from: CO002035, to: CO002817, product: p31000}
     - {from: CO002035, to: CO002382, product: p25000}
-    - {from: CO000719, to: CO002035, product: p50000}
-    - {from: CO002818, to: CO002035, product: p34000}
-    - {from: CO003020, to: CO002035, product: p21000}
-    - {from: CO003022, to: CO002035, product: p35000}
-    - {from: CO003017, to: CO002035, product: p34000}
-    - {from: CO003014, to: CO002035, product: p54000}
-    - {from: CO003021, to: CO002035, product: p28000}
-    - {from: CO003018, to: CO002035, product: p28000}
-    - {from: CO002364, to: CO002035, product: p28000}
 
 routes:
   - id: bogota-caparrapi-facatativa
