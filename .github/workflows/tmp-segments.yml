@@ -1,0 +1,22 @@
+name: Temporary segments
+on:
+  push:
+    branches: [work/santafe]
+    paths: ['.github/workflows/tmp-segments.yml']
+permissions:
+  contents: read
+jobs:
+  seg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          OVERPASS_URL: ${{ vars.OVERPASS_URL }}
+          STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/main/data/stops.csv
+        run: |
+          python scripts/overpass_lookup.py --bbox 4.6,-74.95,5.7,-74.05 --names "Ambalema|La Peña|Nimaima|Nocaima|San Francisco|Supat|tica$|Tob[ií]a|S[ií]quima|Bituima|San Pedro|Gir[oó]n|Alb[aá]n|Sasaima|San Pablo|Pacho|Cambao" --out o.csv
+          sed 's/^/OSM: /' o.csv
