@@ -1,0 +1,76 @@
+# Cooperativa de Transportes de Occidente (Cali)
+agency:
+  name: De Occidente
+  url: https://deoccidente.com/
+  phone: "+57 310 830 9710"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+  - https://deoccidente.com/ (no timetable on the site), checked 2026-12-24
+
+notes: |
+  Times come from the table of the Cali terminal of 2024; it lists departures from Cali only. The same hours and interval
+  are assumed in the other direction. Destinations that lie on a longer line with the same interval are
+  taken to be the same buses. Headway-based (frequencies.txt): the interval is an estimate, not a timetable.
+  No day types in the source: every day, holidays not modelled. Run times from GraphHopper.
+  Cartago every 35 min, Roldanillo every 40 min. Terminal lines taken as part of these: Andalucía, Bugalagrande, La Uribe,
+  La Paila, Zarzal, La Victoria, Obando (all every 40 min). Ansermanuevo has four fixed departures from Cali; no return
+  times are known, so it is one-way. The road after Zarzal is a guess (GraphHopper). La Uribe has no stop yet.
+  Fares of the terminal ($38,400 to Cartago, 2024) are out of date and left out.
+
+routes:
+  - id: cali-cartago
+    long_name: Cali - Buga - Tuluá - Cartago
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001794   # Terminal de Buga
+      - CO001841   # Terminal de Tuluá
+      - CO002994   # Andalucía
+      - CO000495   # Bugalagrande
+      - CO001244   # La Paila
+      - CO001277   # Zarzal
+      - CO002980   # La Victoria
+      - CO000523   # Obando
+      - CO001592   # Terminal de Cartago
+    run_times: [0, null, null, null, null, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:30", end: "19:30", headway_min: 35}
+
+  - id: cali-roldanillo
+    long_name: Cali - Buga - Tuluá - Zarzal - Roldanillo
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001794   # Terminal de Buga
+      - CO001841   # Terminal de Tuluá
+      - CO002994   # Andalucía
+      - CO000495   # Bugalagrande
+      - CO001244   # La Paila
+      - CO001277   # Zarzal
+      - CO002636   # Roldanillo
+    run_times: [0, null, null, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "20:00", headway_min: 40}
+
+  - id: cali-ansermanuevo
+    long_name: Cali - Buga - Tuluá - Ansermanuevo
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001794   # Terminal de Buga
+      - CO001841   # Terminal de Tuluá
+      - CO001277   # Zarzal
+      - CO002995   # Ansermanuevo
+    bidirectional: false
+    run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:10", "09:00", "11:10", "13:50"]
