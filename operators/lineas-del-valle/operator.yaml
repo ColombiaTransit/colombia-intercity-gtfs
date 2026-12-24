@@ -1,0 +1,100 @@
+# Líneas del Valle (Cali)
+agency:
+  name: Líneas del Valle
+  url: https://www.lineasdelvalle.co/
+  phone: "+57 322 511 5140"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - https://www.lineasdelvalle.co/rutas/cali-buga , /rutas/buga-cali and /rutas/cali-aeropuerto (times, travel time, fare), checked 2026-12-24
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+
+notes: |
+  Cali - Buga (hourly 06:00-16:00, both ways) and Cali - airport (hourly 07:00-17:00, one-way) come from the operator's site: fixed times.
+  The site gives fares from $18,000 and $15,000; online $1,000 more.
+  Ginebra (via El Cerrito) every 20 min, Palmira every 10 min and Yotoco every 20 min come from the table of the Cali terminal of 2024:
+  headway-based, with the same hours and interval assumed for the return, and the total run time of the terminal.
+  For Buga that table gives every 15 min and for the airport every 20 min, much more than the site. The site is used there;
+  the other three may also run less often than shown.
+  Not modelled: Jamundí (every 5 min; part of the integration with the MIO), Guacarí (no interval), Candelaria and Florida (one trip),
+  Líneas La Fe Cali - Buga (every 15 min in 2024).
+  No day types: every day, holidays not modelled.
+
+fares:
+  currency: COP
+  products:
+    - {id: p18000, name: Pasaje, amount: 18000}
+    - {id: p15000, name: Pasaje, amount: 15000}
+  legs:
+    - {from: CO001591, to: CO001794, product: p18000}   # Terminal de Cali - Terminal de Buga
+    - {from: CO001591, to: CO002620, product: p15000, both: false}   # Terminal de Cali - Aeropuerto Alfonso Bonilla Aragón
+
+routes:
+  - id: cali-buga
+    long_name: Cali - Buga
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001794   # Terminal de Buga
+    run_times: [0, 70]
+    return_stops: [CO001794, CO001591]
+    return_run_times: [0, 90]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"]
+
+  - id: cali-aeropuerto
+    long_name: Cali - Aeropuerto Alfonso Bonilla Aragón
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002620   # Aeropuerto Alfonso Bonilla Aragón
+    bidirectional: false
+    run_times: [0, 90]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"]
+
+  - id: cali-ginebra
+    long_name: Cali - El Cerrito - Ginebra
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002887   # El Cerrito
+      - CO002990   # Ginebra
+    run_times: [0, null, 90]
+    return_stops: [CO002990, CO002887, CO001591]
+    return_run_times: [0, null, 90]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:25", end: "20:00", headway_min: 20}
+
+  - id: cali-palmira
+    long_name: Cali - Palmira
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO001272   # Palmira
+    run_times: [0, 60]
+    return_stops: [CO001272, CO001591]
+    return_run_times: [0, 60]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:10", end: "22:00", headway_min: 10}
+
+  - id: cali-yotoco
+    long_name: Cali - Yotoco
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO003011   # Yotoco
+    run_times: [0, 60]
+    return_stops: [CO003011, CO001591]
+    return_run_times: [0, 60]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "20:40", headway_min: 20}
