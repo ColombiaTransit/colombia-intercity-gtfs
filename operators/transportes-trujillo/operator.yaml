@@ -1,0 +1,55 @@
+# Transportes Trujillo (Trujillo, Valle del Cauca)
+agency:
+  name: Transportes Trujillo
+  url: https://terminalcali.com/informacion-al-viajero/
+  phone: "+57 317 383 2760"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+
+notes: |
+  Times come from the table of the Cali terminal of 2024; it lists departures from Cali only. The same hours and interval
+  are assumed in the other direction. Destinations that lie on a longer line with the same interval are
+  taken to be the same buses. Headway-based (frequencies.txt): the interval is an estimate, not a timetable.
+  No day types in the source: every day, holidays not modelled. The total run time is that of the terminal;
+  the times in between are spread with GraphHopper.
+  No website found; the link goes to the Cali terminal.
+  Tuluá and Riofrío, each every 30 min via Panorama. Together they give the 15 min that the terminal lists for Yotoco and Mediacanoa.
+  Fares of the terminal are from 2024 and left out.
+
+routes:
+  - id: cali-tulua
+    long_name: Cali - Yotoco - Mediacanoa - Tuluá
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO003011   # Yotoco
+      - CO003012   # Mediacanoa
+      - CO001841   # Terminal de Tuluá
+    run_times: [0, null, null, 90]
+    return_stops: [CO001841, CO003012, CO003011, CO001591]
+    return_run_times: [0, null, null, 90]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:30", end: "20:00", headway_min: 30}
+
+  - id: cali-riofrio
+    long_name: Cali - Yotoco - Mediacanoa - Riofrío
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO003011   # Yotoco
+      - CO003012   # Mediacanoa
+      - CO003013   # Riofrío
+    run_times: [0, null, null, 120]
+    return_stops: [CO003013, CO003012, CO003011, CO001591]
+    return_run_times: [0, null, null, 120]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:30", end: "20:00", headway_min: 30}
