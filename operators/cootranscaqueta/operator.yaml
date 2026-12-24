@@ -1,0 +1,41 @@
+# Cootranscaquetá (Florencia, Caquetá)
+agency:
+  name: Cootranscaquetá
+  url: https://cootranscaqueta.co/
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: no timetable known -> no feed is built.
+status: routes-only
+
+sources:
+  - "https://cootranscaqueta.co/rutas (32 authorised routes, no times or fares), checked 2026-12-23"
+
+notes: |
+  The Bogotá terminal is not given; Salitre is an assumption.
+  Only the routes whose end points are in colombia-stops. Not included: Belén de los Andaquíes, Milán, Albania, San José del Fragua,
+  La Unión Peneya, Río Negro, La Palma, Puerto Torres, San Antonio de Getuchá, Puerto Nuevo, Salamina, Sincelejo, Bolivia, Valdivia,
+  Puerto Tejada, Santa Rosa del Caguán, Granario, Florida, Remolino de Aricunti and Belén - Pitalito.
+
+routes:
+  - id: florencia-puerto-rico
+    long_name: Florencia - El Doncello - Puerto Rico
+    stops: [CO001827, CO001842, CO001963]
+  - id: florencia-cartagena-del-chaira
+    long_name: Florencia - Cartagena del Chairá
+    stops: [CO001827, CO000337]
+  - id: florencia-san-vicente
+    long_name: Florencia - San Vicente del Caguán
+    stops: [CO001827, CO000338]
+  - id: florencia-solita
+    long_name: Florencia - Solita
+    stops: [CO001827, CO001168]
+  - id: acevedo-florencia
+    long_name: Acevedo - Florencia
+    stops: [CO001385, CO001827]
+  - id: curillo-neiva
+    long_name: Curillo - Neiva
+    stops: [CO000850, CO002097]
+  - id: puerto-rico-bogota
+    long_name: Puerto Rico - Bogotá
+    stops: [CO001963, CO002035]

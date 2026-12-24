@@ -1,0 +1,27 @@
+# Cootradelsol - Cooperativa de Transportadores del Sol (Sogamoso, Boyacá)
+agency:
+  name: Cootradelsol
+  url: https://www.cootradelsol.com/
+  phone: "+57 311 811 0418"
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: no timetable known -> no feed is built.
+status: routes-only
+
+sources:
+  - "https://www.cootradelsol.com/rutas/ (list of routes, no times), checked 2026-12-24"
+
+notes: |
+  Three intercity routes from Sogamoso. The site also lists five city routes of Sogamoso; those belong in gtfs-duitama-sogamoso.
+
+routes:
+  - id: sogamoso-aquitania
+    long_name: Sogamoso - Aquitania
+    stops: [CO002237, CO001731]
+  - id: sogamoso-duitama
+    long_name: Sogamoso - Duitama
+    stops: [CO002237, CO002304]
+  - id: sogamoso-tunja
+    long_name: Sogamoso - Tunja
+    stops: [CO002237, CO002297]

@@ -1,0 +1,39 @@
+# Los Delfines O.C. (Boyacá)
+agency:
+  name: Los Delfines
+  url: https://www.facebook.com/losdelfines.co
+  phone: "+57 608 740 5005"
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: no timetable known -> no feed is built.
+status: routes-only
+
+sources:
+  - "Terminal de Transporte de Bogotá consulta de destinos (raw/departures/BOGOTA.csv in colombia-operators), destinations without times"
+  - "Terminal de Chiquinquirá lists the company with Tunja"
+
+notes: |
+  Destinations from Salitre and Satélite Norte. The road and the order of the places are not known, so most routes only have their end points;
+  Jenesano - Ramiriquí on one line is an assumption.
+  No website with times found (2026-12-24).
+
+routes:
+  - id: bogota-ramiriqui
+    long_name: Bogotá (Salitre) - Bogotá (Norte) - Jenesano - Ramiriquí
+    stops: [CO002035, CO002034, CO000458, CO002544]
+  - id: bogota-miraflores
+    long_name: Bogotá (Salitre) - Bogotá (Norte) - Miraflores
+    stops: [CO002035, CO002034, CO002177]
+  - id: bogota-campohermoso
+    long_name: Bogotá (Salitre) - Bogotá (Norte) - Campohermoso
+    stops: [CO002035, CO002034, CO002624]
+  - id: bogota-paez
+    long_name: Bogotá (Norte) - Páez
+    stops: [CO002034, CO001728]
+  - id: bogota-turmeque
+    long_name: Bogotá (Norte) - Turmequé
+    stops: [CO002034, CO002290]
+  - id: bogota-tibana
+    long_name: Bogotá (Norte) - Tibaná
+    stops: [CO002034, CO000492]
