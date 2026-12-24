@@ -1,0 +1,47 @@
+# Cotracibol (Medellín - Ciudad Bolívar, Antioquia)
+agency:
+  name: Cotracibol
+  url: https://www.cotracibol.com/
+  phone: "+57 311 354 9292"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/cotracibol/ (Terminales Medellín), checked 2026-12-24"
+  - "https://www.cotracibol.com/ (route and phone, no times), checked 2026-12-24"
+
+notes: |
+  Shared taxis every hour and three vans a day, Monday to Sunday.
+  Only the window and the interval from Medellín are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  The vans are fixed departures from Medellín; no return times are published. The fare is that of the van ($40,000); the taxi costs $46,000.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p40000, name: Pasaje, amount: 40000}
+  legs:
+    - {from: CO001432, to: CO001509, product: p40000}
+
+routes:
+  - id: medellin-ciudad-bolivar-taxi
+    long_name: Medellín - Ciudad Bolívar (taxi)
+    stops: [CO001432, CO001509]
+    run_times: [0, null]
+    return_stops: [CO001509, CO001432]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:00", end: "18:00", headway_min: 60}
+  - id: medellin-ciudad-bolivar-van
+    long_name: Medellín - Ciudad Bolívar (van)
+    stops: [CO001432, CO001509]
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["05:00", "12:15", "17:15"]

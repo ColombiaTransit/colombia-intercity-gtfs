@@ -1,0 +1,38 @@
+# Transportes Montebello (Medellín - Montebello)
+agency:
+  name: Transportes Montebello
+  url: https://terminalesmedellin.com/rutas-de-transportes/montebello/
+  phone: "+57 314 767 6363"
+  email: trans.Montebello@gmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/montebello/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Only the window and the interval from Medellín are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  No day types are given: every day.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p17000, name: Pasaje, amount: 17000}
+  legs:
+    - {from: CO001432, to: CO000056, product: p17000}
+
+routes:
+  - id: medellin-montebello
+    long_name: Medellín - Montebello
+    stops: [CO001432, CO000056]
+    run_times: [0, null]
+    return_stops: [CO000056, CO001432]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "07:00", end: "17:45", headway_min: 30}

@@ -1,0 +1,23 @@
+# Cooptratam (Medellín - Santa Bárbara - Támesis)
+agency:
+  name: Cooptratam
+  url: https://terminalesmedellin.com/rutas-de-transportes/tratam-s-a-s/
+  phone: "+57 310 829 2120"
+  email: cooptratam@gmail.com
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: no usable timetable -> no feed is built.
+status: routes-only
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/tratam-s-a-s/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Six departures (05:30, 08:30, 12:00, 14:00, 15:00, 16:00) without saying to which of the thirteen destinations, so no timetable is built.
+  Fares: Versalles $15,000, Santa Bárbara $16,000, La Pintada $24,000, Palermo $26,000, Támesis $27,000, San Pablo $35,000, and others.
+
+routes:
+  - id: medellin-tamesis
+    long_name: Medellín - Santa Bárbara - La Pintada - Támesis
+    stops: [CO001432, CO002884, CO002493, CO001510, CO001326]
