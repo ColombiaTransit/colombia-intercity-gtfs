@@ -1,0 +1,49 @@
+# Transportes Jericó Pueblorrico Tarso S.A.S. (Medellín - Tarso - Pueblorrico)
+agency:
+  name: Transportes Jericó
+  url: https://www.transjericopricotarso.com/
+  phone: "+57 315 649 7414"
+  email: gestionhumana@transjericopricotarso.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+holiday_as: sun   # holidays (festivos) run the Sunday timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/transportes-jerico/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  The terminal gives two lists, taken over as they are labelled: Medellín - Pueblorrico (Monday - Saturday) and Pueblorrico - Medellín
+  (Sundays and holidays). The other direction is not published for either day type. The label of the second list may be a mistake.
+  No times for Jericó ($41,500), Támesis ($30,000), Fredonia ($19,000) and La Pintada ($25,000).
+  The way via Bolombolo and Tarso is an assumption based on the fare table. The own website refused access (HTTP 403) on 2026-12-24.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p11000, name: Pasaje, amount: 11000}
+    - {id: p21000, name: Pasaje, amount: 21000}
+    - {id: p37500, name: Pasaje, amount: 37500}
+    - {id: p41500, name: Pasaje, amount: 41500}
+  legs:
+    - {from: CO001432, to: CO002470, product: p11000}
+    - {from: CO001432, to: CO001408, product: p21000}
+    - {from: CO001432, to: CO001327, product: p37500}
+    - {from: CO001432, to: CO001321, product: p41500}
+
+routes:
+  - id: medellin-pueblorrico
+    long_name: Medellín - Bolombolo - Tarso - Pueblorrico
+    stops: [CO001432, CO002470, CO001408, CO001327, CO001321]
+    run_times: [0, null, null, null, null]
+    return_stops: [CO001321, CO001327, CO001408, CO002470, CO001432]
+    return_run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat]
+        direction: outbound
+        departures: ["04:30", "06:00", "06:30", "07:00", "08:30", "09:00", "10:30", "13:30", "14:30", "15:30", "16:30", "18:00", "19:00", "20:00", "21:00", "22:00", "23:30"]
+      - days: [sun]
+        direction: return
+        departures: ["04:30", "06:00", "07:00", "08:30", "09:00", "10:00", "11:00", "12:00", "13:30", "15:00", "16:00", "17:00", "18:00", "19:30", "20:00", "21:00"]
