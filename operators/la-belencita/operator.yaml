@@ -1,0 +1,26 @@
+# Empresa de Transporte La Belencita (Salazar de las Palmas, Norte de Santander)
+agency:
+  name: Transporte La Belencita
+  url: https://www.transbelencita.com/
+  timezone: America/Bogota
+  lang: es
+  phone: "320 459 7623"
+
+# routes-only: no timetable known -> no feed is built.
+status: routes-only
+
+sources:
+  - "https://www.transbelencita.com/ (daily trips between Salazar, Cúcuta, Lourdes and Gramalote, no times; seen 2026-12-24)"
+
+notes: |
+  The website names the four towns, not the lines between them. The two lines from Cúcuta are an assumption.
+  The offices are open 04:00 - 18:00 (Sundays and holidays until 17:00); these are office hours, not departures.
+  Gramalote and Lourdes are the town centres; the terminal records there have no position.
+
+routes:
+  - id: cucuta-salazar
+    long_name: Cúcuta - Salazar de las Palmas
+    stops: [CO001976, CO001691]
+  - id: cucuta-lourdes
+    long_name: Cúcuta - Gramalote - Lourdes
+    stops: [CO001976, CO000946, CO000950]

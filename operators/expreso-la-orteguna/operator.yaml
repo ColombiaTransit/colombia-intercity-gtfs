@@ -1,0 +1,37 @@
+# Expreso La Orteguna (Ortega, Tolima)
+agency:
+  name: Expreso La Orteguna
+  url: https://expresolaorteguna.com/
+  timezone: America/Bogota
+  lang: es
+  phone: "311 457 3667"
+
+# routes-only: no timetable known -> no feed is built.
+status: routes-only
+
+sources:
+  - "https://expresolaorteguna.com/rutas.php (four routes and the ticket offices, no times; seen 2026-12-24)"
+  - "Terminal de Transporte de Bogotá consulta de destinos (raw/departures/BOGOTA.csv in colombia-operators), destinations without times"
+
+notes: |
+  The website calls Ortega - Ibagué "frequent" and Bogotá "scheduled", without hours.
+  The order of the places on the Bogotá lines is an assumption. El Guamo is only listed for departures from Salitre.
+  Ortega is the town centre (OpenStreetMap), not the ticket office.
+  The office in Chaparral is the administration; no route to Chaparral is published.
+
+routes:
+  - id: ortega-ibague
+    long_name: Ortega - Ibagué
+    stops: [CO003030, CO002028]
+  - id: ortega-espinal
+    long_name: Ortega - Espinal
+    stops: [CO003030, CO002348]
+  - id: ortega-girardot
+    long_name: Ortega - Girardot
+    stops: [CO003030, CO002184]
+  - id: bogota-ortega
+    long_name: Bogotá (Salitre) - Espinal - Guamo - Ortega
+    stops: [CO002035, CO002348, CO002388, CO003030]
+  - id: bogota-sur-ortega
+    long_name: Bogotá (Sur) - Espinal - Ortega
+    stops: [CO002033, CO002348, CO003030]

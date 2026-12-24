@@ -72,6 +72,7 @@ Routes-only:
   Apulo CO001744 (legacy); Capellanía (Cajicá) not in colombia-stops
 - Atransec members (new from OSM): Pueblo Rico CO002983, Viterbo CO002984, Asia CO002985, La Marina CO002986,
   Playa Rica CO002987; not located: Puerto Royal, Acapulco (Pereira - Viterbo road)
-- CHECK: Santa Cecilia CO002738 / CO002644 (verified) has the same coordinates as Pueblo Rico town (OSM node/6597947027,
-  5.22158,-76.03022); Santa Cecilia is a corregimiento further west - position probably wrong
+- New from OSM: Ortega CO003030 (Expreso La Orteguna), Cunday CO003031 (Cootransgirardot)
+- La Belencita / Cooptransoriente: town centres of Gramalote CO000946, Lourdes CO000950, Chinácota CO000626 and
+  El Zulia CO000685 (osm; the terminal records there have no coordinates)
 - Santuario CO001144 (osm), Terminal de Santuario CO001810 and Terminal de Cerritos CO002109 have no coordinates

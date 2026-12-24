@@ -13,7 +13,7 @@ sources:
 
 notes: |
   Destinations from Bogotá Salitre and Bogotá Sur. The order of the places on one line is an assumption.
-  Cunday (from Salitre) is not included: it is not in colombia-stops yet.
+  Cunday is the town centre (OpenStreetMap).
   No website with times found (2026-12-24).
 
 routes:
@@ -26,3 +26,6 @@ routes:
   - id: bogota-campoalegre
     long_name: Bogotá (Salitre) - Campoalegre
     stops: [CO002035, CO001849]
+  - id: bogota-cunday
+    long_name: Bogotá (Salitre) - Melgar - Cunday
+    stops: [CO002035, CO002095, CO003031]

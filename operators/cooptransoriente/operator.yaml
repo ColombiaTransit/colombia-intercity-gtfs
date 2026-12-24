@@ -1,0 +1,25 @@
+# Cooptransoriente (Cúcuta, Norte de Santander)
+agency:
+  name: Cooptransoriente
+  url: https://www.cooptransoriente.com/
+  timezone: America/Bogota
+  lang: es
+  phone: "313 218 9767"
+
+# routes-only: no timetable known -> no feed is built.
+status: routes-only
+
+sources:
+  - "https://www.cooptransoriente.com/ (two destinations, Chinácota and El Zulia, no times; seen 2026-12-24)"
+
+notes: |
+  The website calls El Zulia a metropolitan service; check it against gtfs-cucuta before adding times here.
+  Chinácota and El Zulia are the town centres; the terminal records there have no position.
+
+routes:
+  - id: cucuta-chinacota
+    long_name: Cúcuta - Chinácota
+    stops: [CO001976, CO000626]
+  - id: cucuta-el-zulia
+    long_name: Cúcuta - El Zulia
+    stops: [CO001976, CO000685]
