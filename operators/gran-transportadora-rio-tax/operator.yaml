@@ -1,0 +1,36 @@
+# Gran Transportadora Rio Tax S.A. (Manizales)
+agency:
+  name: Rio Tax
+  url: https://terminaldemanizales.com.co/institucional/buscador-de-rutas/
+  phone: "+57 606 878 6156"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Manizales buscador de rutas (raw/departures/CO001587.csv in colombia-operators, read 2026-12-01): Mariquita 3 h and Honda 3 h 14, every hour 07:00-18:00; La Dorada without hours"
+
+notes: |
+  No website found; the link goes to the terminal of Manizales.
+  Only departures from Manizales are known; the same hours are assumed for the way back. Hourly texts of this terminal are partly
+  standard phrases, so the service is headway-based (frequencies.txt), not a timetable. No day types: every day.
+  Mariquita and Honda have the same hours: one route. La Dorada is left out, because its hours are not known.
+  Run times from the terminal; Fresno is spread with GraphHopper.
+
+routes:
+  - id: manizales-honda
+    long_name: Manizales - Fresno - Mariquita - Honda
+    stops:
+      - CO001587   # Terminal de Manizales
+      - CO000941   # Fresno
+      - CO001816   # Terminal de Mariquita
+      - CO002312   # Terminal de Honda
+    run_times: [0, null, null, 194]
+    return_stops: [CO002312, CO001816, CO000941, CO001587]
+    return_run_times: [0, null, null, 194]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "07:00", end: "18:00", headway_min: 60}
