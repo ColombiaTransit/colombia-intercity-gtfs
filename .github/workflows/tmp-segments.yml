@@ -1,0 +1,20 @@
+name: Temporary lookup
+on:
+  push:
+    branches: [work/tolima]
+    paths: ['.github/workflows/tmp-segments.yml']
+permissions:
+  contents: read
+jobs:
+  seg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env:
+          OVERPASS_URL: ${{ vars.OVERPASS_URL }}
+          STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/main/data/stops.csv
+        run: |
+          python scripts/overpass_lookup.py --bbox 3.5,-75.6,4.4,-74.3 --names "^(Ortega|Cunday)$" --out o.csv; sed 's/^/OSM: /' o.csv
