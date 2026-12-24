@@ -1,0 +1,184 @@
+# Flota Santa Fe Ltda. (Bogotá - Gualivá, Magdalena Centro, Rionegro)
+agency:
+  name: Flota Santa Fe
+  url: https://flotasantafe.com/
+  phone: "+57 317 368 6426"
+  email: info@flotasantafe.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://flotasantafe.com/horariosn.php (Horarios y Destinos 2026: departures per route, both directions, updated January 2026), checked 2026-12-24"
+  - "https://flotasantafe.com/tarifas.php (fares from 1 January 2026), checked 2026-12-24"
+
+notes: |
+  Daily departures. The home page lists slightly more trips (Ambalema 16:15, Vergara 15:30); the timetable page is followed.
+  Girón (Cundinamarca; 14:00 from Bogotá, 05:30 back) is not modelled: its position is not known.
+  No return is published for San Pedro. The return from Caparrapí runs via La Vega and the return from La Peña directly via Tobía.
+  Buses via La Vega and San Francisco also stop at Av. Boyacá / Calle 80 in Bogotá; not modelled, the exact place is not given.
+  Not modelled: Villeta - Honda and Villeta - La Dorada (only fares).
+  Fares are published from Bogotá; for the return only those on the timetable page. Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p15000, name: Pasaje, amount: 15000}
+    - {id: p21000, name: Pasaje, amount: 21000}
+    - {id: p24000, name: Pasaje, amount: 24000}
+    - {id: p25000, name: Pasaje, amount: 25000}
+    - {id: p28000, name: Pasaje, amount: 28000}
+    - {id: p31000, name: Pasaje, amount: 31000}
+    - {id: p34000, name: Pasaje, amount: 34000}
+    - {id: p35000, name: Pasaje, amount: 35000}
+    - {id: p38000, name: Pasaje, amount: 38000}
+    - {id: p50000, name: Pasaje, amount: 50000}
+    - {id: p54000, name: Pasaje, amount: 54000}
+    - {id: p63000, name: Pasaje, amount: 63000}
+  legs:
+    - {from: CO002035, to: CO003014, product: p54000}
+    - {from: CO002035, to: CO003015, product: p28000}
+    - {from: CO002035, to: CO000721, product: p50000}
+    - {from: CO002035, to: CO000719, product: p50000}
+    - {from: CO002035, to: CO001838, product: p15000}
+    - {from: CO002035, to: CO002355, product: p38000}
+    - {from: CO002035, to: CO003016, product: p24000}
+    - {from: CO002035, to: CO003017, product: p34000}
+    - {from: CO002035, to: CO001934, product: p21000}
+    - {from: CO002035, to: CO003018, product: p28000}
+    - {from: CO002035, to: CO003019, product: p25000}
+    - {from: CO002035, to: CO003020, product: p21000}
+    - {from: CO002035, to: CO002818, product: p34000}
+    - {from: CO002035, to: CO003024, product: p63000}
+    - {from: CO002035, to: CO003021, product: p28000}
+    - {from: CO002035, to: CO003023, product: p31000}
+    - {from: CO002035, to: CO003022, product: p35000}
+    - {from: CO002035, to: CO002364, product: p28000}
+    - {from: CO002035, to: CO002817, product: p31000}
+    - {from: CO002035, to: CO002382, product: p25000}
+    - {from: CO000719, to: CO002035, product: p50000}
+    - {from: CO002818, to: CO002035, product: p34000}
+    - {from: CO003020, to: CO002035, product: p21000}
+    - {from: CO003022, to: CO002035, product: p35000}
+    - {from: CO003017, to: CO002035, product: p34000}
+    - {from: CO003014, to: CO002035, product: p54000}
+    - {from: CO003021, to: CO002035, product: p28000}
+    - {from: CO003018, to: CO002035, product: p28000}
+    - {from: CO002364, to: CO002035, product: p28000}
+
+routes:
+  - id: bogota-caparrapi-facatativa
+    long_name: Bogotá (Salitre) - Facatativá - Villeta - Guaduas - Caparrapí
+    stops: [CO002035, CO001838, CO002382, CO002355, CO000719]
+    run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["04:00", "06:00", "07:00", "09:15", "11:00"]
+  - id: bogota-caparrapi-la-vega
+    long_name: Bogotá (Salitre) - La Vega - Villeta - Guaduas - Caparrapí
+    stops: [CO002035, CO001934, CO002382, CO002355, CO000719]
+    run_times: [0, null, null, null, null]
+    return_stops: [CO000719, CO002355, CO002382, CO001934, CO002035]
+    return_run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["13:00", "15:00"]
+        return_departures: ["03:00", "06:30", "08:00", "11:00", "13:00"]
+  - id: bogota-san-pedro
+    long_name: Bogotá (Salitre) - Villeta - Guaduas - Caparrapí - San Pedro
+    stops: [CO002035, CO001838, CO002382, CO002355, CO000719, CO003024]
+    run_times: [0, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["05:00"]
+  - id: bogota-nimaima
+    long_name: Bogotá (Salitre) - La Vega - Nocaima - Nimaima
+    stops: [CO002035, CO001934, CO003019, CO003018]
+    run_times: [0, null, null, null]
+    return_stops: [CO003018, CO003019, CO001934, CO002035]
+    return_run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:30", "08:20", "12:20", "15:20"]
+        return_departures: ["05:45", "08:00", "14:00", "16:00"]
+  - id: bogota-ambalema
+    long_name: Bogotá (Salitre) - Facatativá - San Juan de Rioseco - Cambao - Ambalema
+    stops: [CO002035, CO001838, CO003016, CO003015, CO002817, CO002818, CO000721, CO003014]
+    run_times: [0, null, null, null, null, null, null, null]
+    return_stops: [CO003014, CO000721, CO002818, CO002817, CO003015, CO003016, CO001838, CO002035]
+    return_run_times: [0, null, null, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["04:50", "08:20", "12:20"]
+        return_departures: ["05:00", "11:30", "13:30"]
+  - id: bogota-san-juan-de-rioseco
+    long_name: Bogotá (Salitre) - Facatativá - Vianí - San Juan de Rioseco
+    stops: [CO002035, CO001838, CO003016, CO003015, CO002817, CO002818]
+    run_times: [0, null, null, null, null, null]
+    return_stops: [CO002818, CO002817, CO003015, CO003016, CO001838, CO002035]
+    return_run_times: [0, null, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:45", "11:15", "14:15", "16:15"]
+        return_departures: ["03:30", "04:30", "10:00", "16:00"]
+  - id: bogota-la-pena-villeta
+    long_name: Bogotá (Salitre) - La Vega - Villeta - Tobía - La Peña
+    stops: [CO002035, CO001934, CO002382, CO003023, CO003017]
+    run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["06:00", "08:00", "10:00", "13:45"]
+  - id: bogota-la-pena
+    long_name: Bogotá (Salitre) - La Vega - Tobía - La Peña
+    stops: [CO002035, CO001934, CO003023, CO003017]
+    run_times: [0, null, null, null]
+    return_stops: [CO003017, CO003023, CO001934, CO002035]
+    return_run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00"]
+        return_departures: ["04:45", "06:00", "09:00", "11:00", "15:00"]
+  - id: bogota-supata
+    long_name: Bogotá (Salitre) - San Francisco - Supatá
+    stops: [CO002035, CO003020, CO003021]
+    run_times: [0, null, null]
+    return_stops: [CO003021, CO003020, CO002035]
+    return_run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:00", "06:15", "07:30", "09:00", "10:30", "12:00", "13:00", "14:45", "16:30", "17:30"]
+        return_departures: ["06:00", "07:00", "08:00", "10:00", "12:00", "14:30", "15:45"]
+  - id: bogota-san-francisco
+    long_name: Bogotá (Salitre) - San Francisco
+    stops: [CO002035, CO003020]
+    run_times: [0, null]
+    return_stops: [CO003020, CO002035]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["09:40", "11:15", "15:30", "18:00"]
+        return_departures: ["04:00", "05:00", "06:00", "07:00", "08:00", "10:00", "12:00", "14:00"]
+  - id: bogota-utica
+    long_name: Bogotá (Salitre) - La Vega - Villeta - Útica
+    stops: [CO002035, CO001934, CO002382, CO003022]
+    run_times: [0, null, null, null]
+    return_stops: [CO003022, CO002382, CO001934, CO002035]
+    return_run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["05:40", "08:50", "10:30", "14:30", "16:50"]
+        return_departures: ["04:00", "05:00", "10:00", "13:00", "15:00"]
+  - id: bogota-vergara
+    long_name: Bogotá (Salitre) - La Vega - Nocaima - Vergara
+    stops: [CO002035, CO001934, CO003019, CO002364]
+    run_times: [0, null, null, null]
+    return_stops: [CO002364, CO003019, CO001934, CO002035]
+    return_run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        departures: ["10:50"]
+        return_departures: ["15:30"]

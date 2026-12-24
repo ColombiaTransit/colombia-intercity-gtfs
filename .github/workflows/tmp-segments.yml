@@ -16,6 +16,7 @@ jobs:
       - env:
           GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
           OVERPASS_URL: ${{ vars.OVERPASS_URL }}
-          STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/main/data/stops.csv
+          STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/add/flota-santa-fe/data/stops.csv
         run: |
-          python scripts/overpass_lookup.py --municipality-of "5.5082719,-74.4714361;5.1236929,-74.4490715;4.9749361,-74.2895684;5.1976554,-74.3941494" | sed "s/^/MUN: /"
+          python scripts/segments.py flota-santa-fe sensacion transporcol cootransibo extra-rapido-los-motilones cootracosta cootransrio
+          tar cJ operators/{flota-santa-fe,sensacion,transporcol,cootransibo,extra-rapido-los-motilones,cootracosta,cootransrio}/segments.csv | base64 -w 4000 | sed 's/^/SEG:/'
