@@ -1,0 +1,54 @@
+# Trans Yumbo S.A. (Yumbo, Valle del Cauca)
+agency:
+  name: Trans Yumbo
+  url: https://terminalcali.com/informacion-al-viajero/
+  phone: "+57 602 665 3848"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+
+notes: |
+  Times come from the table of the Cali terminal of 2024; it lists departures from Cali only. The same hours and interval
+  are assumed in the other direction. Destinations that lie on a longer line with the same interval are
+  taken to be the same buses. Headway-based (frequencies.txt): the interval is an estimate, not a timetable.
+  No day types in the source: every day, holidays not modelled. The total run time is that of the terminal;
+  the times in between are spread with GraphHopper.
+  No website found; the link goes to the Cali terminal.
+  Yumbo every 3 min: the terminal lists this twice, via the Autopista and via the old road. One line is modelled, on the road that
+  GraphHopper chooses. Vijes every 10 min; Mulaló has the same hours and interval and is taken to be the same buses.
+  Fares of the terminal are from 2024 and left out.
+
+routes:
+  - id: cali-yumbo
+    long_name: Cali - Yumbo
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO003008   # Yumbo
+    run_times: [0, 45]
+    return_stops: [CO003008, CO001591]
+    return_run_times: [0, 45]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:30", end: "22:00", headway_min: 3}
+
+  - id: cali-vijes
+    long_name: Cali - Yumbo - Mulaló - Vijes
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO003008   # Yumbo
+      - CO003009   # Mulaló
+      - CO003010   # Vijes
+    run_times: [0, null, null, 80]
+    return_stops: [CO003010, CO003009, CO003008, CO001591]
+    return_run_times: [0, null, null, 80]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "04:50", end: "22:00", headway_min: 10}
