@@ -1,0 +1,26 @@
+# Transportes Juan B. Vásquez (Medellín - Gómez Plata - Guadalupe)
+agency:
+  name: Juan B. Vásquez
+  url: https://terminalesmedellin.com/rutas-de-transportes/juan-b-vasquez/
+  phone: "+57 311 334 1996"
+  timezone: America/Bogota
+  lang: es
+
+# routes-only: no usable timetable -> no feed is built.
+status: routes-only
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/juan-b-vasquez/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Only a window (04:40 - 18:30), no interval.
+  Fares: Gómez Plata $27,000, Guadalupe $32,000, Carolina del Príncipe $28,000, El Salto $31,000.
+  Carolina del Príncipe and El Salto have no position in colombia-stops.
+
+routes:
+  - id: medellin-guadalupe
+    long_name: Medellín - Guadalupe
+    stops: [CO001433, CO000049]
+  - id: medellin-gomez-plata
+    long_name: Medellín - Gómez Plata
+    stops: [CO001433, CO000177]

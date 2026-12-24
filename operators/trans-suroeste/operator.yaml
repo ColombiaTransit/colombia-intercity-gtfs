@@ -1,0 +1,59 @@
+# Transportes Suroeste Antioqueño (Medellín - Andes - Jardín)
+agency:
+  name: Trans Suroeste
+  url: https://terminalesmedellin.com/rutas-de-transportes/trans-suroeste-antioqueno/
+  phone: "+57 300 445 2882"
+  email: transportesuroeste@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/trans-suroeste-antioqueno/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Fixed departures from Medellín only; no return times are published.
+  Hispania and Andes have the same times (07:40, 09:30): one bus. Buses to Jardín are assumed to call at Bolombolo, Hispania and Andes.
+  Fares are those of the bus; a camioneta costs $2,000 to $4,000 more.
+  No day types are given: every day.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p20000, name: Pasaje, amount: 20000}
+    - {id: p25000, name: Pasaje, amount: 25000}
+    - {id: p30000, name: Pasaje, amount: 30000}
+    - {id: p40000, name: Pasaje, amount: 40000}
+  legs:
+    - {from: CO001432, to: CO001408, product: p20000}
+    - {from: CO001432, to: CO001401, product: p25000}
+    - {from: CO001432, to: CO001302, product: p30000}
+    - {from: CO001432, to: CO001429, product: p40000}
+
+routes:
+  - id: medellin-bolombolo
+    long_name: Medellín - Bolombolo
+    stops: [CO001432, CO001408]
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["05:40", "06:55"]
+  - id: medellin-andes
+    long_name: Medellín - Hispania - Andes
+    stops: [CO001432, CO001408, CO001401, CO001302]
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["07:40", "09:30"]
+  - id: medellin-jardin
+    long_name: Medellín - Andes - Jardín
+    stops: [CO001432, CO001408, CO001401, CO001302, CO001429]
+    run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["12:00", "12:30", "13:30", "14:00", "15:20", "15:45", "17:00", "17:20", "18:30"]

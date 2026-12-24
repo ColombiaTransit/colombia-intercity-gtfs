@@ -1,0 +1,53 @@
+# Tratam - Transportes Titiribí Amagá Medellín
+agency:
+  name: Tratam
+  url: https://tratam.co/
+  phone: "+57 604 590 5907"
+  email: gerente@transportestratam.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/transportes-titiribi-amaga-medellin-s-a-s/ (Terminales Medellín), checked 2026-12-24"
+  - "https://tratam.co/ (2026 fares) and https://tratam.co/horarios/ (first departures), checked 2026-12-24"
+
+notes: |
+  Fixed departures from Medellín only; no return times are published. Monday to Sunday.
+  Medellín - Titiribí: every hour at :15, 06:15 - 18:15. The list for Albania contains the same times up to 17:15; the other times on it
+  are the buses that end in Albania (corregimiento of Titiribí).
+  tratam.co only gives first departures: Medellín 05:00, Titiribí 06:00, Amagá 03:45. The terminal has 05:15 as the first bus.
+  Fares are those of the bus (2026); a microbús costs $500 to $1,500 more.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p7500, name: Pasaje, amount: 7500}
+    - {id: p11500, name: Pasaje, amount: 11500}
+    - {id: p15000, name: Pasaje, amount: 15000}
+    - {id: p19000, name: Pasaje, amount: 19000}
+  legs:
+    - {from: CO001432, to: CO001288, product: p11500}
+    - {from: CO001432, to: ALBANIA, product: p15000}
+    - {from: CO001432, to: CO000046, product: p19000}
+    - {from: CO001288, to: CO000046, product: p7500}
+
+routes:
+  - id: medellin-titiribi
+    long_name: Medellín - Amagá - Titiribí
+    stops: [CO001432, CO001288, ALBANIA, CO000046]
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["06:15", "07:15", "08:15", "09:15", "10:15", "11:15", "12:15", "13:15", "14:15", "15:15", "16:15", "17:15", "18:15"]
+  - id: medellin-albania
+    long_name: Medellín - Amagá - Albania
+    stops: [CO001432, CO001288, ALBANIA]
+    run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["05:15", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "15:50", "16:00", "16:10", "16:50", "17:00", "17:10"]

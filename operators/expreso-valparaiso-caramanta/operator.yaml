@@ -1,0 +1,42 @@
+# Expreso Valparaíso Caramanta
+agency:
+  name: Expreso Valparaíso Caramanta
+  url: https://terminalesmedellin.com/rutas-de-transportes/expreso-valparaiso-caramanta-ltda/
+  phone: "+57 317 432 5201"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/expreso-valparaiso-caramanta-ltda/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Fixed departures from Medellín only; no return times are published. Monday to Sunday.
+  One list of times for all destinations: every bus is assumed to run to Caramanta.
+  Damasco ($23,000), La Fabiana ($33,000) and El Líbano ($46,500) are not modelled: no stop in colombia-stops.
+  Buses and taxis.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p18000, name: Pasaje, amount: 18000}
+    - {id: p26000, name: Pasaje, amount: 26000}
+    - {id: p41000, name: Pasaje, amount: 41000}
+    - {id: p47500, name: Pasaje, amount: 47500}
+  legs:
+    - {from: CO001432, to: CO002493, product: p18000}
+    - {from: CO001432, to: CO001510, product: p26000}
+    - {from: CO001432, to: CO000140, product: p41000}
+    - {from: CO001432, to: CO000141, product: p47500}
+
+routes:
+  - id: medellin-caramanta
+    long_name: Medellín - La Pintada - Valparaíso - Caramanta
+    stops: [CO001432, CO002493, CO001510, CO000140, CO000141]
+    run_times: [0, null, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["06:45", "08:45", "10:45", "12:20", "13:45", "14:45", "15:30", "16:15", "17:00", "18:15"]

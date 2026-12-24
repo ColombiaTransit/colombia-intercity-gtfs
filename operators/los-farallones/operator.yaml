@@ -1,0 +1,40 @@
+# Transportes Los Farallones (Medellín - La Pintada)
+agency:
+  name: Los Farallones
+  url: https://terminalesmedellin.com/rutas-de-transportes/trans-los-farallones/
+  phone: "+57 310 603 8967"
+  email: transfarallones@yahoo.es
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/trans-los-farallones/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  Fixed departures from Medellín only; no return times are published.
+  One list of times for Versalles, Santa Bárbara and La Pintada: every bus is assumed to run to La Pintada.
+  No day types are given: every day.
+  Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p15000, name: Pasaje, amount: 15000}
+    - {id: p16000, name: Pasaje, amount: 16000}
+    - {id: p24000, name: Pasaje, amount: 24000}
+  legs:
+    - {from: CO001432, to: CO002884, product: p15000}
+    - {from: CO001432, to: CO002493, product: p16000}
+    - {from: CO001432, to: CO001510, product: p24000}
+
+routes:
+  - id: medellin-la-pintada
+    long_name: Medellín - Santa Bárbara - La Pintada
+    stops: [CO001432, CO002884, CO002493, CO001510]
+    run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["06:14", "08:20", "10:20", "12:20", "14:20", "16:20", "17:15"]

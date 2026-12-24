@@ -1,0 +1,24 @@
+name: Temporary segments
+on:
+  push:
+    branches: [work/medellin]
+    paths: ['.github/workflows/tmp-segments.yml']
+permissions:
+  contents: read
+jobs:
+  seg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          OVERPASS_URL: ${{ vars.OVERPASS_URL }}
+          STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/main/data/stops.csv
+        run: |
+          mv operators/tratam /tmp/
+          python scripts/segments.py cotracibol flota-el-carmen flota-fredonia los-farallones transportes-montebello sotrayar trans-suroeste transuran expreso-valparaiso-caramanta veloriente
+          tar cJ operators/{cotracibol,flota-el-carmen,flota-fredonia,los-farallones,transportes-montebello,sotrayar,trans-suroeste,transuran,expreso-valparaiso-caramanta,veloriente}/segments.csv | base64 -w 4000 | sed 's/^/SEG:/'
+          curl -s "$OVERPASS_URL" --data-urlencode 'data=[out:json];(node[place][name~"Albania|Damasco|Fabiana|L.bano|Tr.nsito|Bel.n|El Salto|Carolina del Pr|Santa Isabel",i](5.4,-76.1,7.2,-74.6););out;' | python -c "import json,sys;[print('OSM:',e['id'],e['lat'],e['lon'],e['tags'].get('name'),e['tags'].get('place')) for e in json.load(sys.stdin)['elements']]"
