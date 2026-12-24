@@ -18,5 +18,5 @@ jobs:
           OVERPASS_URL: ${{ vars.OVERPASS_URL }}
           STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/main/data/stops.csv
         run: |
-          python scripts/overpass_lookup.py --bbox 5.4,-76.1,7.2,-74.6 --names "^(La |El )?(Albania|Damasco|Fabiana|L[ií]bano|Tr[aá]nsito|Bel[eé]n|Salto)|Carolina|Santa Isabel" --out o.csv
-          sed 's/^/OSM: /' o.csv
+          python scripts/segments.py tratam
+          tar cJ operators/tratam/segments.csv | base64 -w 4000 | sed 's/^/SEG:/'
