@@ -1,0 +1,26 @@
+# Transporcol (Santa Marta - Ciénaga)
+agency:
+  name: Transporcol
+  url: https://transporcol.com/
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Santa Marta departures table (raw/departures/CO001554.csv in colombia-operators; https://terminaldesantamarta.com/home, read 2026-11-30)"
+
+notes: |
+  Fixed departures from Santa Marta only; no return times, fares or day types are published: every day.
+  Run times are GraphHopper road times.
+  The own website only shows special transport.
+
+routes:
+  - id: santa-marta-cienaga
+    long_name: Santa Marta - Ciénaga
+    stops: [CO001554, CO001844]
+    run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        departures: ["04:20", "04:40", "06:40", "09:00", "09:25", "11:35", "13:15", "14:00", "16:40", "17:10", "19:10"]
