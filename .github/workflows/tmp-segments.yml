@@ -1,0 +1,21 @@
+name: Temporary segments
+on:
+  push:
+    branches: [work/medellin2]
+    paths: ['.github/workflows/tmp-segments.yml']
+permissions:
+  contents: read
+jobs:
+  seg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env:
+          GRAPHHOPPER_URL: ${{ vars.GRAPHHOPPER_URL }}
+          STOPS_URL: https://raw.githubusercontent.com/ColombiaTransit/colombia-stops/main/data/stops.csv
+        run: |
+          python scripts/segments.py sotramar transportes-jerico cooncor chachafruto
+          tar cJ operators/{sotramar,transportes-jerico,cooncor,chachafruto}/segments.csv | base64 -w 4000 | sed 's/^/SEG:/'

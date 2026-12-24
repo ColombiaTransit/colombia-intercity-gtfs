@@ -1,0 +1,22 @@
+# Sotragur (Medellín - Guarne)
+agency:
+  name: Sotragur
+  url: https://sotragur.com/
+  phone: "+57 312 896 0293"
+  email: info@sotragur.com
+  timezone: America/Bogota
+  lang: es
+
+status: routes-only
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/sotragur-s-a/ (Terminales Medellín), checked 2026-12-24"
+  - "https://sotragur.com/ (no times), checked 2026-12-01"
+
+notes: |
+  Only a window: Medellín - Guarne 03:50 - 20:00, Guarne - Medellín 05:00 - 22:00 as listed; no interval. Fare $5,300.
+
+routes:
+  - id: medellin-guarne
+    long_name: Medellín - Guarne
+    stops: [CO001433, CO001332]

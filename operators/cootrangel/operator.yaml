@@ -1,0 +1,21 @@
+# Cootrangel (Medellín - Angelópolis)
+agency:
+  name: Cootrangel
+  url: https://terminalesmedellin.com/rutas-de-transportes/cootrangel/
+  phone: "+57 312 883 3187"
+  email: cootrangel@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: routes-only
+
+sources:
+  - "https://terminalesmedellin.com/rutas-de-transportes/cootrangel/ (Terminales Medellín), checked 2026-12-24"
+
+notes: |
+  The terminal gives "2:00 pm a 5:30 am", which cannot be right, and no interval. Fare about $10,000. Microbuses, taquilla 36.
+
+routes:
+  - id: medellin-angelopolis
+    long_name: Medellín - Angelópolis
+    stops: [CO001432, CO000017]

@@ -6,17 +6,38 @@ agency:
   timezone: America/Bogota
   lang: es
 
-# routes-only: no departure times -> no feed is built.
-status: routes-only
+status: timetable
 
 sources:
   - Flyer "En Concordia - Cooncor ágil y seguro" (screenshot from the user, 2026-12-05): route Medellín - Concordia, offices Medellín Terminal del Sur taquilla 40 and Concordia parque principal, "horarios de atención" every day 05:00-18:00
+  - "https://terminalesmedellin.com/rutas-de-transportes/cooncor/ (Terminales Medellín), checked 2026-12-24: every hour, fares"
 
 notes: |
+  Monday to Sunday, 06:00 - 18:00, every hour. Only the window and the interval from Medellín are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  Run times are GraphHopper road times.
   Vans (Nissan Urvan). The flyer gives office hours (every day 05:00-18:00), not departure times.
   Phones: Concordia 320 727 8417, Medellín 320 727 8418 / 604 362 9407.
 
+fares:
+  currency: COP
+  products:
+    - {id: p12000, name: Pasaje, amount: 12000}
+    - {id: p24000, name: Pasaje, amount: 24000}
+    - {id: p30000, name: Pasaje, amount: 30000}
+  legs:
+    - {from: CO001432, to: CO002470, product: p12000}
+    - {from: CO001432, to: CO001408, product: p24000}
+    - {from: CO001432, to: CO002505, product: p30000}
+
 routes:
   - id: medellin-concordia
-    long_name: Medellín - Concordia
-    stops: [CO001432, CO002505]   # Terminal del Sur (taquilla 40), Concordia (parque principal)
+    long_name: Medellín - Bolombolo - Concordia
+    stops: [CO001432, CO002470, CO001408, CO002505]
+    run_times: [0, null, null, null]
+    return_stops: [CO002505, CO001408, CO002470, CO001432]
+    return_run_times: [0, null, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "06:00", end: "18:00", headway_min: 60}
