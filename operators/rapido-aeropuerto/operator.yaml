@@ -1,0 +1,38 @@
+# Rápido Aeropuerto (Cali)
+agency:
+  name: Rápido Aeropuerto
+  url: https://terminalcali.com/informacion-al-viajero/
+  phone: "+57 322 272 7694"
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Cali información al viajero (colombia-operators raw/departures/CO001591.csv; https://terminalcali.com/informacion-al-viajero/, page last changed 2024-02-11): first departure, interval, last departure from Cali"
+  - https://www.aeropuertosdelmundo.net/aeropuerto-CLO-transporte/ (airport to Cali about 06:00-00:00, every 20 minutes; not the operator), checked 2026-12-24
+
+notes: |
+  No website found; the link goes to the Cali terminal. From Cali: terminal table of 2024. From the airport: a travel site, updated in
+  July 2026. Headway-based (frequencies.txt). 30 min is the run time of the terminal; it can be longer in traffic.
+  No day types: every day.
+  Fares of the terminal are from 2024 and left out.
+
+routes:
+  - id: cali-aeropuerto
+    long_name: Cali - Aeropuerto Alfonso Bonilla Aragón
+    stops:
+      - CO001591   # Terminal de Cali
+      - CO002620   # Aeropuerto Alfonso Bonilla Aragón
+    run_times: [0, 30]
+    return_stops: [CO002620, CO001591]
+    return_run_times: [0, 30]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: outbound
+        exact_times: false
+        frequency: {start: "04:00", end: "20:40", headway_min: 20}
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: return
+        exact_times: false
+        frequency: {start: "06:00", end: "23:40", headway_min: 20}
