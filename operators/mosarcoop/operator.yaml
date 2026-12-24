@@ -1,0 +1,37 @@
+# Mosarcoop / Motoristas (Pereira - Santa Rosa de Cabal)
+agency:
+  name: Mosarcoop
+  url: https://atransec.com/mosarcoop
+  email: usuariosmosarcoop@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Pereira, Empresas y horarios (https://www.terminalpereira.com/ttp/c_destino.php?letra=%25), checked 2026-12-24; rows saved in raw/departures/CO002098.csv in colombia-operators"
+  - https://atransec.com/mosarcoop (offices and fares), checked 2026-12-07
+
+notes: |
+  Only the window and the interval from Pereira are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  No day types are given: every day. Run times are GraphHopper road times.
+
+fares:
+  currency: COP
+  products:
+    - {id: p3800, name: Pasaje, amount: 3800}
+  legs:
+    - {from: CO002098, to: CO000814, product: p3800}
+
+routes:
+  - id: pereira-santa-rosa
+    long_name: Pereira - Santa Rosa de Cabal
+    stops: [CO002098, CO000814]
+    run_times: [0, null]
+    return_stops: [CO000814, CO002098]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "05:15", end: "22:45", headway_min: 4}

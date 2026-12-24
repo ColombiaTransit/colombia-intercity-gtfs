@@ -1,0 +1,54 @@
+# Transportadores de La Virginia (Pereira - La Virginia - La Celia)
+agency:
+  name: Transportadores de La Virginia
+  url: https://atransec.com/la-virginia
+  phone: "+57 321 646 8938"
+  email: sociedaddetransportadores@hotmail.com
+  timezone: America/Bogota
+  lang: es
+
+status: timetable
+
+sources:
+  - "Terminal de Pereira, Empresas y horarios (https://www.terminalpereira.com/ttp/c_destino.php?letra=%25), checked 2026-12-24; rows saved in raw/departures/CO002098.csv in colombia-operators"
+  - https://atransec.com/la-virginia (office hours only), checked 2026-12-07
+
+notes: |
+  Only the window and the interval from Pereira are published; the same hours are assumed for the return. Headway-based (frequencies.txt).
+  No day types are given: every day. Run times are GraphHopper road times.
+  Belalcázar (07:50 - 19:30 every hour, $12,000) and Balboa (08:20 - 18:20 every two hours, $13,000) are sold with a change in La Virginia.
+  The departures from La Virginia are not published, so these two are not modelled.
+  La Celia: the way is that of GraphHopper.
+
+fares:
+  currency: COP
+  products:
+    - {id: p4000, name: Pasaje, amount: 4000}
+    - {id: p18000, name: Pasaje, amount: 18000}
+  legs:
+    - {from: CO002098, to: CO002011, product: p4000}
+    - {from: CO002098, to: CO003028, product: p18000}
+
+routes:
+  - id: pereira-la-virginia
+    long_name: Pereira - La Virginia
+    stops: [CO002098, CO002011]
+    run_times: [0, null]
+    return_stops: [CO002011, CO002098]
+    return_run_times: [0, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "07:50", end: "19:30", headway_min: 30}
+  - id: pereira-la-celia
+    long_name: Pereira - La Virginia - La Celia
+    stops: [CO002098, CO002011, CO003028]
+    run_times: [0, null, null]
+    return_stops: [CO003028, CO002011, CO002098]
+    return_run_times: [0, null, null]
+    service:
+      - days: [mon, tue, wed, thu, fri, sat, sun]
+        direction: both
+        exact_times: false
+        frequency: {start: "07:45", end: "19:00", headway_min: 60}
