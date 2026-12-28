@@ -14,6 +14,7 @@ sources:
   - https://www.rapidomedellin.com/rutas/intermunicipales/21 (first/last departures and headways; page still mentions COVID, so old)
   - https://www.rapidomedellin.com/servicios/rutas/52 (routes and vehicles)
   - https://diarioriente.com/altiplano/sube-el-precio.html (fares 2026, in force since 2026-01-09)
+  - https://somosmovilidad.gov.co/horarios-y-tarifas-del-sistema-de-transporte-de-rionegro/ (fares 2026, read 2026-12-28; Rionegro - Terminal del Sur via Santa Elena)
   - ColombiaTransit/gtfs-rapido-medellin-rionegro (previous separate feed; sources and open questions in the project doc rapido-medellin-rionegro-bronnen.md)
 
 notes: |
@@ -44,11 +45,12 @@ fares:
     - {id: aerovan, name: Aerovan}
   products:
     - {id: bus-13000, name: Pasaje bus / microbús, amount: 13000}
+    - {id: bus-14000, name: Pasaje bus / microbús vía Santa Elena, amount: 14000}
     - {id: bus-9500, name: Pasaje Terminal del Norte - Aeropuerto, amount: 9500}
     - {id: aerovan-15000, name: Pasaje aerovan, amount: 15000}
   legs:
     - {network: bus, from: CO001362, to: CO001433, product: bus-13000}       # Rionegro - Terminal del Norte
-    - {network: bus, from: CO001362, to: CO001432, product: bus-13000}       # Rionegro - Terminal del Sur
+    - {network: bus, from: CO001362, to: CO001432, product: bus-14000}       # Rionegro - Terminal del Sur (vía Santa Elena)
     - {network: bus, from: CO002641, to: CO001433, product: bus-9500}        # Aeropuerto - Terminal del Norte
     - {network: bus, from: CO002641, to: CO001432, product: bus-13000}       # Aeropuerto - Terminal del Sur
     - {network: aerovan, from: CO001362, to: CO001433, product: aerovan-15000}
